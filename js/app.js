@@ -1,0 +1,726 @@
+import { loadSettings, saveSettings, isConfigured, hasAi, DEFAULT_MODEL } from "./settings.js";
+import * as gh from "./github.js";
+import {
+  INDEX_PATH, BOOKS_PATH, UNITS, recipeDir, recipePath, emptyRecipe, emptyIngredient,
+  emptyIndex, toIndexEntry, newRecipeId, ingredientLabel, formatQuantity, parseQuantity,
+} from "./model.js";
+import { resizePhoto, makeThumbnail } from "./images.js";
+import { extractRecipe } from "./ai.js";
+import { scanIsbn } from "./barcode.js";
+import { lookupBook, isValidIsbn, toIsbn13 } from "./books.js";
+import { html, raw, render, toast, setHeader, setActiveTab, busy } from "./ui.js";
+
+const view = document.getElementById("view");
+document.getElementById("back-btn").onclick = () => history.length > 1 ? history.back() : (location.hash = "#/");
+
+// ---------------------------------------------------------------- data cache
+const INDEX_CACHE = "recipe-tracker-index";
+let indexCache = null;
+const recipeCache = new Map();
+let booksCache = null;
+
+function cachedIndex() {
+  if (indexCache) return indexCache;
+  try { indexCache = JSON.parse(localStorage.getItem(INDEX_CACHE)) || null; } catch { indexCache = null; }
+  return indexCache;
+}
+function storeIndex(idx) {
+  indexCache = idx;
+  try { localStorage.setItem(INDEX_CACHE, JSON.stringify(idx)); } catch {}
+}
+async function fetchIndex() {
+  const idx = await gh.readJson(INDEX_PATH, emptyIndex());
+  storeIndex(idx);
+  return idx;
+}
+async function getRecipe(id, { fresh = false } = {}) {
+  if (!fresh && recipeCache.has(id)) return recipeCache.get(id);
+  const r = await gh.readJson(recipePath(id));
+  if (r) recipeCache.set(id, r);
+  return r;
+}
+async function getBooks() {
+  if (!booksCache) booksCache = await gh.readJson(BOOKS_PATH, {}).catch(() => ({}));
+  return booksCache;
+}
+
+// ---------------------------------------------------------------- router
+const routes = [
+  [/^#?\/?$/, viewList],
+  [/^#\/new$/, viewNew],
+  [/^#\/recipe\/([^/]+)$/, viewRecipe],
+  [/^#\/edit\/([^/]+)$/, viewEdit],
+  [/^#\/settings$/, viewSettings],
+];
+
+async function route() {
+  const hash = location.hash || "#/";
+  window.scrollTo(0, 0);
+  for (const [re, fn] of routes) {
+    const m = hash.match(re);
+    if (m) {
+      try { await fn(...m.slice(1).map(decodeURIComponent)); }
+      catch (e) { console.error(e); render(view, html`<div class="empty"><p>Something went wrong.</p><p class="muted">${e.message || e}</p></div>`); }
+      return;
+    }
+  }
+  location.hash = "#/";
+}
+window.addEventListener("hashchange", route);
+// Hide book covers that fail to load instead of showing a broken image.
+document.addEventListener("error", (e) => {
+  if (e.target instanceof HTMLImageElement && e.target.hasAttribute("data-cover")) e.target.style.visibility = "hidden";
+}, true);
+
+// ---------------------------------------------------------------- list
+async function viewList() {
+  setHeader("Recipes");
+  setActiveTab("recipes");
+  if (!isConfigured()) {
+    render(view, html`
+      <div class="empty">
+        <img src="icons/icon-192.png" alt="" class="empty-icon">
+        <h2>Welcome</h2>
+        <p>Connect your GitHub repository and Claude API key to start saving recipes.</p>
+        <a class="btn" href="#/settings">Open settings</a>
+      </div>`);
+    return;
+  }
+
+  let query = sessionStorage.getItem("recipe-search") || "";
+  const draw = (idx, loading = false) => {
+    const recipes = (idx?.recipes || []).slice().sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+    const q = query.trim().toLowerCase();
+    const matches = !q ? recipes : recipes.filter((r) =>
+      r.title.toLowerCase().includes(q) ||
+      r.ingredients.some((i) => i.includes(q)) ||
+      [...r.cuisine, ...r.dishType, ...r.primaryIngredients, ...r.tags].some((t) => t.toLowerCase().includes(q)));
+    render(view, html`
+      <div class="search">
+        <input type="search" id="q" placeholder="Search by name, ingredient or tag" value="${query}" autocomplete="off">
+      </div>
+      ${loading && !recipes.length ? raw(`<div class="empty"><div class="spinner"></div></div>`) : ""}
+      ${!loading && !recipes.length ? html`<div class="empty"><p>No recipes yet.</p><a class="btn" href="#/new">Add your first recipe</a></div>` : ""}
+      ${recipes.length && !matches.length ? html`<div class="empty"><p class="muted">No recipes match "${query}".</p></div>` : ""}
+      <ul class="grid">
+        ${matches.map((r) => html`
+          <li><a class="card" href="#/recipe/${encodeURIComponent(r.id)}">
+            <div class="thumb" data-img="${r.thumbnail}"></div>
+            <div class="card-body">
+              <div class="card-title">${r.title || "Untitled"}</div>
+              <div class="card-meta">${[...r.cuisine, ...r.dishType].slice(0, 2).join(" · ")}</div>
+            </div>
+          </a></li>`)}
+      </ul>`);
+    const input = view.querySelector("#q");
+    input.oninput = () => {
+      query = input.value;
+      sessionStorage.setItem("recipe-search", query);
+      const pos = input.selectionStart;
+      draw(idx, loading);
+      const again = view.querySelector("#q");
+      again.focus();
+      again.setSelectionRange(pos, pos);
+    };
+    loadThumbs(view);
+  };
+
+  draw(cachedIndex(), true);
+  try { draw(await fetchIndex()); }
+  catch (e) { toast(`Couldn't refresh recipes: ${e.message}`); draw(cachedIndex()); }
+}
+
+function loadThumbs(root) {
+  root.querySelectorAll("[data-img]").forEach(async (el) => {
+    const path = el.dataset.img;
+    if (!path) { el.classList.add("no-img"); return; }
+    try {
+      const url = await gh.imageUrl(path);
+      el.style.backgroundImage = `url("${url}")`;
+    } catch { el.classList.add("no-img"); }
+  });
+}
+
+// ---------------------------------------------------------------- new recipe
+// The draft survives navigating to Settings and back within a session.
+let draft = null;
+function newDraft() {
+  return { photos: [], recipe: emptyRecipe(), step: "capture" };
+}
+
+async function viewNew() {
+  setHeader("Add recipe");
+  setActiveTab("new");
+  if (!isConfigured()) { location.hash = "#/settings"; toast("Set up GitHub first."); return; }
+  if (!draft) draft = newDraft();
+  if (draft.step === "review") return renderEditor(draft.recipe, draft.photos.map((blob) => ({ blob, isNew: true })), { isNew: true });
+  renderCapture();
+}
+
+function renderCapture() {
+  const d = draft;
+  render(view, html`
+    <section class="panel">
+      <h2>Photos</h2>
+      <p class="muted">Take one photo per page. Add as many as the recipe needs.</p>
+      <ul class="photo-strip" id="photos">
+        ${d.photos.map((_, i) => html`<li><img data-i="${i}" alt="Page ${i + 1}"><button class="x" data-remove="${i}" aria-label="Remove photo">&times;</button></li>`)}
+      </ul>
+      <div class="row">
+        <label class="btn"><input type="file" accept="image/*" capture="environment" hidden id="take">Take photo</label>
+        <label class="btn secondary"><input type="file" accept="image/*" multiple hidden id="pick">Choose photos</label>
+      </div>
+    </section>
+
+    <section class="panel" id="book-panel"></section>
+
+    <div class="stack">
+      <button class="btn primary big" id="extract" ${d.photos.length ? "" : "disabled"}>Read recipe with Claude</button>
+      <button class="btn link" id="manual">Type it in myself instead</button>
+      ${d.photos.length ? html`<button class="btn link danger" id="discard">Start over</button>` : ""}
+    </div>`);
+
+  view.querySelectorAll("#photos img").forEach((img) => {
+    img.src = URL.createObjectURL(d.photos[Number(img.dataset.i)]);
+  });
+  view.querySelectorAll("[data-remove]").forEach((b) => b.onclick = () => {
+    d.photos.splice(Number(b.dataset.remove), 1);
+    renderCapture();
+  });
+  const addFiles = async (files) => {
+    if (!files.length) return;
+    const b = busy("Preparing photos…");
+    try { for (const f of files) d.photos.push(await resizePhoto(f)); }
+    catch (e) { toast(`Couldn't read a photo: ${e.message}`); }
+    finally { b.close(); }
+    renderCapture();
+  };
+  view.querySelector("#take").onchange = (e) => addFiles([...e.target.files]);
+  view.querySelector("#pick").onchange = (e) => addFiles([...e.target.files]);
+
+  bookPicker(view.querySelector("#book-panel"), d.recipe, () => {});
+
+  view.querySelector("#manual").onclick = () => {
+    if (!d.recipe.ingredients.length) d.recipe.ingredients.push(emptyIngredient());
+    if (!d.recipe.instructions.length) d.recipe.instructions.push({ group: "", text: "" });
+    d.step = "review";
+    viewNew();
+  };
+  view.querySelector("#discard")?.addEventListener("click", () => { draft = newDraft(); renderCapture(); });
+
+  view.querySelector("#extract").onclick = async () => {
+    if (!hasAi()) { toast("Add your Claude API key in Settings first."); return; }
+    const b = busy("Sending photos to Claude…");
+    try {
+      const data = await extractRecipe(d.photos, { onStatus: b.update });
+      await applyExtraction(d.recipe, data);
+      d.step = "review";
+      b.close();
+      viewNew();
+    } catch (e) {
+      b.close();
+      toast(e.message || String(e), 5000);
+    }
+  };
+}
+
+async function applyExtraction(r, x) {
+  r.title = x.title || r.title;
+  r.description = x.description || "";
+  r.servings = x.servings ?? null;
+  r.yield = x.yield || "";
+  r.prepTime = x.prepTime || "";
+  r.cookTime = x.cookTime || "";
+  r.totalTime = x.totalTime || "";
+  r.ingredients = (x.ingredients || []).map((i) => ({ ...emptyIngredient(), ...i }));
+  r.instructions = (x.instructions || []).map((s) => ({ group: s.group || "", text: s.text || "" }));
+  r.tags.auto = {
+    cuisine: x.cuisine || [],
+    dishType: x.dishType || [],
+    primaryIngredients: x.primaryIngredients || [],
+  };
+  if (x.notes) r.notes = x.notes;
+  if (!r.source.page && x.pageNumber) r.source.page = x.pageNumber;
+  if (!r.source.book && x.isbn && isValidIsbn(x.isbn)) {
+    try { r.source.book = await lookupBook(x.isbn); } catch {}
+  }
+  if (!r.source.book && x.bookTitle) {
+    r.source.book = { isbn: "", title: x.bookTitle, authors: [], publisher: "", year: "", coverUrl: "" };
+  }
+}
+
+// ---------------------------------------------------------------- book picker
+async function bookPicker(el, recipe, onChange) {
+  const draw = async () => {
+    const b = recipe.source.book;
+    const books = await getBooks().catch(() => ({}));
+    const recent = Object.values(books).filter((x) => x.isbn !== b?.isbn).slice(-8).reverse();
+    render(el, html`
+      <h2>Cookbook <span class="muted small">(optional)</span></h2>
+      ${b ? html`
+        <div class="book">
+          ${b.coverUrl ? html`<img src="${b.coverUrl}" alt="" referrerpolicy="no-referrer" data-cover>` : raw(`<div class="book-cover-blank">&#128214;</div>`)}
+          <div>
+            <div class="book-title">${b.title || "Unknown title"}</div>
+            <div class="muted small">${(b.authors || []).join(", ")}${b.year ? ` · ${b.year}` : ""}</div>
+            ${b.isbn ? html`<div class="muted small">ISBN ${b.isbn}</div>` : ""}
+          </div>
+          <button class="btn link danger" data-act="remove">Remove</button>
+        </div>` : html`
+        <div class="row">
+          <button class="btn secondary" data-act="scan">Scan barcode</button>
+          <button class="btn secondary" data-act="type">Type ISBN</button>
+        </div>
+        ${recent.length ? html`
+          <label class="field"><span>Or pick a recent book</span>
+            <select data-act="recent">
+              <option value="">Choose…</option>
+              ${recent.map((x) => html`<option value="${x.isbn}">${x.title}</option>`)}
+            </select>
+          </label>` : ""}`}
+      <label class="field"><span>Page</span>
+        <input type="text" inputmode="numeric" data-act="page" value="${recipe.source.page ?? ""}" placeholder="e.g. 112">
+      </label>`);
+
+    el.querySelector('[data-act="page"]').oninput = (e) => { recipe.source.page = e.target.value.trim() || null; onChange(); };
+    el.querySelector('[data-act="remove"]')?.addEventListener("click", () => { recipe.source.book = null; onChange(); draw(); });
+    el.querySelector('[data-act="recent"]')?.addEventListener("change", (e) => {
+      if (books[e.target.value]) { recipe.source.book = books[e.target.value]; onChange(); draw(); }
+    });
+    const useIsbn = async (isbn) => {
+      const bz = busy("Looking up the book…");
+      try { recipe.source.book = await lookupBook(isbn); }
+      finally { bz.close(); }
+      if (!recipe.source.book.title) toast("Book not found online. Saved the ISBN; you can add the title later.", 4000);
+      onChange(); draw();
+    };
+    el.querySelector('[data-act="scan"]')?.addEventListener("click", async () => {
+      const isbn = await scanIsbn();
+      if (isbn) await useIsbn(isbn);
+    });
+    el.querySelector('[data-act="type"]')?.addEventListener("click", async () => {
+      const v = prompt("ISBN (10 or 13 digits)");
+      if (!v) return;
+      if (!isValidIsbn(v)) { toast("That doesn't look like a valid ISBN."); return; }
+      await useIsbn(toIsbn13(v));
+    });
+  };
+  await draw();
+}
+
+// ---------------------------------------------------------------- editor
+/**
+ * Shared editor for new and existing recipes.
+ * photos: [{ name } for saved ones, { blob, isNew: true } for new ones]
+ */
+function renderEditor(recipe, photos, { isNew }) {
+  const r = recipe;
+  setHeader(isNew ? "Review recipe" : "Edit recipe", { back: !isNew });
+
+  const ingRow = (i, idx) => html`
+    <li class="ing" data-idx="${idx}">
+      <div class="ing-line">
+        <input class="qty" data-f="qty" value="${formatQuantity(i.quantity, i.quantityMax)}" placeholder="Qty" inputmode="decimal">
+        <select data-f="unit">${UNITS.map((u) => html`<option value="${u}" ${u === i.unit ? "selected" : ""}>${u || "—"}</option>`)}</select>
+        <input data-f="item" value="${i.item}" placeholder="Ingredient">
+        <button class="x" data-del-ing="${idx}" aria-label="Remove ingredient">&times;</button>
+      </div>
+      <div class="ing-line sub">
+        <input data-f="descriptor" value="${i.descriptor}" placeholder="Describe (large, boneless)">
+        <input data-f="preparation" value="${i.preparation}" placeholder="Prep (chopped)">
+      </div>
+      <div class="ing-line sub">
+        <input data-f="group" value="${i.group}" placeholder="Section (optional)">
+        <label class="check"><input type="checkbox" data-f="optional" ${i.optional ? "checked" : ""}> Optional</label>
+      </div>
+    </li>`;
+
+  const stepRow = (s, idx) => html`
+    <li class="step" data-idx="${idx}">
+      <input data-f="group" value="${s.group}" placeholder="Section (optional)" class="small-input">
+      <textarea data-f="text" rows="3" placeholder="Step ${idx + 1}">${s.text}</textarea>
+      <button class="x" data-del-step="${idx}" aria-label="Remove step">&times;</button>
+    </li>`;
+
+  const auto = r.tags.auto;
+  render(view, html`
+    <form id="editor" class="stack" autocomplete="off">
+      <section class="panel">
+        <label class="field"><span>Title</span><input name="title" value="${r.title}" required></label>
+        <label class="field"><span>Description</span><textarea name="description" rows="2">${r.description}</textarea></label>
+        <div class="grid-2">
+          <label class="field"><span>Servings</span><input name="servings" inputmode="numeric" value="${r.servings ?? ""}"></label>
+          <label class="field"><span>Yield</span><input name="yield" value="${r.yield}" placeholder="e.g. 2 loaves"></label>
+          <label class="field"><span>Prep time</span><input name="prepTime" value="${r.prepTime}"></label>
+          <label class="field"><span>Cook time</span><input name="cookTime" value="${r.cookTime}"></label>
+        </div>
+        ${auto.cuisine.length || auto.dishType.length || auto.primaryIngredients.length ? html`
+          <div class="chips">${[...auto.cuisine, ...auto.dishType, ...auto.primaryIngredients].map((t) => html`<span class="chip">${t}</span>`)}</div>
+          <p class="muted small">Tags were added automatically. Editing tags comes in the next update.</p>` : ""}
+      </section>
+
+      <section class="panel">
+        <h2>Photos</h2>
+        <ul class="photo-strip" id="ed-photos">
+          ${photos.map((p, i) => html`<li><img data-i="${i}" alt="Photo ${i + 1}"><button type="button" class="x" data-del-photo="${i}" aria-label="Remove photo">&times;</button></li>`)}
+        </ul>
+        <label class="btn secondary"><input type="file" accept="image/*" multiple hidden id="ed-add">Add photos</label>
+      </section>
+
+      <section class="panel" id="ed-book"></section>
+
+      <section class="panel">
+        <h2>Ingredients</h2>
+        <ul class="ings" id="ings">${r.ingredients.map(ingRow)}</ul>
+        <button type="button" class="btn secondary" id="add-ing">Add ingredient</button>
+      </section>
+
+      <section class="panel">
+        <h2>Instructions</h2>
+        <ol class="steps" id="steps">${r.instructions.map(stepRow)}</ol>
+        <button type="button" class="btn secondary" id="add-step">Add step</button>
+      </section>
+
+      <section class="panel">
+        <label class="field"><span>Notes</span><textarea name="notes" rows="3">${r.notes}</textarea></label>
+      </section>
+
+      <button class="btn primary big" type="submit">Save recipe</button>
+      ${isNew ? html`<button type="button" class="btn link" id="back-to-photos">Back to photos</button>` : html`<button type="button" class="btn link danger" id="delete">Delete recipe</button>`}
+    </form>`);
+
+  // Photos
+  view.querySelectorAll("#ed-photos img").forEach(async (img) => {
+    const p = photos[Number(img.dataset.i)];
+    img.src = p.blob ? URL.createObjectURL(p.blob) : await gh.imageUrl(`${recipeDir(r.id)}/${p.name}`).catch(() => "");
+  });
+  const sync = () => readForm(r);
+  view.querySelectorAll("[data-del-photo]").forEach((b) => b.onclick = () => {
+    sync();
+    photos.splice(Number(b.dataset.delPhoto), 1);
+    if (isNew) draft.photos = photos.map((p) => p.blob);
+    renderEditor(r, photos, { isNew });
+  });
+  view.querySelector("#ed-add").onchange = async (e) => {
+    sync();
+    const bz = busy("Preparing photos…");
+    try { for (const f of e.target.files) photos.push({ blob: await resizePhoto(f), isNew: true }); }
+    finally { bz.close(); }
+    if (isNew) draft.photos = photos.map((p) => p.blob);
+    renderEditor(r, photos, { isNew });
+  };
+
+  bookPicker(view.querySelector("#ed-book"), r, () => {});
+
+  view.querySelector("#add-ing").onclick = () => { sync(); r.ingredients.push(emptyIngredient()); renderEditor(r, photos, { isNew }); focusLast("#ings .ing [data-f=item]"); };
+  view.querySelector("#add-step").onclick = () => { sync(); r.instructions.push({ group: "", text: "" }); renderEditor(r, photos, { isNew }); focusLast("#steps textarea"); };
+  view.querySelectorAll("[data-del-ing]").forEach((b) => b.onclick = () => { sync(); r.ingredients.splice(Number(b.dataset.delIng), 1); renderEditor(r, photos, { isNew }); });
+  view.querySelectorAll("[data-del-step]").forEach((b) => b.onclick = () => { sync(); r.instructions.splice(Number(b.dataset.delStep), 1); renderEditor(r, photos, { isNew }); });
+
+  view.querySelector("#back-to-photos")?.addEventListener("click", () => { sync(); draft.step = "capture"; renderCapture(); setHeader("Add recipe"); });
+  view.querySelector("#delete")?.addEventListener("click", () => deleteRecipe(r));
+
+  view.querySelector("#editor").onsubmit = async (e) => {
+    e.preventDefault();
+    sync();
+    if (!r.title.trim()) { toast("Give the recipe a title."); return; }
+    const bz = busy("Saving to GitHub…");
+    try {
+      await saveRecipe(r, photos);
+      bz.close();
+      toast("Saved");
+      if (isNew) draft = null;
+      location.hash = `#/recipe/${encodeURIComponent(r.id)}`;
+    } catch (err) {
+      bz.close();
+      toast(`Save failed: ${err.message}`, 6000);
+    }
+  };
+}
+
+function focusLast(sel) {
+  const all = view.querySelectorAll(sel);
+  const el = all[all.length - 1];
+  if (el) { el.focus(); el.scrollIntoView({ block: "center" }); }
+}
+
+function readForm(r) {
+  const f = view.querySelector("#editor");
+  if (!f) return;
+  const v = (n) => f.elements[n]?.value ?? "";
+  r.title = v("title").trim();
+  r.description = v("description").trim();
+  const sv = parseQuantity(v("servings")).quantity;
+  r.servings = sv;
+  r.yield = v("yield").trim();
+  r.prepTime = v("prepTime").trim();
+  r.cookTime = v("cookTime").trim();
+  r.notes = v("notes").trim();
+  r.ingredients = [...f.querySelectorAll("#ings .ing")].map((li) => {
+    const old = r.ingredients[Number(li.dataset.idx)] || emptyIngredient();
+    const g = (k) => li.querySelector(`[data-f=${k}]`);
+    const { quantity, quantityMax } = parseQuantity(g("qty").value);
+    const next = {
+      ...old,
+      quantity, quantityMax,
+      unit: g("unit").value,
+      item: g("item").value.trim().toLowerCase(),
+      descriptor: g("descriptor").value.trim(),
+      preparation: g("preparation").value.trim(),
+      group: g("group").value.trim(),
+      optional: g("optional").checked,
+    };
+    if (!old.text || JSON.stringify(old) !== JSON.stringify({ ...next, text: old.text })) next.text = ingredientLabel(next);
+    return next;
+  });
+  r.instructions = [...f.querySelectorAll("#steps .step")].map((li) => ({
+    group: li.querySelector("[data-f=group]").value.trim(),
+    text: li.querySelector("[data-f=text]").value.trim(),
+  }));
+}
+
+// ---------------------------------------------------------------- save / delete
+async function saveRecipe(r, photos) {
+  const isFirstSave = !r.id;
+  if (isFirstSave) r.id = newRecipeId(r.title);
+  r.ingredients = r.ingredients.filter((i) => i.item || i.text);
+  r.instructions = r.instructions.filter((s) => s.text);
+  r.updatedAt = new Date().toISOString();
+
+  // Name new photos after the highest existing number so names never clash.
+  const existing = isFirstSave ? [] : await gh.listDir(recipeDir(r.id));
+  let n = Math.max(0, ...[...existing, ...photos.filter((p) => p.name).map((p) => p.name)]
+    .map((p) => Number((p.match(/photo-(\d+)\.jpg$/) || [])[1] || 0)));
+  const newFiles = [];
+  for (const p of photos) {
+    if (p.blob && !p.name) { p.name = `photo-${++n}.jpg`; }
+    if (p.blob && p.isNew) newFiles.push({ path: `${recipeDir(r.id)}/${p.name}`, blob: p.blob });
+  }
+  const removed = (r.photos || []).filter((name) => !photos.some((p) => p.name === name));
+  r.photos = photos.map((p) => p.name);
+
+  // Thumbnail from the first photo, rebuilt whenever the first photo changes.
+  const files = [...newFiles];
+  const deletes = removed.map((name) => `${recipeDir(r.id)}/${name}`);
+  const first = photos[0];
+  let thumbBlob = null;
+  const thumbSource = first ? `${first.name}` : "";
+  if (first && (r.thumbnailFrom !== thumbSource || !r.thumbnail)) {
+    const srcBlob = first.blob || await (await fetch(await gh.imageUrl(`${recipeDir(r.id)}/${first.name}`))).blob();
+    thumbBlob = await makeThumbnail(srcBlob);
+    const thumbName = `thumb-${Date.now().toString(36)}.jpg`;
+    if (r.thumbnail) deletes.push(`${recipeDir(r.id)}/${r.thumbnail}`);
+    r.thumbnail = thumbName;
+    files.push({ path: `${recipeDir(r.id)}/${thumbName}`, blob: thumbBlob });
+  } else if (!first && r.thumbnail) {
+    deletes.push(`${recipeDir(r.id)}/${r.thumbnail}`);
+    r.thumbnail = "";
+  }
+  r.thumbnailFrom = thumbSource;
+
+  const recipeText = JSON.stringify(r, null, 2) + "\n";
+  await gh.commit(async () => {
+    const idx = await gh.readJson(INDEX_PATH, emptyIndex());
+    idx.recipes = idx.recipes.filter((x) => x.id !== r.id).concat(toIndexEntry(r));
+    idx.updatedAt = r.updatedAt;
+    const out = [
+      ...files,
+      { path: recipePath(r.id), text: recipeText },
+      { path: INDEX_PATH, text: JSON.stringify(idx, null, 2) + "\n" },
+    ];
+    if (r.source.book?.isbn) {
+      const books = await gh.readJson(BOOKS_PATH, {});
+      books[r.source.book.isbn] = r.source.book;
+      booksCache = books;
+      out.push({ path: BOOKS_PATH, text: JSON.stringify(books, null, 2) + "\n" });
+    }
+    storeIndex(idx);
+    return { message: `${isFirstSave ? "Add" : "Update"} recipe: ${r.title}`, files: out, deletes };
+  });
+
+  for (const f of newFiles) await gh.primeImage(f.path, f.blob);
+  if (thumbBlob) await gh.primeImage(`${recipeDir(r.id)}/${r.thumbnail}`, thumbBlob);
+  photos.forEach((p) => { p.isNew = false; });
+  recipeCache.set(r.id, JSON.parse(recipeText));
+}
+
+async function deleteRecipe(r) {
+  if (!confirm(`Delete "${r.title}"? This removes it from your repository.`)) return;
+  const bz = busy("Deleting…");
+  try {
+    const paths = await gh.listDir(recipeDir(r.id));
+    await gh.commit(async () => {
+      const idx = await gh.readJson(INDEX_PATH, emptyIndex());
+      idx.recipes = idx.recipes.filter((x) => x.id !== r.id);
+      idx.updatedAt = new Date().toISOString();
+      storeIndex(idx);
+      return {
+        message: `Delete recipe: ${r.title}`,
+        files: [{ path: INDEX_PATH, text: JSON.stringify(idx, null, 2) + "\n" }],
+        deletes: paths,
+      };
+    });
+    recipeCache.delete(r.id);
+    bz.close();
+    toast("Deleted");
+    location.hash = "#/";
+  } catch (e) {
+    bz.close();
+    toast(`Delete failed: ${e.message}`, 6000);
+  }
+}
+
+// ---------------------------------------------------------------- recipe view
+async function viewRecipe(id) {
+  setHeader("Recipe", { back: true });
+  setActiveTab("recipes");
+  render(view, raw(`<div class="empty"><div class="spinner"></div></div>`));
+  const r = await getRecipe(id);
+  if (!r) { render(view, html`<div class="empty"><p>Recipe not found.</p><a class="btn" href="#/">All recipes</a></div>`); return; }
+  setHeader(r.title, { back: true });
+
+  const groups = (items) => {
+    const out = [];
+    for (const it of items) {
+      const last = out[out.length - 1];
+      if (!last || last.group !== (it.group || "")) out.push({ group: it.group || "", items: [it] });
+      else last.items.push(it);
+    }
+    return out;
+  };
+  const auto = r.tags?.auto || {};
+  const tags = [...(auto.cuisine || []), ...(auto.dishType || []), ...(auto.primaryIngredients || []), ...(r.tags?.manual || [])];
+  const b = r.source?.book;
+  const times = [["Prep", r.prepTime], ["Cook", r.cookTime], ["Total", r.totalTime]].filter(([, t]) => t);
+  let stepNo = 0;
+
+  render(view, html`
+    <article class="recipe">
+      ${r.photos?.length ? html`<div class="gallery">${r.photos.map((p) => html`<div class="gallery-item" data-img="${recipeDir(r.id)}/${p}"></div>`)}</div>` : ""}
+      <h2 class="recipe-title">${r.title}</h2>
+      ${r.description ? html`<p class="muted">${r.description}</p>` : ""}
+      ${tags.length ? html`<div class="chips">${tags.map((t) => html`<span class="chip">${t}</span>`)}</div>` : ""}
+      <div class="facts">
+        ${r.servings ? html`<span><b>Serves</b> ${r.servings}</span>` : ""}
+        ${r.yield ? html`<span><b>Makes</b> ${r.yield}</span>` : ""}
+        ${times.map(([k, t]) => html`<span><b>${k}</b> ${t}</span>`)}
+      </div>
+      ${b || r.source?.page ? html`
+        <div class="book small">
+          ${b?.coverUrl ? html`<img src="${b.coverUrl}" alt="" referrerpolicy="no-referrer" data-cover>` : ""}
+          <div>
+            <div class="book-title">${b?.title || "Cookbook"}</div>
+            <div class="muted small">${(b?.authors || []).join(", ")}${r.source.page ? ` · page ${r.source.page}` : ""}</div>
+          </div>
+        </div>` : ""}
+
+      <h3>Ingredients</h3>
+      ${groups(r.ingredients || []).map((g) => html`
+        ${g.group ? html`<h4>${g.group}</h4>` : ""}
+        <ul class="ing-list">${g.items.map((i) => html`<li>${ingredientLabel(i)}</li>`)}</ul>`)}
+
+      <h3>Instructions</h3>
+      ${groups(r.instructions || []).map((g) => html`
+        ${g.group ? html`<h4>${g.group}</h4>` : ""}
+        <ol class="step-list" start="${stepNo + 1}">${g.items.map((s) => { stepNo++; return html`<li>${s.text}</li>`; })}</ol>`)}
+
+      ${r.notes ? html`<h3>Notes</h3><p class="pre">${r.notes}</p>` : ""}
+
+      <a class="btn secondary" href="#/edit/${encodeURIComponent(r.id)}">Edit recipe</a>
+    </article>`);
+  loadThumbs(view);
+  view.querySelectorAll(".gallery-item").forEach((el) => el.onclick = async () => {
+    const url = await gh.imageUrl(el.dataset.img);
+    const ov = document.createElement("div");
+    ov.className = "lightbox";
+    ov.innerHTML = `<img alt="">`;
+    ov.querySelector("img").src = url;
+    ov.onclick = () => ov.remove();
+    document.body.appendChild(ov);
+  });
+}
+
+async function viewEdit(id) {
+  setHeader("Edit recipe", { back: true });
+  setActiveTab("recipes");
+  const r = await getRecipe(id, { fresh: true });
+  if (!r) { location.hash = "#/"; return; }
+  const copy = structuredClone(r);
+  if (!copy.instructions.length) copy.instructions.push({ group: "", text: "" });
+  renderEditor(copy, (copy.photos || []).map((name) => ({ name })), { isNew: false });
+}
+
+// ---------------------------------------------------------------- settings
+function viewSettings() {
+  setHeader("Settings");
+  setActiveTab("settings");
+  const s = loadSettings();
+  render(view, html`
+    <form id="settings" class="stack" autocomplete="off">
+      <section class="panel">
+        <h2>GitHub</h2>
+        <p class="muted small">Recipes are saved as files in this repository. Use a fine-grained token limited to this one repository with <b>Contents: Read and write</b>.
+          <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a token</a></p>
+        <label class="field"><span>Token</span><input name="githubToken" type="password" value="${s.githubToken}" placeholder="github_pat_…" autocapitalize="off" spellcheck="false"></label>
+        <div class="grid-2">
+          <label class="field"><span>Owner</span><input name="owner" value="${s.owner}" autocapitalize="off" spellcheck="false"></label>
+          <label class="field"><span>Repository</span><input name="repo" value="${s.repo}" autocapitalize="off" spellcheck="false"></label>
+        </div>
+        <label class="field"><span>Branch</span><input name="branch" value="${s.branch}" autocapitalize="off" spellcheck="false"></label>
+        <button type="button" class="btn secondary" id="test-gh">Test GitHub</button>
+      </section>
+
+      <section class="panel">
+        <h2>Claude</h2>
+        <p class="muted small">Used to read recipe photos. Get a key from the
+          <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">Claude Console</a>. Usage is billed to that account.</p>
+        <label class="field"><span>API key</span><input name="anthropicKey" type="password" value="${s.anthropicKey}" placeholder="sk-ant-…" autocapitalize="off" spellcheck="false"></label>
+        <label class="field"><span>Model</span><input name="model" value="${s.model}" autocapitalize="off" spellcheck="false"></label>
+      </section>
+
+      <p class="muted small">Keys are stored only on this device and are never saved to the repository.</p>
+      <button class="btn primary big" type="submit">Save settings</button>
+      <button type="button" class="btn link danger" id="forget">Remove keys from this device</button>
+    </form>`);
+
+  const f = view.querySelector("#settings");
+  const read = () => {
+    const out = {};
+    for (const k of ["githubToken", "owner", "repo", "branch", "anthropicKey", "model"]) out[k] = f.elements[k].value.trim();
+    out.branch ||= "main";
+    out.model ||= DEFAULT_MODEL;
+    return out;
+  };
+  f.onsubmit = (e) => {
+    e.preventDefault();
+    saveSettings({ ...loadSettings(), ...read() });
+    indexCache = null; booksCache = null; recipeCache.clear();
+    localStorage.removeItem(INDEX_CACHE);
+    toast("Settings saved");
+    location.hash = "#/";
+  };
+  view.querySelector("#test-gh").onclick = async () => {
+    saveSettings({ ...loadSettings(), ...read() });
+    const bz = busy("Checking GitHub…");
+    try {
+      const info = await gh.checkAccess();
+      bz.close();
+      toast(info.canPush ? `Connected to ${info.fullName}` : `Connected to ${info.fullName}, but the token can't write to it`, 4000);
+    } catch (e) {
+      bz.close();
+      toast(`GitHub: ${e.message}`, 5000);
+    }
+  };
+  view.querySelector("#forget").onclick = () => {
+    if (!confirm("Remove the GitHub token and Claude key from this device?")) return;
+    saveSettings({ ...loadSettings(), githubToken: "", anthropicKey: "" });
+    viewSettings();
+    toast("Keys removed");
+  };
+}
+
+// ---------------------------------------------------------------- start
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+route();
