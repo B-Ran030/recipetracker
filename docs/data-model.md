@@ -34,7 +34,7 @@ data/
 | `rating` | 1-5 or null | star rating (step 2) |
 | `source.book` | `{ isbn, title, authors[], publisher, year, coverUrl }` or null | |
 | `source.page` | string or null | e.g. `"112"` or `"112-113"` |
-| `source.url`, `source.notes` | string | |
+| `source.url`, `source.notes` | string | `url` is the web page a recipe was imported from |
 | `photos` | string[] | recipe page photos, file names in the recipe folder |
 | `dishPhoto` | string | optional photo of the finished dish; empty if none |
 | `thumbnail`, `thumbnailFrom` | string | thumbnail file and the photo it was made from (the dish photo, else the first page) |

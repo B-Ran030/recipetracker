@@ -51,6 +51,13 @@ layouts).
   of a photo with iPhone Live Text (Photos > Live Text button > Copy All) and
   paste it in. Simple rules split it into ingredients and steps; no Claude key
   needed, but no automatic tags.
+- **From a website**: tap **Import from a webpage link** and paste the link.
+  Most recipe sites publish their recipe as structured data, which the app
+  reads for free (ingredients, steps, times and the dish photo). Pages without
+  it are read by Claude (about 0.3¢ with Haiku). The app can't load other
+  sites directly, so pages are fetched through free public CORS proxies
+  (corsproxy.io, allorigins.win, codetabs.com); if all of them fail, Claude
+  fetches the page instead.
 - **Shopping list**: on a recipe, tap **Add to shopping list** and untick
   anything you already have. The **List** tab adds up matching ingredients
   (1 cup + 4 tbsp butter shows as 1 1/4 cups), tap a row to cross it off, and
