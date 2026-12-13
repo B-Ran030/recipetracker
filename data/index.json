@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13T20:30:26.681Z",
+  "updatedAt": "2026-12-13T22:34:52.781Z",
   "recipes": [
     {
       "id": "chicken-with-caramelized-onion-cardamom-rice-msil",
@@ -43,6 +43,49 @@
       "page": "184",
       "createdAt": "2026-12-13T20:21:09.816Z",
       "updatedAt": "2026-12-13T20:30:26.681Z"
+    },
+    {
+      "id": "poached-chicken-with-sweet-spiced-freekeh-irir",
+      "title": "Poached chicken with sweet spiced freekeh",
+      "thumbnail": "data/recipes/poached-chicken-with-sweet-spiced-freekeh-irir/thumb-mxmf8wlt.jpg",
+      "cuisine": [
+        "palestinian",
+        "middle eastern"
+      ],
+      "dishType": [
+        "main dish",
+        "poultry"
+      ],
+      "primaryIngredients": [
+        "chicken",
+        "freekeh"
+      ],
+      "tags": [],
+      "ingredients": [
+        "chicken",
+        "cinnamon stick",
+        "carrot",
+        "bay leaf",
+        "parsley",
+        "onion",
+        "olive oil",
+        "freekeh",
+        "allspice",
+        "coriander",
+        "butter",
+        "almond",
+        "salt",
+        "black pepper",
+        "chicken broth"
+      ],
+      "rating": null,
+      "book": {
+        "isbn": "9781607743941",
+        "title": "Jerusalem: A Cookbook"
+      },
+      "page": "182",
+      "createdAt": "2026-12-13T22:33:27.767Z",
+      "updatedAt": "2026-12-13T22:34:52.781Z"
     }
   ]
 }
