@@ -51,6 +51,10 @@ layouts).
   of a photo with iPhone Live Text (Photos > Live Text button > Copy All) and
   paste it in. Simple rules split it into ingredients and steps; no Claude key
   needed, but no automatic tags.
+- **Shopping list**: on a recipe, tap **Add to shopping list** and untick
+  anything you already have. The **List** tab adds up matching ingredients
+  (1 cup + 4 tbsp butter shows as 1 1/4 cups), tap a row to cross it off, and
+  **Remove checked** when you're done. You can type extra items too.
 - **Edit**: open a recipe and tap **Edit recipe** to fix anything, add or remove
   photos, or delete it.
 - **Find**: search matches names, ingredients and tags. Filter by one or more
