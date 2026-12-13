@@ -1,4 +1,4 @@
-import { loadSettings, saveSettings, isConfigured, hasAi, DEFAULT_MODEL } from "./settings.js";
+import { loadSettings, saveSettings, isConfigured, hasAi, DEFAULT_MODEL, MODELS } from "./settings.js";
 import * as gh from "./github.js";
 import {
   INDEX_PATH, BOOKS_PATH, UNITS, recipeDir, recipePath, emptyRecipe, emptyIngredient,
@@ -8,6 +8,7 @@ import { resizePhoto, makeThumbnail } from "./images.js";
 import { extractRecipe } from "./ai.js";
 import { scanIsbn } from "./barcode.js";
 import { lookupBook, isValidIsbn, toIsbn13 } from "./books.js";
+import { parseRecipeText } from "./parse.js";
 import { html, raw, render, toast, setHeader, setActiveTab, busy } from "./ui.js";
 
 const view = document.getElementById("view");
@@ -153,6 +154,7 @@ async function viewNew() {
   setActiveTab("new");
   if (!isConfigured()) { location.hash = "#/settings"; toast("Set up GitHub first."); return; }
   if (!draft) draft = newDraft();
+  if (draft.step === "paste") return renderPaste();
   if (draft.step === "review") return renderEditor(draft.recipe, draft.photos.map((blob) => ({ blob, isNew: true })), { isNew: true });
   renderCapture();
 }
@@ -176,6 +178,7 @@ function renderCapture() {
 
     <div class="stack">
       <button class="btn primary big" id="extract" ${d.photos.length ? "" : "disabled"}>Read recipe with Claude</button>
+      <button class="btn secondary" id="paste">Paste recipe text (free)</button>
       <button class="btn link" id="manual">Type it in myself instead</button>
       ${d.photos.length ? html`<button class="btn link danger" id="discard">Start over</button>` : ""}
     </div>`);
@@ -200,6 +203,7 @@ function renderCapture() {
 
   bookPicker(view.querySelector("#book-panel"), d.recipe, () => {});
 
+  view.querySelector("#paste").onclick = () => { d.step = "paste"; viewNew(); };
   view.querySelector("#manual").onclick = () => {
     if (!d.recipe.ingredients.length) d.recipe.ingredients.push(emptyIngredient());
     if (!d.recipe.instructions.length) d.recipe.instructions.push({ group: "", text: "" });
@@ -221,6 +225,36 @@ function renderCapture() {
       b.close();
       toast(e.message || String(e), 5000);
     }
+  };
+}
+
+function renderPaste() {
+  const d = draft;
+  render(view, html`
+    <section class="panel stack">
+      <h2>Paste recipe text</h2>
+      <p class="muted small">Free, no Claude key needed. To copy text from a photo on iPhone: open the photo in <b>Photos</b>, tap the <b>Live Text</b> button (the box with lines, bottom right), then <b>Copy All</b>. Or long-press the text and drag to select it. Copy from a website works too.</p>
+      <textarea id="paste-text" rows="14" placeholder="Paste the recipe here: title, ingredients, then steps">${d.pasted || ""}</textarea>
+      <p class="muted small">Tip: it works best when the text includes "Ingredients" and "Directions" headings. You can fix anything on the next screen.</p>
+    </section>
+    <div class="stack">
+      <button class="btn primary big" id="fill">Fill in recipe</button>
+      <button class="btn link" id="paste-back">Back</button>
+    </div>`);
+  const ta = view.querySelector("#paste-text");
+  ta.oninput = () => { d.pasted = ta.value; };
+  view.querySelector("#paste-back").onclick = () => { d.step = "capture"; viewNew(); };
+  view.querySelector("#fill").onclick = () => {
+    const p = parseRecipeText(ta.value);
+    if (!p.title && !p.ingredients.length && !p.instructions.length) { toast("Paste some recipe text first."); return; }
+    const r = d.recipe;
+    for (const k of ["title", "description", "yield", "prepTime", "cookTime", "totalTime"]) if (p[k]) r[k] = p[k];
+    if (p.servings != null) r.servings = p.servings;
+    r.ingredients = p.ingredients.length ? p.ingredients : [emptyIngredient()];
+    r.instructions = p.instructions.length ? p.instructions : [{ group: "", text: "" }];
+    if (p.notes) r.notes = p.notes;
+    d.step = "review";
+    viewNew();
   };
 }
 
@@ -675,7 +709,12 @@ function viewSettings() {
         <p class="muted small">Used to read recipe photos. Get a key from the
           <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">Claude Console</a>. Usage is billed to that account.</p>
         <label class="field"><span>API key</span><input name="anthropicKey" type="password" value="${s.anthropicKey}" placeholder="sk-ant-…" autocapitalize="off" spellcheck="false"></label>
-        <label class="field"><span>Model</span><input name="model" value="${s.model}" autocapitalize="off" spellcheck="false"></label>
+        <label class="field"><span>Model</span>
+          <select name="model">
+            ${MODELS.map((m) => html`<option value="${m.id}" ${m.id === s.model ? "selected" : ""}>${m.label}</option>`)}
+            ${MODELS.some((m) => m.id === s.model) ? "" : html`<option value="${s.model}" selected>${s.model}</option>`}
+          </select>
+        </label>
       </section>
 
       <p class="muted small">Keys are stored only on this device and are never saved to the repository.</p>

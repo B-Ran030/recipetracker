@@ -30,7 +30,9 @@ and Claude API key are stored only on your phone.
 
 Create a key in the [Claude Console](https://platform.claude.com/settings/keys).
 Photo reading is billed to that Console account. The app uses
-`claude-opus-5-5` by default; you can change the model in Settings.
+Claude Haiku 5.5 by default, at roughly a third of a cent per recipe page. You
+can pick Sonnet or Opus in Settings for harder pages (handwriting, busy
+layouts).
 
 ### 4. Install on your iPhone
 
@@ -45,6 +47,10 @@ Photo reading is billed to that Console account. The app uses
 - **Add**: tap **Take photo** for each page (or **Choose photos** from your
   library), optionally **Scan barcode** on the back of the cookbook and enter a
   page number, then **Read recipe with Claude**. Check the result and **Save**.
+- **Free option**: tap **Paste recipe text (free)** instead. Copy the text out
+  of a photo with iPhone Live Text (Photos > Live Text button > Copy All) and
+  paste it in. Simple rules split it into ingredients and steps; no Claude key
+  needed, but no automatic tags.
 - **Edit**: open a recipe and tap **Edit recipe** to fix anything, add or remove
   photos, or delete it.
 - **Search**: the search box matches recipe names, ingredients and tags.

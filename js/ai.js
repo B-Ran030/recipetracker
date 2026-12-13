@@ -89,13 +89,15 @@ export async function extractRecipe(photoBlobs, { onStatus } = {}) {
   content.push({ type: "text", text: "Transcribe this recipe." });
 
   onStatus?.("Reading the recipe…");
+  const model = s.model || DEFAULT_MODEL;
+  // Server-side refusal fallback exists for Opus and Sonnet, not for Haiku.
+  const fallback = /^claude-haiku/.test(model) ? {} : { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" };
   let response;
   try {
     response = await client.beta.messages.create({
-      model: s.model || DEFAULT_MODEL,
+      model,
       max_tokens: 16000,
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
+      ...fallback,
       output_config: {
         effort: "medium",
         format: { type: "json_schema", schema: RECIPE_SCHEMA },
