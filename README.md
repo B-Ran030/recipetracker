@@ -1,3 +1,81 @@
 # Recipe Tracker
 
-An installable iPhone web app for capturing and organizing recipes.
+An installable iPhone web app for capturing recipes. Snap one or more photos of
+a recipe, and Claude reads the title, ingredients and steps. Scan a cookbook's
+barcode to record which book and page it came from. Every recipe is saved as
+files in this repository.
+
+It is a static site with no server, hosted on GitHub Pages. Your GitHub token
+and Claude API key are stored only on your phone.
+
+## Set up
+
+### 1. Turn on GitHub Pages
+
+1. In this repository, open **Settings > Pages**.
+2. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
+3. Choose branch **main** and folder **/ (root)**, then **Save**.
+4. After a minute the page shows the site address, e.g.
+   `https://<your-username>.github.io/recipetracker/`.
+
+### 2. Create a GitHub token
+
+1. Go to **GitHub > Settings > Developer settings > Personal access tokens > Fine-grained tokens > Generate new token**
+   ([direct link](https://github.com/settings/personal-access-tokens/new)).
+2. **Repository access**: *Only select repositories* and pick this repository.
+3. **Permissions > Repository permissions > Contents**: *Read and write*.
+4. Generate and copy the token (it starts with `github_pat_`).
+
+### 3. Get a Claude API key
+
+Create a key in the [Claude Console](https://platform.claude.com/settings/keys).
+Photo reading is billed to that Console account. The app uses
+`claude-opus-5-5` by default; you can change the model in Settings.
+
+### 4. Install on your iPhone
+
+1. Open the Pages address in **Safari**.
+2. Tap the **Share** button, then **Add to Home Screen**, then **Add**.
+3. Open **Recipes** from your home screen, go to **Settings**, paste the token
+   and API key, check that owner and repository are filled in, and tap
+   **Test GitHub**, then **Save settings**.
+
+## Using it
+
+- **Add**: tap **Take photo** for each page (or **Choose photos** from your
+  library), optionally **Scan barcode** on the back of the cookbook and enter a
+  page number, then **Read recipe with Claude**. Check the result and **Save**.
+- **Edit**: open a recipe and tap **Edit recipe** to fix anything, add or remove
+  photos, or delete it.
+- **Search**: the search box matches recipe names, ingredients and tags.
+
+## How data is stored
+
+See [docs/data-model.md](docs/data-model.md). In short, each recipe is
+`data/recipes/<id>/recipe.json` plus its photos, and `data/index.json` lists
+them all. Each save is one commit.
+
+This repository is public, so saved recipes and photos are public too. Make
+the repository private if you'd rather they weren't; the app works the same,
+but GitHub Pages on a private repository needs a paid GitHub plan.
+
+## Development
+
+No build step. Serve the folder with any static server, e.g.
+`npx http-server -c-1 .`, and open it in a browser.
+
+`vendor/` holds pre-bundled browser builds of the
+[Anthropic TypeScript SDK](https://github.com/anthropics/anthropic-sdk-typescript)
+(1.20.0) and [ZXing](https://github.com/zxing-js/browser) (0.2.1, barcode
+scanning on iPhone, which lacks the native `BarcodeDetector`). To rebuild:
+
+```sh
+npm i @anthropic-ai/sdk @zxing/browser @zxing/library esbuild
+echo 'export { default as Anthropic } from "@anthropic-ai/sdk";' > sdk-entry.js
+printf 'export { BrowserMultiFormatReader } from "@zxing/browser";\nexport { BarcodeFormat, DecodeHintType } from "@zxing/library";\n' > zxing-entry.js
+npx esbuild sdk-entry.js --bundle --format=esm --platform=browser --minify --outfile=vendor/anthropic-sdk.js
+npx esbuild zxing-entry.js --bundle --format=esm --platform=browser --minify --outfile=vendor/zxing.js
+```
+
+When you change app files, bump `VERSION` in `sw.js` so installed copies pick
+up the new files.
