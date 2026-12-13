@@ -1,7 +1,7 @@
 // Service worker: caches the app shell so the app opens offline and installs
 // cleanly on iOS. Only same-origin app files are cached. Calls to the GitHub
 // and Claude APIs are never intercepted.
-const VERSION = "v2";
+const VERSION = "v3";
 const CACHE = `recipe-shell-${VERSION}`;
 const SHELL = [
   "./",
@@ -27,7 +27,7 @@ const SHELL = [
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "no-cache" })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (event) => {
@@ -47,8 +47,10 @@ self.addEventListener("fetch", (event) => {
 
   // Network first, falling back to the cache, so updates show up as soon as
   // they are deployed while the app still opens without a connection.
+  // cache: "no-cache" asks GitHub Pages whether the file changed instead of
+  // trusting the browser's 10-minute HTTP cache.
   event.respondWith(
-    fetch(req)
+    fetch(req, { cache: "no-cache" })
       .then((res) => {
         if (res.ok) {
           const copy = res.clone();
