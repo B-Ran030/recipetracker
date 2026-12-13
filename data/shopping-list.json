@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13T22:32:48.698Z",
+  "updatedAt": "2026-12-13T22:35:36.785Z",
   "entries": [
     {
       "id": "mxmf62nj02qu",
@@ -355,5 +355,7 @@
       "addedAt": "2026-12-13T22:32:48.698Z"
     }
   ],
-  "done": []
+  "done": [
+    "chicken thigh|weight"
+  ]
 }
