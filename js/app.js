@@ -9,6 +9,7 @@ import { extractRecipe } from "./ai.js";
 import { scanIsbn } from "./barcode.js";
 import { lookupBook, isValidIsbn, toIsbn13 } from "./books.js";
 import { parseRecipeText } from "./parse.js";
+import { APP_VERSION, APP_DATE } from "./version.js";
 import { html, raw, render, toast, setHeader, setActiveTab, busy } from "./ui.js";
 
 const view = document.getElementById("view");
@@ -720,6 +721,13 @@ function viewSettings() {
       <p class="muted small">Keys are stored only on this device and are never saved to the repository.</p>
       <button class="btn primary big" type="submit">Save settings</button>
       <button type="button" class="btn link danger" id="forget">Remove keys from this device</button>
+
+      <section class="panel">
+        <h2>About</h2>
+        <p class="version-line"><b>Version ${APP_VERSION}</b> <span class="muted small">(${APP_DATE})</span></p>
+        <p class="muted small" id="update-status">Checking for updates…</p>
+        <button type="button" class="btn secondary" id="update-now">Reload latest version</button>
+      </section>
     </form>`);
 
   const f = view.querySelector("#settings");
@@ -750,12 +758,54 @@ function viewSettings() {
       toast(`GitHub: ${e.message}`, 5000);
     }
   };
+  // Save the model as soon as it's picked, so it can't be lost by leaving.
+  f.elements.model.onchange = () => {
+    saveSettings({ ...loadSettings(), model: f.elements.model.value });
+    toast(`Model set to ${f.elements.model.selectedOptions[0].textContent.split(" · ")[0]}`);
+  };
+  checkForUpdate(view.querySelector("#update-status"));
+  view.querySelector("#update-now").onclick = forceUpdate;
   view.querySelector("#forget").onclick = () => {
     if (!confirm("Remove the GitHub token and Claude key from this device?")) return;
     saveSettings({ ...loadSettings(), githubToken: "", anthropicKey: "" });
     viewSettings();
     toast("Keys removed");
   };
+}
+
+// ---------------------------------------------------------------- updates
+async function latestVersion() {
+  const res = await fetch(`version.json?t=${Date.now()}`, { cache: "no-store" });
+  if (!res.ok) throw new Error(String(res.status));
+  return res.json();
+}
+
+async function checkForUpdate(el) {
+  try {
+    const latest = await latestVersion();
+    if (!el.isConnected) return;
+    el.textContent = latest.version > APP_VERSION
+      ? `Version ${latest.version} is available. Tap below to load it.`
+      : "You're on the latest version.";
+    el.classList.toggle("update-available", latest.version > APP_VERSION);
+  } catch {
+    if (el.isConnected) el.textContent = "Couldn't check for updates (offline?).";
+  }
+}
+
+/** Drop every cached app file and reload from the network. */
+async function forceUpdate() {
+  const bz = busy("Loading the latest version…");
+  try {
+    if ("serviceWorker" in navigator) {
+      for (const reg of await navigator.serviceWorker.getRegistrations()) await reg.unregister();
+    }
+    if ("caches" in self) {
+      for (const key of await caches.keys()) if (key.startsWith("recipe-shell-")) await caches.delete(key);
+    }
+  } catch {}
+  bz.close();
+  location.replace(`${location.pathname}?v=${Date.now()}#/settings`);
 }
 
 // ---------------------------------------------------------------- start

@@ -191,3 +191,6 @@ input[type="checkbox"] { width: auto; }
 .scanner-frame { position: relative; width: 78%; max-width: 360px; aspect-ratio: 2/1; border: 3px solid rgba(255,255,255,.9); border-radius: 14px; box-shadow: 0 0 0 100vmax rgba(0,0,0,.45); }
 .scanner-hint { position: relative; color: #fff; text-align: center; padding: 0 1.5rem; margin-top: 1.2rem; }
 .scanner-actions { position: absolute; bottom: calc(env(safe-area-inset-bottom) + 24px); }
+
+.version-line { margin: .2rem 0; }
+#update-status.update-available { color: var(--accent); font-weight: 600; }

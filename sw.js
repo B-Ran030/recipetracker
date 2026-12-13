@@ -1,7 +1,7 @@
 // Service worker: caches the app shell so the app opens offline and installs
 // cleanly on iOS. Only same-origin app files are cached. Calls to the GitHub
 // and Claude APIs are never intercepted.
-const VERSION = "v3";
+const VERSION = "v4"; // keep in step with js/version.js and version.json
 const CACHE = `recipe-shell-${VERSION}`;
 const SHELL = [
   "./",
@@ -18,6 +18,7 @@ const SHELL = [
   "js/parse.js",
   "js/settings.js",
   "js/ui.js",
+  "js/version.js",
   "vendor/anthropic-sdk.js",
   "vendor/zxing.js",
   "icons/apple-touch-icon.png",
@@ -44,6 +45,8 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET" || url.origin !== self.location.origin) return;
   // Recipe data in the repo is read through the GitHub API, not from Pages.
   if (url.pathname.includes("/data/")) return;
+  // Always ask the network for the latest version number.
+  if (url.pathname.endsWith("/version.json")) return;
 
   // Network first, falling back to the cache, so updates show up as soon as
   // they are deployed while the app still opens without a connection.

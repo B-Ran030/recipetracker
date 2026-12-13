@@ -83,5 +83,7 @@ npx esbuild sdk-entry.js --bundle --format=esm --platform=browser --minify --out
 npx esbuild zxing-entry.js --bundle --format=esm --platform=browser --minify --outfile=vendor/zxing.js
 ```
 
-When you change app files, bump `VERSION` in `sw.js` so installed copies pick
-up the new files.
+When you change app files, bump the version in `js/version.js`, `version.json`
+and `VERSION` in `sw.js` together. Settings > About shows the installed
+version, compares it with `version.json` on the site, and has a button to load
+the latest.
