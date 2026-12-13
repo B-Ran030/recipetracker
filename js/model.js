@@ -5,7 +5,8 @@
 //   index.json                 summary of every recipe (list, search, filters)
 //   books.json                 recipe books seen so far, keyed by ISBN
 //   recipes/<id>/recipe.json   one recipe
-//   recipes/<id>/photo-1.jpg   original photos (one or more)
+//   recipes/<id>/photo-1.jpg   recipe page photos (one or more)
+//   recipes/<id>/dish-*.jpg    optional photo of the finished dish
 //   recipes/<id>/thumb.jpg     small square thumbnail
 //   shopping-list.json         (step 3) shopping list
 //   calendar.json              (step 4) weekly plan
@@ -68,9 +69,10 @@ export function emptyRecipe() {
       url: "",
       notes: "",
     },
-    photos: [],              // ["photo-1.jpg", ...] relative to the recipe folder
+    photos: [],              // recipe pages: ["photo-1.jpg", ...] relative to the recipe folder
+    dishPhoto: "",           // optional picture of the finished dish, "dish-<stamp>.jpg"
     thumbnail: "",           // "thumb-<stamp>.jpg"
-    thumbnailFrom: "",       // which photo the thumbnail was made from
+    thumbnailFrom: "",       // which photo the thumbnail was made from (dish photo, else first page)
     notes: "",
     createdAt: now,
     updatedAt: now,

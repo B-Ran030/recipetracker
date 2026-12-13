@@ -147,7 +147,7 @@ function loadThumbs(root) {
 // The draft survives navigating to Settings and back within a session.
 let draft = null;
 function newDraft() {
-  return { photos: [], recipe: emptyRecipe(), step: "capture" };
+  return { photos: [], dish: null, recipe: emptyRecipe(), step: "capture" };
 }
 
 async function viewNew() {
@@ -156,7 +156,10 @@ async function viewNew() {
   if (!isConfigured()) { location.hash = "#/settings"; toast("Set up GitHub first."); return; }
   if (!draft) draft = newDraft();
   if (draft.step === "paste") return renderPaste();
-  if (draft.step === "review") return renderEditor(draft.recipe, draft.photos.map((blob) => ({ blob, isNew: true })), { isNew: true });
+  if (draft.step === "review") {
+    const dish = { entry: draft.dish ? { blob: draft.dish, isNew: true } : null };
+    return renderEditor(draft.recipe, draft.photos.map((blob) => ({ blob, isNew: true })), { isNew: true, dish });
+  }
   renderCapture();
 }
 
@@ -164,7 +167,7 @@ function renderCapture() {
   const d = draft;
   render(view, html`
     <section class="panel">
-      <h2>Photos</h2>
+      <h2>Recipe pages</h2>
       <p class="muted">Take one photo per page. Add as many as the recipe needs.</p>
       <ul class="photo-strip" id="photos">
         ${d.photos.map((_, i) => html`<li><img data-i="${i}" alt="Page ${i + 1}"><button class="x" data-remove="${i}" aria-label="Remove photo">&times;</button></li>`)}
@@ -175,13 +178,23 @@ function renderCapture() {
       </div>
     </section>
 
+    <section class="panel">
+      <h2>Dish photo <span class="muted small">(optional)</span></h2>
+      <p class="muted small">A picture of the finished dish, used as the recipe's thumbnail. Without one, the first recipe page is used.</p>
+      ${d.dish ? html`<ul class="photo-strip"><li class="dish"><img id="dish-img" alt="Dish"><button class="x" id="dish-remove" aria-label="Remove dish photo">&times;</button></li></ul>` : ""}
+      <div class="row">
+        <label class="btn secondary"><input type="file" accept="image/*" capture="environment" hidden id="dish-take">${d.dish ? "Retake" : "Take photo"}</label>
+        <label class="btn secondary"><input type="file" accept="image/*" hidden id="dish-pick">Choose photo</label>
+      </div>
+    </section>
+
     <section class="panel" id="book-panel"></section>
 
     <div class="stack">
       <button class="btn primary big" id="extract" ${d.photos.length ? "" : "disabled"}>Read recipe with Claude</button>
       <button class="btn secondary" id="paste">Paste recipe text (free)</button>
       <button class="btn link" id="manual">Type it in myself instead</button>
-      ${d.photos.length ? html`<button class="btn link danger" id="discard">Start over</button>` : ""}
+      ${d.photos.length || d.dish ? html`<button class="btn link danger" id="discard">Start over</button>` : ""}
     </div>`);
 
   view.querySelectorAll("#photos img").forEach((img) => {
@@ -200,6 +213,20 @@ function renderCapture() {
     renderCapture();
   };
   view.querySelector("#take").onchange = (e) => addFiles([...e.target.files]);
+  if (d.dish) {
+    view.querySelector("#dish-img").src = URL.createObjectURL(d.dish);
+    view.querySelector("#dish-remove").onclick = () => { d.dish = null; renderCapture(); };
+  }
+  const setDish = async (file) => {
+    if (!file) return;
+    const b = busy("Preparing photo…");
+    try { d.dish = await resizePhoto(file); }
+    catch (e) { toast(`Couldn't read the photo: ${e.message}`); }
+    finally { b.close(); }
+    renderCapture();
+  };
+  view.querySelector("#dish-take").onchange = (e) => setDish(e.target.files[0]);
+  view.querySelector("#dish-pick").onchange = (e) => setDish(e.target.files[0]);
   view.querySelector("#pick").onchange = (e) => addFiles([...e.target.files]);
 
   bookPicker(view.querySelector("#book-panel"), d.recipe, () => {});
@@ -348,7 +375,8 @@ async function bookPicker(el, recipe, onChange) {
  * Shared editor for new and existing recipes.
  * photos: [{ name } for saved ones, { blob, isNew: true } for new ones]
  */
-function renderEditor(recipe, photos, { isNew }) {
+function renderEditor(recipe, photos, opts) {
+  const { isNew, dish } = opts;
   const r = recipe;
   setHeader(isNew ? "Review recipe" : "Edit recipe", { back: !isNew });
 
@@ -395,7 +423,14 @@ function renderEditor(recipe, photos, { isNew }) {
       </section>
 
       <section class="panel">
-        <h2>Photos</h2>
+        <h2>Dish photo <span class="muted small">(optional)</span></h2>
+        <p class="muted small">Used as the thumbnail. Without one, the first recipe page is used.</p>
+        ${dish.entry ? html`<ul class="photo-strip"><li class="dish"><img id="ed-dish-img" alt="Dish"><button type="button" class="x" id="ed-dish-remove" aria-label="Remove dish photo">&times;</button></li></ul>` : ""}
+        <label class="btn secondary"><input type="file" accept="image/*" hidden id="ed-dish">${dish.entry ? "Replace dish photo" : "Add dish photo"}</label>
+      </section>
+
+      <section class="panel">
+        <h2>Recipe pages</h2>
         <ul class="photo-strip" id="ed-photos">
           ${photos.map((p, i) => html`<li><img data-i="${i}" alt="Photo ${i + 1}"><button type="button" class="x" data-del-photo="${i}" aria-label="Remove photo">&times;</button></li>`)}
         </ul>
@@ -430,27 +465,44 @@ function renderEditor(recipe, photos, { isNew }) {
     img.src = p.blob ? URL.createObjectURL(p.blob) : await gh.imageUrl(`${recipeDir(r.id)}/${p.name}`).catch(() => "");
   });
   const sync = () => readForm(r);
+  const syncDraft = () => { if (isNew) { draft.photos = photos.map((p) => p.blob); draft.dish = dish.entry?.blob || null; } };
+  if (dish.entry) {
+    const img = view.querySelector("#ed-dish-img");
+    (dish.entry.blob ? Promise.resolve(URL.createObjectURL(dish.entry.blob)) : gh.imageUrl(`${recipeDir(r.id)}/${dish.entry.name}`))
+      .then((u) => { img.src = u; }).catch(() => {});
+    view.querySelector("#ed-dish-remove").onclick = () => { sync(); dish.entry = null; syncDraft(); renderEditor(r, photos, opts); };
+  }
+  view.querySelector("#ed-dish").onchange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    sync();
+    const bz = busy("Preparing photo…");
+    try { dish.entry = { blob: await resizePhoto(file), isNew: true }; }
+    finally { bz.close(); }
+    syncDraft();
+    renderEditor(r, photos, opts);
+  };
   view.querySelectorAll("[data-del-photo]").forEach((b) => b.onclick = () => {
     sync();
     photos.splice(Number(b.dataset.delPhoto), 1);
-    if (isNew) draft.photos = photos.map((p) => p.blob);
-    renderEditor(r, photos, { isNew });
+    syncDraft();
+    renderEditor(r, photos, opts);
   });
   view.querySelector("#ed-add").onchange = async (e) => {
     sync();
     const bz = busy("Preparing photos…");
     try { for (const f of e.target.files) photos.push({ blob: await resizePhoto(f), isNew: true }); }
     finally { bz.close(); }
-    if (isNew) draft.photos = photos.map((p) => p.blob);
-    renderEditor(r, photos, { isNew });
+    syncDraft();
+    renderEditor(r, photos, opts);
   };
 
   bookPicker(view.querySelector("#ed-book"), r, () => {});
 
-  view.querySelector("#add-ing").onclick = () => { sync(); r.ingredients.push(emptyIngredient()); renderEditor(r, photos, { isNew }); focusLast("#ings .ing [data-f=item]"); };
-  view.querySelector("#add-step").onclick = () => { sync(); r.instructions.push({ group: "", text: "" }); renderEditor(r, photos, { isNew }); focusLast("#steps textarea"); };
-  view.querySelectorAll("[data-del-ing]").forEach((b) => b.onclick = () => { sync(); r.ingredients.splice(Number(b.dataset.delIng), 1); renderEditor(r, photos, { isNew }); });
-  view.querySelectorAll("[data-del-step]").forEach((b) => b.onclick = () => { sync(); r.instructions.splice(Number(b.dataset.delStep), 1); renderEditor(r, photos, { isNew }); });
+  view.querySelector("#add-ing").onclick = () => { sync(); r.ingredients.push(emptyIngredient()); renderEditor(r, photos, opts); focusLast("#ings .ing [data-f=item]"); };
+  view.querySelector("#add-step").onclick = () => { sync(); r.instructions.push({ group: "", text: "" }); renderEditor(r, photos, opts); focusLast("#steps textarea"); };
+  view.querySelectorAll("[data-del-ing]").forEach((b) => b.onclick = () => { sync(); r.ingredients.splice(Number(b.dataset.delIng), 1); renderEditor(r, photos, opts); });
+  view.querySelectorAll("[data-del-step]").forEach((b) => b.onclick = () => { sync(); r.instructions.splice(Number(b.dataset.delStep), 1); renderEditor(r, photos, opts); });
 
   view.querySelector("#back-to-photos")?.addEventListener("click", () => { sync(); draft.step = "capture"; renderCapture(); setHeader("Add recipe"); });
   view.querySelector("#delete")?.addEventListener("click", () => deleteRecipe(r));
@@ -461,7 +513,7 @@ function renderEditor(recipe, photos, { isNew }) {
     if (!r.title.trim()) { toast("Give the recipe a title."); return; }
     const bz = busy("Saving to GitHub…");
     try {
-      await saveRecipe(r, photos);
+      await saveRecipe(r, photos, dish);
       bz.close();
       toast("Saved");
       if (isNew) draft = null;
@@ -515,7 +567,7 @@ function readForm(r) {
 }
 
 // ---------------------------------------------------------------- save / delete
-async function saveRecipe(r, photos) {
+async function saveRecipe(r, photos, dish = { entry: null }) {
   const isFirstSave = !r.id;
   if (isFirstSave) r.id = newRecipeId(r.title);
   r.ingredients = r.ingredients.filter((i) => i.item || i.text);
@@ -534,10 +586,22 @@ async function saveRecipe(r, photos) {
   const removed = (r.photos || []).filter((name) => !photos.some((p) => p.name === name));
   r.photos = photos.map((p) => p.name);
 
-  // Thumbnail from the first photo, rebuilt whenever the first photo changes.
   const files = [...newFiles];
   const deletes = removed.map((name) => `${recipeDir(r.id)}/${name}`);
-  const first = photos[0];
+
+  // Dish photo: saved under a new name whenever it's replaced.
+  const d = dish.entry;
+  if (d?.blob && d.isNew) {
+    d.name = `dish-${Date.now().toString(36)}.jpg`;
+    files.push({ path: `${recipeDir(r.id)}/${d.name}`, blob: d.blob });
+    newFiles.push({ path: `${recipeDir(r.id)}/${d.name}`, blob: d.blob });
+  }
+  if (r.dishPhoto && r.dishPhoto !== d?.name) deletes.push(`${recipeDir(r.id)}/${r.dishPhoto}`);
+  r.dishPhoto = d?.name || "";
+
+  // Thumbnail from the dish photo, else the first recipe page. Rebuilt
+  // whenever that source changes.
+  const first = d || photos[0];
   let thumbBlob = null;
   const thumbSource = first ? `${first.name}` : "";
   if (first && (r.thumbnailFrom !== thumbSource || !r.thumbnail)) {
@@ -576,6 +640,7 @@ async function saveRecipe(r, photos) {
   for (const f of newFiles) await gh.primeImage(f.path, f.blob);
   if (thumbBlob) await gh.primeImage(`${recipeDir(r.id)}/${r.thumbnail}`, thumbBlob);
   photos.forEach((p) => { p.isNew = false; });
+  if (d) d.isNew = false;
   recipeCache.set(r.id, JSON.parse(recipeText));
 }
 
@@ -631,7 +696,7 @@ async function viewRecipe(id) {
 
   render(view, html`
     <article class="recipe">
-      ${r.photos?.length ? html`<div class="gallery">${r.photos.map((p) => html`<div class="gallery-item" data-img="${recipeDir(r.id)}/${p}"></div>`)}</div>` : ""}
+      ${r.photos?.length || r.dishPhoto ? html`<div class="gallery">${[r.dishPhoto, ...(r.photos || [])].filter(Boolean).map((p) => html`<div class="gallery-item" data-img="${recipeDir(r.id)}/${p}"></div>`)}</div>` : ""}
       <h2 class="recipe-title">${r.title}</h2>
       ${r.description ? html`<p class="muted">${r.description}</p>` : ""}
       ${tags.length ? html`<div class="chips">${tags.map((t) => html`<span class="chip">${t}</span>`)}</div>` : ""}
@@ -682,7 +747,7 @@ async function viewEdit(id) {
   if (!r) { location.hash = "#/"; return; }
   const copy = structuredClone(r);
   if (!copy.instructions.length) copy.instructions.push({ group: "", text: "" });
-  renderEditor(copy, (copy.photos || []).map((name) => ({ name })), { isNew: false });
+  renderEditor(copy, (copy.photos || []).map((name) => ({ name })), { isNew: false, dish: { entry: copy.dishPhoto ? { name: copy.dishPhoto } : null } });
 }
 
 // ---------------------------------------------------------------- settings
@@ -822,7 +887,7 @@ if ("serviceWorker" in navigator) {
   let reloaded = false;
   const hadController = Boolean(navigator.serviceWorker.controller);
   navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (!hadController || reloaded || (draft && draft.photos.length)) return;
+    if (!hadController || reloaded || (draft && (draft.photos.length || draft.dish))) return;
     reloaded = true;
     location.reload();
   });

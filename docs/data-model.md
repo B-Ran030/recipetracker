@@ -9,7 +9,8 @@ data/
   index.json                     summary of every recipe, used for the list, search and filters
   books.json                     cookbooks scanned so far, keyed by ISBN-13
   recipes/<id>/recipe.json       one recipe
-  recipes/<id>/photo-1.jpg ...   the photos it was read from (long edge 1600px)
+  recipes/<id>/photo-1.jpg ...   the recipe page photos it was read from (long edge 1600px)
+  recipes/<id>/dish-<stamp>.jpg  optional photo of the finished dish
   recipes/<id>/thumb-<stamp>.jpg square thumbnail (360px)
   shopping-list.json             step 3
   calendar.json                  step 4
@@ -34,8 +35,9 @@ data/
 | `source.book` | `{ isbn, title, authors[], publisher, year, coverUrl }` or null | |
 | `source.page` | string or null | e.g. `"112"` or `"112-113"` |
 | `source.url`, `source.notes` | string | |
-| `photos` | string[] | file names in the recipe folder |
-| `thumbnail`, `thumbnailFrom` | string | thumbnail file and the photo it was made from |
+| `photos` | string[] | recipe page photos, file names in the recipe folder |
+| `dishPhoto` | string | optional photo of the finished dish; empty if none |
+| `thumbnail`, `thumbnailFrom` | string | thumbnail file and the photo it was made from (the dish photo, else the first page) |
 | `notes` | string | |
 | `createdAt`, `updatedAt` | ISO date string | |
 
