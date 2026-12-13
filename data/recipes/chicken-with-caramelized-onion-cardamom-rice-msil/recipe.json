@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "id": "chicken-with-caramelized-onion-cardamom-rice-msil",
+  "title": "Chicken with caramelized onion & cardamom rice",
+  "description": "Rice is a staple Palestinian grain, and cooking meat with rice and water in one pot adds a good meaty flavor while keeping things simple, with no stock needed and only one pot used.",
+  "servings": 4,
+  "yield": "",
+  "prepTime": "",
+  "cookTime": "",
+  "totalTime": "",
+  "ingredients": [
+    {
+      "group": "",
+      "quantity": 3,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "sugar",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "3 tbsp / 40 g sugar"
+    },
+    {
+      "group": "",
+      "quantity": 3,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "water",
+      "descriptor": "scant",
+      "preparation": "",
+      "optional": false,
+      "text": "scant 3 tbsp / 40 ml water"
+    },
+    {
+      "group": "",
+      "quantity": 2.5,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "barberry",
+      "descriptor": "or currants, see page 105",
+      "preparation": "",
+      "optional": false,
+      "text": "2½ tbsp / 25 g barberries (or currants; see page 105)"
+    },
+    {
+      "group": "",
+      "quantity": 4,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "olive oil",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "4 tbsp olive oil"
+    },
+    {
+      "group": "",
+      "quantity": 2,
+      "quantityMax": null,
+      "unit": "",
+      "item": "onion",
+      "descriptor": "medium",
+      "preparation": "thinly sliced",
+      "optional": false,
+      "text": "2 medium onions, thinly sliced (2 cups / 250 g in total)"
+    },
+    {
+      "group": "",
+      "quantity": 2.25,
+      "quantityMax": null,
+      "unit": "lb",
+      "item": "chicken thigh",
+      "descriptor": "skin-on, bone-in, or 1 whole chicken",
+      "preparation": "quartered if using whole chicken",
+      "optional": false,
+      "text": "2¼ lb / 1 kg skin-on, bone-in chicken thighs, or 1 whole chicken, quartered"
+    },
+    {
+      "group": "",
+      "quantity": 10,
+      "quantityMax": null,
+      "unit": "",
+      "item": "cardamom pod",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "10 cardamom pods"
+    },
+    {
+      "group": "",
+      "quantity": 0.25,
+      "quantityMax": null,
+      "unit": "tsp",
+      "item": "clove",
+      "descriptor": "whole, rounded",
+      "preparation": "",
+      "optional": false,
+      "text": "rounded ¼ tsp whole cloves"
+    },
+    {
+      "group": "",
+      "quantity": 2,
+      "quantityMax": null,
+      "unit": "",
+      "item": "cinnamon stick",
+      "descriptor": "long",
+      "preparation": "broken in two",
+      "optional": false,
+      "text": "2 long cinnamon sticks, broken in two"
+    },
+    {
+      "group": "",
+      "quantity": 1.6666666666666665,
+      "quantityMax": null,
+      "unit": "cup",
+      "item": "basmati rice",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "1 2/3 cup basmati rice"
+    },
+    {
+      "group": "",
+      "quantity": 2.25,
+      "quantityMax": null,
+      "unit": "cup",
+      "item": "water",
+      "descriptor": "",
+      "preparation": "boiling",
+      "optional": false,
+      "text": "2¼ cups / 550 ml boiling water"
+    },
+    {
+      "group": "",
+      "quantity": 1.5,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "parsley",
+      "descriptor": "flat-leaf",
+      "preparation": "chopped",
+      "optional": false,
+      "text": "1½ tbsp / 5 g flat-leaf parsley leaves, chopped"
+    },
+    {
+      "group": "",
+      "quantity": 0.5,
+      "quantityMax": null,
+      "unit": "cup",
+      "item": "dill",
+      "descriptor": "",
+      "preparation": "chopped",
+      "optional": false,
+      "text": "½ cup / 5 g dill leaves, chopped"
+    },
+    {
+      "group": "",
+      "quantity": 0.25,
+      "quantityMax": null,
+      "unit": "cup",
+      "item": "cilantro",
+      "descriptor": "",
+      "preparation": "chopped",
+      "optional": false,
+      "text": "¼ cup / 5 g cilantro leaves, chopped"
+    },
+    {
+      "group": "",
+      "quantity": 0.3333333333333333,
+      "quantityMax": null,
+      "unit": "cup",
+      "item": "greek yogurt",
+      "descriptor": "",
+      "preparation": "mixed with 2 tbsp olive oil",
+      "optional": true,
+      "text": "1/3 cup greek yogurt, mixed with 2 tbsp olive oil (optional)"
+    },
+    {
+      "group": "",
+      "quantity": null,
+      "quantityMax": null,
+      "unit": "",
+      "item": "salt and black pepper",
+      "descriptor": "",
+      "preparation": "freshly ground",
+      "optional": false,
+      "text": "salt and freshly ground black pepper"
+    }
+  ],
+  "instructions": [
+    {
+      "group": "",
+      "text": "Put the sugar and water in a small saucepan and heat until the sugar dissolves. Remove from the heat, add the barberries, and set aside to soak. If using currants, you do not need to soak them in this way."
+    },
+    {
+      "group": "",
+      "text": "Meanwhile, heat half the olive oil in a large sauté pan for which you have a lid over medium heat, add the onion, and cook for 10 to 15 minutes, stirring occasionally, until the onion has turned a deep golden brown. Transfer the onion to a small bowl and wipe the pan clean."
+    },
+    {
+      "group": "",
+      "text": "Place the chicken in a large mixing bowl and season with 1½ teaspoons each salt and black pepper. Add the remaining olive oil, cardamom, cloves, and cinnamon and use your hands to mix everything together well. Heat the frying pan again and place the chicken and spices in it. Sear for 5 minutes on each side and remove from the pan (this is important as it part-cooks the chicken). The spices can stay in the pan, but don't worry if they stick to the bottom. Remove most of the remaining oil as well, leaving just a thin film at the bottom. Add the rice, caramelized onion, 1 teaspoon salt, and plenty of black pepper. Drain the barberries and add them as well. Stir well and return the seared chicken to the pan, pushing it into the rice."
+    },
+    {
+      "group": "",
+      "text": "Pour the boiling water over the rice and chicken, cover the pan, and cook over very low heat for 30 minutes. Take the pan off the heat, remove the lid, quickly place a clean tea towel over the pan, and seal again with the lid. Leave the dish undisturbed for another 10 minutes. Finally, add the herbs and use a fork to stir them in and fluff up the rice. Taste and add more salt and pepper if needed. Serve hot or warm with yogurt if you like."
+    }
+  ],
+  "tags": {
+    "auto": {
+      "cuisine": [
+        "palestinian"
+      ],
+      "dishType": [
+        "rice dish",
+        "casserole"
+      ],
+      "primaryIngredients": [
+        "chicken",
+        "rice"
+      ]
+    },
+    "manual": []
+  },
+  "rating": null,
+  "source": {
+    "book": {
+      "isbn": "9781607743941",
+      "title": "Jerusalem: A Cookbook",
+      "authors": [
+        "Yotam Ottolenghi",
+        "Sami Tamimi"
+      ],
+      "publisher": "Ten Speed Press",
+      "year": "2012",
+      "coverUrl": "https://covers.openlibrary.org/b/id/7265264-M.jpg"
+    },
+    "page": "184",
+    "url": "",
+    "notes": ""
+  },
+  "photos": [
+    "photo-1.jpg"
+  ],
+  "thumbnail": "thumb-mxmasvqy.jpg",
+  "thumbnailFrom": "photo-1.jpg",
+  "notes": "For an Aleppine variation, replace the chicken with 2-inch / 5cm pieces of good stewing beef. Boil it in some water with the spices until tender, 1 to 2 hours. Add liquid as needed to total 2 cups / 500 ml before adding the rice and onion. At the end, you can also stir in some cooked and skinned fava beans.",
+  "createdAt": "2026-12-13T20:21:09.816Z",
+  "updatedAt": "2026-12-13T20:30:26.681Z"
+}
