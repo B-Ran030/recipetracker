@@ -5,7 +5,8 @@ import {
   emptyIndex, toIndexEntry, newRecipeId, ingredientLabel, formatQuantity, parseQuantity,
 } from "./model.js";
 import { resizePhoto, makeThumbnail } from "./images.js";
-import { extractRecipe } from "./ai.js";
+import { extractRecipe, extractRecipeFromText, extractRecipeFromUrl } from "./ai.js";
+import * as web from "./webimport.js";
 import { scanIsbn } from "./barcode.js";
 import { lookupBook, isValidIsbn, toIsbn13 } from "./books.js";
 import { parseRecipeText, parseIngredientLine } from "./parse.js";
@@ -283,6 +284,10 @@ async function saveRecipeData(r) {
   recipeCache.set(r.id, JSON.parse(text));
 }
 
+function hostOf(url) {
+  try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return "the web"; }
+}
+
 // ---------------------------------------------------------------- new recipe
 // The draft survives navigating to Settings and back within a session.
 let draft = null;
@@ -296,6 +301,7 @@ async function viewNew() {
   if (!isConfigured()) { location.hash = "#/settings"; toast("Set up GitHub first."); return; }
   if (!draft) draft = newDraft();
   if (draft.step === "paste") return renderPaste();
+  if (draft.step === "link") return renderLink();
   if (draft.step === "review") {
     const dish = { entry: draft.dish ? { blob: draft.dish, isNew: true } : null };
     return renderEditor(draft.recipe, draft.photos.map((blob) => ({ blob, isNew: true })), { isNew: true, dish });
@@ -332,6 +338,7 @@ function renderCapture() {
 
     <div class="stack">
       <button class="btn primary big" id="extract" ${d.photos.length ? "" : "disabled"}>Read recipe with Claude</button>
+      <button class="btn secondary" id="link">Import from a webpage link</button>
       <button class="btn secondary" id="paste">Paste recipe text (free)</button>
       <button class="btn link" id="manual">Type it in myself instead</button>
       ${d.photos.length || d.dish ? html`<button class="btn link danger" id="discard">Start over</button>` : ""}
@@ -372,6 +379,7 @@ function renderCapture() {
   bookPicker(view.querySelector("#book-panel"), d.recipe, () => {});
 
   view.querySelector("#paste").onclick = () => { d.step = "paste"; viewNew(); };
+  view.querySelector("#link").onclick = () => { d.step = "link"; viewNew(); };
   view.querySelector("#manual").onclick = () => {
     if (!d.recipe.ingredients.length) d.recipe.ingredients.push(emptyIngredient());
     if (!d.recipe.instructions.length) d.recipe.instructions.push({ group: "", text: "" });
@@ -424,6 +432,104 @@ function renderPaste() {
     d.step = "review";
     viewNew();
   };
+}
+
+function renderLink() {
+  const d = draft;
+  render(view, html`
+    <section class="panel stack">
+      <h2>Import from a webpage</h2>
+      <p class="muted small">Paste the link to a recipe page. In Safari, tap <b>Share</b> then <b>Copy</b> to copy the link. Most recipe sites include the recipe in a form the app can read for free. For other pages, Claude reads the page (about 0.3¢ with Haiku).</p>
+      <input type="url" id="link-url" inputmode="url" autocapitalize="off" autocorrect="off" placeholder="https://…" value="${d.link || ""}" enterkeyhint="go">
+      <button class="btn secondary" id="link-paste" type="button">Paste link</button>
+    </section>
+    <div class="stack">
+      <button class="btn primary big" id="link-go">Import recipe</button>
+      <button class="btn link" id="link-back">Back</button>
+    </div>`);
+  const input = view.querySelector("#link-url");
+  input.oninput = () => { d.link = input.value; };
+  view.querySelector("#link-back").onclick = () => { d.step = "capture"; viewNew(); };
+  const pasteBtn = view.querySelector("#link-paste");
+  if (!navigator.clipboard?.readText) pasteBtn.hidden = true;
+  pasteBtn.onclick = async () => {
+    try { input.value = d.link = (await navigator.clipboard.readText()).trim(); }
+    catch { toast("Couldn't read the clipboard. Long-press the box and tap Paste."); }
+  };
+  const go = async () => {
+    const url = web.normalizeUrl(input.value);
+    if (!url) { toast("That doesn't look like a web link."); return; }
+    d.link = url;
+    const b = busy("Fetching the page…");
+    try {
+      const how = await importFromLink(d, url, b.update);
+      b.close();
+      d.step = "review";
+      viewNew();
+      toast(how, 4000);
+    } catch (e) {
+      b.close();
+      toast(e.message || String(e), 6000);
+    }
+  };
+  view.querySelector("#link-go").onclick = go;
+  input.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); go(); } };
+}
+
+// Fills the draft from a recipe webpage. Returns a note on how it was read.
+async function importFromLink(d, url, onStatus) {
+  const r = d.recipe;
+  const htmlText = await web.fetchPage(url, { onStatus });
+  let imageUrl = "", how = "";
+  const doc = htmlText ? web.parseHtml(htmlText) : null;
+  const node = doc ? web.findRecipeJsonLd(doc) : null;
+  const fromLd = node ? web.recipeFromJsonLd(node) : null;
+
+  if (fromLd && fromLd.ingredients.length && fromLd.instructions.length) {
+    for (const k of ["title", "description", "yield", "prepTime", "cookTime", "totalTime"]) if (fromLd[k]) r[k] = fromLd[k];
+    if (fromLd.servings != null) r.servings = fromLd.servings;
+    r.ingredients = fromLd.ingredients;
+    r.instructions = fromLd.instructions;
+    r.tags.auto = { cuisine: fromLd.cuisine, dishType: fromLd.dishType, primaryIngredients: [] };
+    imageUrl = fromLd.imageUrl;
+    how = "Read the recipe from the page for free. Check it over, then save.";
+  } else if (doc && hasAi()) {
+    const x = await extractRecipeFromText(web.pageText(doc), url, { onStatus });
+    await applyExtraction(r, x);
+    imageUrl = x.imageUrl || fromLd?.imageUrl || "";
+    how = "Claude read the page. Check it over, then save.";
+  } else if (doc) {
+    const p = parseRecipeText(web.pageText(doc));
+    if (!p.ingredients.length) throw new Error("This page has no recipe data the app can read for free. Add a Claude key in Settings, or copy the recipe text and use Paste recipe text.");
+    for (const k of ["title", "description", "yield", "prepTime", "cookTime", "totalTime"]) if (p[k]) r[k] = p[k];
+    if (p.servings != null) r.servings = p.servings;
+    r.ingredients = p.ingredients;
+    r.instructions = p.instructions.length ? p.instructions : [{ group: "", text: "" }];
+    imageUrl = fromLd?.imageUrl || "";
+    how = "This page had no recipe data, so it was split up by guesswork. Check it carefully.";
+  } else if (hasAi()) {
+    const x = await extractRecipeFromUrl(url, { onStatus });
+    await applyExtraction(r, x);
+    imageUrl = x.imageUrl || "";
+    how = "Claude opened the page. Check it over, then save.";
+  } else {
+    throw new Error("Couldn't open that page from here. Copy the recipe text and use Paste recipe text instead.");
+  }
+
+  if (!r.title && doc) r.title = web.cleanText(doc.querySelector('meta[property="og:title"]')?.content || doc.title);
+  if (!r.ingredients.length) r.ingredients = [emptyIngredient()];
+  if (!r.instructions.length) r.instructions = [{ group: "", text: "" }];
+  r.source.url = url;
+
+  imageUrl = web.absoluteUrl(imageUrl || (doc ? web.pageImage(doc) : ""), url);
+  if (imageUrl && !d.dish) {
+    onStatus?.("Getting the photo…");
+    try {
+      const blob = await web.fetchImage(imageUrl);
+      if (blob) d.dish = await resizePhoto(blob);
+    } catch { /* no photo is fine */ }
+  }
+  return how;
 }
 
 async function applyExtraction(r, x) {
@@ -565,6 +671,7 @@ function renderEditor(recipe, photos, opts) {
           <label class="field"><span>Prep time</span><input name="prepTime" value="${r.prepTime}"></label>
           <label class="field"><span>Cook time</span><input name="cookTime" value="${r.cookTime}"></label>
         </div>
+        <label class="field"><span>Web page <span class="muted small">(optional)</span></span><input name="sourceUrl" type="url" inputmode="url" autocapitalize="off" value="${r.source?.url || ""}" placeholder="https://…"></label>
         <div class="field"><span>Rating</span><div id="ed-rating">${starsHtml(r.rating, { interactive: true, size: "big" })}</div></div>
       </section>
 
@@ -728,6 +835,7 @@ function readForm(r) {
   r.prepTime = v("prepTime").trim();
   r.cookTime = v("cookTime").trim();
   r.notes = v("notes").trim();
+  r.source = { ...(r.source || {}), url: web.normalizeUrl(v("sourceUrl")) || "" };
   r.ingredients = [...f.querySelectorAll("#ings .ing")].map((li) => {
     const old = r.ingredients[Number(li.dataset.idx)] || emptyIngredient();
     const g = (k) => li.querySelector(`[data-f=${k}]`);
@@ -1180,6 +1288,7 @@ async function viewRecipe(id) {
             <div class="muted small">${(b?.authors || []).join(", ")}${r.source.page ? ` · page ${r.source.page}` : ""}</div>
           </div>
         </div>` : ""}
+      ${/^https?:/.test(r.source?.url || "") ? html`<p class="small"><a href="${r.source.url}" target="_blank" rel="noopener noreferrer">Original recipe on ${hostOf(r.source.url)} &#8599;</a></p>` : ""}
 
       <h3>Ingredients</h3>
       ${groups(r.ingredients || []).map((g) => html`

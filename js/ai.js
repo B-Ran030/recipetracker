@@ -71,54 +71,105 @@ Split every ingredient line into quantity, unit, item, descriptor and preparatio
 Use the 'unit' enum: map 'tablespoons'/'T' to 'tbsp', 'teaspoons'/'t' to 'tsp', 'ounces' to 'oz', 'pounds' to 'lb', 'grams' to 'g', and so on.
 Tags (cuisine, dishType, primaryIngredients) should be short, lowercase and reusable across many recipes.`;
 
-export async function extractRecipe(photoBlobs, { onStatus } = {}) {
+function client() {
   const s = loadSettings();
   if (!s.anthropicKey) throw new Error("Add your Claude API key in Settings first.");
+  // The key is the user's own and stays on this device; there is no server.
+  return { s, client: new Anthropic({ apiKey: s.anthropicKey, dangerouslyAllowBrowser: true }) };
+}
 
-  const client = new Anthropic({
-    apiKey: s.anthropicKey,
-    // The key is the user's own and stays on this device; there is no server.
-    dangerouslyAllowBrowser: true,
-  });
+function friendlyError(e) {
+  if (e instanceof Anthropic.AuthenticationError) return new Error("Claude rejected the API key. Check it in Settings.");
+  if (e instanceof Anthropic.PermissionDeniedError) return new Error("This API key isn't allowed to use that model.");
+  if (e instanceof Anthropic.RateLimitError) return new Error("Claude is rate limiting requests. Try again in a minute.");
+  if (e instanceof Anthropic.BadRequestError) return new Error(`Claude couldn't process the request: ${e.message}`);
+  if (e instanceof Anthropic.APIConnectionError) return new Error("Couldn't reach Claude. Check your connection.");
+  return e;
+}
 
+// Sends one request (continuing server-tool turns that pause) and returns the
+// parsed JSON answer.
+async function ask({ system, content, schema, tools, what }) {
+  const { s, client: c } = client();
+  const model = s.model || DEFAULT_MODEL;
+  // Server-side refusal fallback exists for Opus and Sonnet, not for Haiku.
+  const fallback = /^claude-haiku/.test(model) ? {} : { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" };
+  const messages = [{ role: "user", content }];
+  let response;
+  for (let turn = 0; turn < 4; turn++) {
+    try {
+      response = await c.beta.messages.create({
+        model,
+        max_tokens: 16000,
+        ...fallback,
+        ...(tools ? { tools } : {}),
+        output_config: { effort: "medium", format: { type: "json_schema", schema } },
+        system,
+        messages,
+      });
+    } catch (e) {
+      throw friendlyError(e);
+    }
+    if (response.stop_reason !== "pause_turn") break;
+    messages.push({ role: "assistant", content: response.content });
+  }
+
+  if (response.stop_reason === "refusal") throw new Error(`Claude declined to read ${what}.`);
+  if (response.stop_reason === "max_tokens") throw new Error("The recipe was too long to read in one go.");
+  if (response.stop_reason === "pause_turn") throw new Error("Claude took too long reading the page. Try again.");
+  const blocks = response.content.filter((b) => b.type === "text");
+  const text = blocks.length ? blocks[blocks.length - 1].text : "";
+  let data;
+  try { data = JSON.parse(text); } catch { throw new Error("Claude's answer couldn't be read. Try again."); }
+  if (!data.found) throw new Error(`No recipe found in ${what}.`);
+  return data;
+}
+
+export async function extractRecipe(photoBlobs, { onStatus } = {}) {
   const content = [];
   for (const [i, blob] of photoBlobs.entries()) {
     content.push({ type: "text", text: `Photo ${i + 1} of ${photoBlobs.length}:` });
     content.push({ type: "image", source: { type: "base64", media_type: "image/jpeg", data: await blobToBase64(blob) } });
   }
   content.push({ type: "text", text: "Transcribe this recipe." });
-
   onStatus?.("Reading the recipe…");
-  const model = s.model || DEFAULT_MODEL;
-  // Server-side refusal fallback exists for Opus and Sonnet, not for Haiku.
-  const fallback = /^claude-haiku/.test(model) ? {} : { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" };
-  let response;
-  try {
-    response = await client.beta.messages.create({
-      model,
-      max_tokens: 16000,
-      ...fallback,
-      output_config: {
-        effort: "medium",
-        format: { type: "json_schema", schema: RECIPE_SCHEMA },
-      },
-      system: SYSTEM,
-      messages: [{ role: "user", content }],
-    });
-  } catch (e) {
-    if (e instanceof Anthropic.AuthenticationError) throw new Error("Claude rejected the API key. Check it in Settings.");
-    if (e instanceof Anthropic.PermissionDeniedError) throw new Error("This API key isn't allowed to use that model.");
-    if (e instanceof Anthropic.RateLimitError) throw new Error("Claude is rate limiting requests. Try again in a minute.");
-    if (e instanceof Anthropic.BadRequestError) throw new Error(`Claude couldn't process the request: ${e.message}`);
-    if (e instanceof Anthropic.APIConnectionError) throw new Error("Couldn't reach Claude. Check your connection.");
-    throw e;
-  }
+  return ask({ system: SYSTEM, content, schema: RECIPE_SCHEMA, what: "these photos" });
+}
 
-  if (response.stop_reason === "refusal") throw new Error("Claude declined to read these photos.");
-  if (response.stop_reason === "max_tokens") throw new Error("The recipe was too long to read in one go. Try fewer photos.");
-  const text = response.content.filter((b) => b.type === "text").map((b) => b.text).join("");
-  let data;
-  try { data = JSON.parse(text); } catch { throw new Error("Claude's answer couldn't be read. Try again."); }
-  if (!data.found) throw new Error("No recipe found in these photos.");
-  return data;
+// ------------------------------------------------------------ web pages
+const WEB_SCHEMA = {
+  ...RECIPE_SCHEMA,
+  required: [...RECIPE_SCHEMA.required, "imageUrl"],
+  properties: {
+    ...RECIPE_SCHEMA.properties,
+    found: { type: "boolean", description: "False if the page doesn't contain a recipe." },
+    imageUrl: nullable({ type: "string", description: "Absolute URL of the main photo of the finished dish, if the page has one." }),
+  },
+};
+
+const WEB_SYSTEM = `You copy recipes from web pages into structured data.
+Recipe blogs wrap the recipe in long stories, ads and comments: ignore those and take only the recipe itself (usually the recipe card).
+Copy wording faithfully; do not invent ingredients or steps. Set pageNumber, isbn and bookTitle to null.
+Split every ingredient line into quantity, unit, item, descriptor and preparation so amounts can be added up on a shopping list.
+Use the 'unit' enum: map 'tablespoons'/'T' to 'tbsp', 'teaspoons'/'t' to 'tsp', 'ounces' to 'oz', 'pounds' to 'lb', 'grams' to 'g', and so on.
+Tags (cuisine, dishType, primaryIngredients) should be short, lowercase and reusable across many recipes.`;
+
+/** Page text already fetched on the device: Claude only reads it. */
+export async function extractRecipeFromText(text, url, { onStatus } = {}) {
+  onStatus?.("Reading the page with Claude…");
+  const content = [{ type: "text", text: `Recipe page ${url}\n\n<page>\n${text}\n</page>\n\nCopy the recipe from this page.` }];
+  return ask({ system: WEB_SYSTEM, content, schema: WEB_SCHEMA, what: "that page" });
+}
+
+/** The page couldn't be fetched from the phone: Claude fetches it itself. */
+export async function extractRecipeFromUrl(url, { onStatus } = {}) {
+  onStatus?.("Asking Claude to open the page…");
+  const content = [{ type: "text", text: `Open ${url} with web_fetch and copy the recipe on it.` }];
+  return ask({
+    system: WEB_SYSTEM,
+    content,
+    schema: WEB_SCHEMA,
+    tools: [{ type: "web_fetch_20260318", name: "web_fetch", max_uses: 2 }],
+    what: "that page",
+  });
 }
