@@ -10,6 +10,7 @@ import { scanIsbn } from "./barcode.js";
 import { lookupBook, isValidIsbn, toIsbn13 } from "./books.js";
 import { parseRecipeText, parseIngredientLine } from "./parse.js";
 import * as shop from "./shopping.js";
+import * as cal from "./calendar.js";
 import { APP_VERSION, APP_DATE } from "./version.js";
 import { html, raw, render, toast, setHeader, setActiveTab, busy } from "./ui.js";
 
@@ -55,6 +56,7 @@ const routes = [
   [/^#\/edit\/([^/]+)$/, viewEdit],
   [/^#\/settings$/, viewSettings],
   [/^#\/list$/, viewShopping],
+  [/^#\/week$/, viewWeek],
 ];
 
 async function route() {
@@ -968,6 +970,172 @@ async function viewShopping() {
   if (location.hash === "#/list") draw();
 }
 
+// ---------------------------------------------------------------- weekly plan
+const calError = (e) => toast(`Couldn't save the plan: ${e.message}`, 5000);
+
+function openSheet(innerHtml) {
+  const wrap = document.createElement("div");
+  wrap.className = "sheet-wrap";
+  wrap.innerHTML = `<div class="sheet" role="dialog" aria-modal="true">${innerHtml}</div>`;
+  document.body.appendChild(wrap);
+  const close = () => wrap.remove();
+  wrap.onclick = (e) => { if (e.target === wrap) close(); };
+  return { el: wrap, close };
+}
+
+/** From a recipe: choose which week to cook it. */
+function pickWeek(r) {
+  const now = cal.weekStart();
+  const weeks = Array.from({ length: 8 }, (_, i) => cal.addWeeks(now, i));
+  const { el, close } = openSheet(html`
+    <div class="sheet-head"><h2>Add to a week</h2></div>
+    <ul class="pick-list weeks-pick">
+      ${weeks.map((m, i) => {
+        const key = cal.weekKey(m);
+        const n = cal.recipesFor(key).length;
+        return html`<li><button type="button" class="week-choice" data-key="${key}">
+          <b>${i === 0 ? "This week" : i === 1 ? "Next week" : `Week ${cal.isoWeek(m).week}`}</b>
+          <span class="muted small">${i > 1 ? "" : `Week ${cal.isoWeek(m).week} · `}${cal.weekRange(m)}${n ? ` · ${n} planned` : ""}</span>
+        </button></li>`;
+      })}
+    </ul>
+    <div class="sheet-actions"><button type="button" class="btn secondary" data-act="cancel">Cancel</button></div>`.value);
+  el.querySelector('[data-act="cancel"]').onclick = close;
+  el.querySelectorAll("[data-key]").forEach((b) => b.onclick = () => {
+    cal.addToWeek(b.dataset.key, r.id, calError);
+    close();
+    const label = b.querySelector("b").textContent;
+    toast(`Added to ${label.startsWith("Week") ? label : label.toLowerCase()}`);
+  });
+}
+
+/** From a week: choose a recipe. */
+function pickRecipe(onPick) {
+  const recipes = (cachedIndex()?.recipes || []).slice().sort((a, b) => a.title.localeCompare(b.title));
+  const { el, close } = openSheet(html`
+    <div class="sheet-head"><h2>Add a recipe</h2></div>
+    <input type="search" class="sheet-search" placeholder="Search recipes" autocomplete="off">
+    <ul class="pick-list recipe-pick"></ul>
+    <div class="sheet-actions"><button type="button" class="btn secondary" data-act="cancel">Cancel</button></div>`.value);
+  const list = el.querySelector(".recipe-pick");
+  const search = el.querySelector(".sheet-search");
+  const draw = () => {
+    const q = search.value.trim().toLowerCase();
+    const hits = recipes.filter((r) => !q || r.title.toLowerCase().includes(q) || r.ingredients.some((i) => i.includes(q)) || r.tags.some((t) => t.includes(q)));
+    render(list, html`${hits.length ? hits.map((r) => html`
+      <li><button type="button" class="recipe-choice" data-id="${r.id}">
+        <div class="thumb small" data-img="${r.thumbnail}"></div>
+        <span>${r.title}</span>
+      </button></li>`) : html`<li class="muted small pad">No recipes found.</li>`}`);
+    loadThumbs(list);
+    list.querySelectorAll("[data-id]").forEach((b) => b.onclick = () => { close(); onPick(b.dataset.id); });
+  };
+  search.oninput = draw;
+  el.querySelector('[data-act="cancel"]').onclick = close;
+  draw();
+}
+
+let weekRangeState = { before: 2, after: 8 };
+
+async function viewWeek() {
+  setHeader("Weekly plan");
+  setActiveTab("week");
+  if (!isConfigured()) { location.hash = "#/settings"; toast("Set up GitHub first."); return; }
+
+  const byId = () => new Map((cachedIndex()?.recipes || []).map((r) => [r.id, r]));
+  let firstDraw = true;
+  const draw = () => {
+    const index = byId();
+    const now = cal.weekStart();
+    const thisKey = cal.weekKey(now);
+    const weeks = [];
+    for (let i = -weekRangeState.before; i <= weekRangeState.after; i++) weeks.push(cal.addWeeks(now, i));
+    render(view, html`
+      <button type="button" class="btn link more-weeks" id="earlier">Show earlier weeks</button>
+      ${weeks.map((m) => {
+        const key = cal.weekKey(m);
+        const items = cal.recipesFor(key);
+        const { week } = cal.isoWeek(m);
+        return html`
+          <section class="week ${key === thisKey ? "current" : ""} ${m < now ? "past" : ""}" id="w-${key}">
+            <header class="week-head">
+              <span class="week-num">Week ${week}</span>
+              <span class="week-dates">${cal.weekRange(m)}</span>
+              ${key === thisKey ? html`<span class="badge">This week</span>` : ""}
+            </header>
+            <ul class="week-list">
+              ${items.map((it, i) => {
+                const r = index.get(it.recipeId);
+                return html`<li>
+                  <a class="row-item" href="#/recipe/${encodeURIComponent(it.recipeId)}">
+                    <div class="thumb small" data-img="${r?.thumbnail || ""}"></div>
+                    <div class="row-body"><div class="card-title">${r?.title || "Deleted recipe"}</div></div>
+                  </a>
+                  <div class="week-item-actions">
+                    ${i > 0 ? html`<button type="button" class="mini" data-up="${key}:${i}" aria-label="Move up">&#8593;</button>` : ""}
+                    <button type="button" class="mini" data-rm="${key}:${i}" aria-label="Remove from week">&times;</button>
+                  </div>
+                </li>`;
+              })}
+            </ul>
+            <div class="week-actions">
+              <button type="button" class="btn link small-link" data-add="${key}">+ Add recipe</button>
+              ${items.length ? html`<button type="button" class="btn link small-link" data-shop="${key}">Add week to shopping list</button>` : ""}
+            </div>
+          </section>`;
+      })}
+      <button type="button" class="btn link more-weeks" id="later">Show more weeks</button>`);
+
+    loadThumbs(view);
+    view.querySelector("#earlier").onclick = () => { weekRangeState.before += 4; draw(); };
+    view.querySelector("#later").onclick = () => { weekRangeState.after += 8; draw(); };
+    view.querySelectorAll("[data-add]").forEach((b) => b.onclick = () => pickRecipe((id) => {
+      cal.addToWeek(b.dataset.add, id, calError);
+      draw();
+    }));
+    view.querySelectorAll("[data-rm]").forEach((b) => b.onclick = () => {
+      const [key, i] = b.dataset.rm.split(":");
+      cal.removeFromWeek(key, Number(i), calError);
+      draw();
+    });
+    view.querySelectorAll("[data-up]").forEach((b) => b.onclick = () => {
+      const [key, i] = b.dataset.up.split(":");
+      cal.move(key, Number(i), -1, calError);
+      draw();
+    });
+    view.querySelectorAll("[data-shop]").forEach((b) => b.onclick = async () => {
+      const bz = busy("Adding ingredients…");
+      let n = 0;
+      try {
+        for (const it of cal.recipesFor(b.dataset.shop)) {
+          const r = await getRecipe(it.recipeId);
+          if (!r) continue;
+          const ings = (r.ingredients || []).filter((i) => i.item || i.text);
+          shop.addEntries(ings, r);
+          n += ings.length;
+        }
+        bz.close();
+        toast(`Added ${n} ingredient${n === 1 ? "" : "s"} to your shopping list`);
+      } catch (e) {
+        bz.close();
+        toast(`Couldn't add: ${e.message}`, 5000);
+      }
+    });
+    if (firstDraw) {
+      firstDraw = false;
+      view.querySelector(`#w-${thisKey}`)?.scrollIntoView({ block: "start" });
+      window.scrollBy(0, -70);
+    }
+  };
+
+  if (cal.localPlan()) draw();
+  else render(view, raw(`<div class="empty"><div class="spinner"></div></div>`));
+  try {
+    await Promise.all([cal.loadPlan(), cachedIndex() ? Promise.resolve() : fetchIndex()]);
+  } catch (e) { toast(`Couldn't load the plan: ${e.message}`); }
+  if (location.hash === "#/week") { firstDraw = firstDraw || !view.querySelector(".week"); draw(); }
+}
+
 // ---------------------------------------------------------------- recipe view
 async function viewRecipe(id) {
   setHeader("Recipe", { back: true });
@@ -1026,9 +1194,11 @@ async function viewRecipe(id) {
       ${r.notes ? html`<h3>Notes</h3><p class="pre">${r.notes}</p>` : ""}
 
       <button type="button" class="btn primary" id="to-list">Add to shopping list</button>
+      <button type="button" class="btn secondary" id="to-week">Add to a week</button>
       <a class="btn secondary" href="#/edit/${encodeURIComponent(r.id)}">Edit recipe</a>
     </article>`);
   view.querySelector("#to-list").onclick = () => pickForList(r);
+  view.querySelector("#to-week").onclick = () => pickWeek(r);
   loadThumbs(view);
   view.querySelectorAll("[data-tag-search]").forEach((a) => a.onclick = () => {
     sessionStorage.setItem("recipe-search", a.dataset.tagSearch);
@@ -1204,7 +1374,7 @@ if ("serviceWorker" in navigator) {
     } catch {}
   });
   // Save pending shopping list changes when the app goes to the background.
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") shop.flush(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") { shop.flush(); cal.flush(); } });
 
 // When a new version takes over, reload once so its files are used.
   let reloaded = false;

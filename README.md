@@ -55,6 +55,10 @@ layouts).
   anything you already have. The **List** tab adds up matching ingredients
   (1 cup + 4 tbsp butter shows as 1 1/4 cups), tap a row to cross it off, and
   **Remove checked** when you're done. You can type extra items too.
+- **Weekly plan**: the **Week** tab scrolls through weeks, each headed with
+  its week number and dates. Tap **+ Add recipe** under a week (or **Add to a
+  week** on a recipe), reorder or remove, and **Add week to shopping list**
+  to put every ingredient for that week on the list.
 - **Edit**: open a recipe and tap **Edit recipe** to fix anything, add or remove
   photos, or delete it.
 - **Find**: search matches names, ingredients and tags. Filter by one or more
