@@ -191,3 +191,24 @@ input[type="checkbox"] { width: auto; }
 .scanner-frame { position: relative; width: 78%; max-width: 360px; aspect-ratio: 2/1; border: 3px solid rgba(255,255,255,.9); border-radius: 14px; box-shadow: 0 0 0 100vmax rgba(0,0,0,.45); }
 .scanner-hint { position: relative; color: #fff; text-align: center; padding: 0 1.5rem; margin-top: 1.2rem; }
 .scanner-actions { position: absolute; bottom: calc(env(safe-area-inset-bottom) + 24px); }
+
+.version-line { margin: .2rem 0; }
+#update-status.update-available { color: var(--accent); font-weight: 600; }
+
+/* Recipe list tools: cookbook filter + layout toggle */
+.list-tools { display: flex; gap: .6rem; align-items: center; margin: -.3rem 0 .9rem; }
+.list-tools select { flex: 1; min-width: 0; padding: .45rem .6rem; }
+.list-tools .spacer { flex: 1; }
+.seg { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; flex: 0 0 auto; }
+.seg button { border: 0; background: var(--panel); color: var(--muted); font-size: 1.1rem; width: 44px; height: 40px; cursor: pointer; }
+.seg button.on { background: var(--accent-soft); color: var(--accent); }
+.count { margin: -.4rem 0 .6rem; }
+
+/* Condensed list */
+.rows { list-style: none; margin: 0; padding: 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.rows li + li { border-top: 1px solid var(--line); }
+.row-item { display: flex; gap: .7rem; align-items: center; padding: .5rem .7rem; color: inherit; text-decoration: none; }
+.thumb.small { width: 52px; height: 52px; flex: 0 0 52px; border-radius: 8px; aspect-ratio: auto; }
+.row-body { min-width: 0; }
+.row-body .card-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row-body .card-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

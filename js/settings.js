@@ -16,9 +16,9 @@ export const DEFAULT_MODEL = "claude-haiku-5-5";
 // Models offered in Settings, cheapest first. Approximate cost to read a
 // one-page recipe, from published per-token prices.
 export const MODELS = [
-  { id: "claude-haiku-5-5", label: "Claude Haiku 5.5 (about 0.3¢ per recipe)" },
-  { id: "claude-sonnet-5-5", label: "Claude Sonnet 5.5 (about 3-6¢ per recipe)" },
-  { id: "claude-opus-5-5", label: "Claude Opus 5.5 (about 5-12¢ per recipe, most accurate)" },
+  { id: "claude-haiku-5-5", label: "Haiku 5.5 · about 0.3¢/recipe" },
+  { id: "claude-sonnet-5-5", label: "Sonnet 5.5 · about 3-6¢/recipe" },
+  { id: "claude-opus-5-5", label: "Opus 5.5 · about 5-12¢/recipe" },
 ];
 
 export function loadSettings() {
