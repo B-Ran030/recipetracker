@@ -90,27 +90,35 @@ Each line is split so the shopping list can add amounts together:
 }
 ```
 
-## Planned files
+## shopping-list.json
 
-These are not written yet; the shapes are reserved so later steps fit in.
-
-`shopping-list.json` (step 3):
+Each ingredient added is kept as its own entry, so you can see which recipe
+asked for it. Entries with the same `item` and a compatible unit (any volume,
+any weight, or the same count unit) are shown as one row with the amounts
+added up. Checked rows are listed in `done` by that combined key.
 
 ```json
 {
   "schemaVersion": 1,
-  "items": [
+  "updatedAt": "…",
+  "entries": [
     {
-      "id": "…",
-      "item": "kidney bean",
-      "quantity": 4,
-      "unit": "can",
-      "done": false,
-      "sources": [{ "recipeId": "…", "ingredientIndex": 1, "quantity": 2, "unit": "can" }]
+      "id": "mxn1a2b",
+      "item": "flour",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "cup",
+      "text": "1 cup flour",
+      "recipeId": "pancakes-x1y2",
+      "recipeTitle": "Pancakes",
+      "addedAt": "…"
     }
-  ]
+  ],
+  "done": ["flour|volume"]
 }
 ```
+
+## Planned files
 
 `calendar.json` (step 4), keyed by ISO week:
 

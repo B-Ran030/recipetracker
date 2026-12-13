@@ -11,6 +11,8 @@
 //   shopping-list.json         (step 3) shopping list
 //   calendar.json              (step 4) weekly plan
 
+import { pluralUnit, pluralItem } from "./units.js";
+
 export const SCHEMA_VERSION = 1;
 export const DATA_DIR = "data";
 export const INDEX_PATH = `${DATA_DIR}/index.json`;
@@ -168,8 +170,9 @@ export function parseQuantity(s) {
 
 export function ingredientLabel(i) {
   const qty = formatQuantity(i.quantity, i.quantityMax);
-  const unit = i.unit && i.unit !== "to taste" ? i.unit : "";
-  const name = [i.descriptor, i.item].filter(Boolean).join(" ");
+  const n = i.quantityMax ?? i.quantity;
+  const unit = i.unit && i.unit !== "to taste" ? pluralUnit(i.unit, n) : "";
+  const name = [i.descriptor, pluralItem(i.item, n, i.unit && i.unit !== "to taste" ? i.unit : "")].filter(Boolean).join(" ");
   let s = [qty, unit, name].filter(Boolean).join(" ");
   if (i.preparation) s += `, ${i.preparation}`;
   if (i.unit === "to taste") s += ", to taste";

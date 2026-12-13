@@ -8,7 +8,8 @@ import { resizePhoto, makeThumbnail } from "./images.js";
 import { extractRecipe } from "./ai.js";
 import { scanIsbn } from "./barcode.js";
 import { lookupBook, isValidIsbn, toIsbn13 } from "./books.js";
-import { parseRecipeText } from "./parse.js";
+import { parseRecipeText, parseIngredientLine } from "./parse.js";
+import * as shop from "./shopping.js";
 import { APP_VERSION, APP_DATE } from "./version.js";
 import { html, raw, render, toast, setHeader, setActiveTab, busy } from "./ui.js";
 
@@ -53,6 +54,7 @@ const routes = [
   [/^#\/recipe\/([^/]+)$/, viewRecipe],
   [/^#\/edit\/([^/]+)$/, viewEdit],
   [/^#\/settings$/, viewSettings],
+  [/^#\/list$/, viewShopping],
 ];
 
 async function route() {
@@ -851,6 +853,121 @@ async function deleteRecipe(r) {
   }
 }
 
+// ---------------------------------------------------------------- shopping list
+/** Sheet to choose which of a recipe's ingredients go on the list. */
+function pickForList(r) {
+  const ings = (r.ingredients || []).filter((i) => i.item || i.text);
+  if (!ings.length) { toast("This recipe has no ingredients."); return; }
+  const sheet = document.createElement("div");
+  sheet.className = "sheet-wrap";
+  sheet.innerHTML = html`
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Add to shopping list">
+      <div class="sheet-head">
+        <h2>Add to shopping list</h2>
+        <button type="button" class="btn link small-link" data-act="toggle-all">Select none</button>
+      </div>
+      <ul class="pick-list">
+        ${ings.map((i, n) => html`<li><label><input type="checkbox" data-n="${n}" checked> <span>${ingredientLabel(i)}</span></label></li>`)}
+      </ul>
+      <div class="sheet-actions">
+        <button type="button" class="btn secondary" data-act="cancel">Cancel</button>
+        <button type="button" class="btn primary" data-act="add">Add ${ings.length} items</button>
+      </div>
+    </div>`.value;
+  document.body.appendChild(sheet);
+  const boxes = [...sheet.querySelectorAll("input[type=checkbox]")];
+  const addBtn = sheet.querySelector('[data-act="add"]');
+  const allBtn = sheet.querySelector('[data-act="toggle-all"]');
+  const refresh = () => {
+    const n = boxes.filter((b) => b.checked).length;
+    addBtn.textContent = n ? `Add ${n} item${n > 1 ? "s" : ""}` : "Add";
+    addBtn.disabled = !n;
+    allBtn.textContent = n === boxes.length ? "Select none" : "Select all";
+  };
+  boxes.forEach((b) => b.onchange = refresh);
+  allBtn.onclick = () => { const all = boxes.every((b) => b.checked); boxes.forEach((b) => { b.checked = !all; }); refresh(); };
+  const close = () => sheet.remove();
+  sheet.onclick = (e) => { if (e.target === sheet) close(); };
+  sheet.querySelector('[data-act="cancel"]').onclick = close;
+  addBtn.onclick = () => {
+    const chosen = boxes.filter((b) => b.checked).map((b) => ings[Number(b.dataset.n)]);
+    shop.addEntries(chosen, r);
+    close();
+    toast(`Added ${chosen.length} item${chosen.length > 1 ? "s" : ""} to your list`);
+  };
+}
+
+async function viewShopping() {
+  setHeader("Shopping list");
+  setActiveTab("list");
+  if (!isConfigured()) { location.hash = "#/settings"; toast("Set up GitHub first."); return; }
+
+  let status = "";
+  const draw = () => {
+    const rows = shop.rows();
+    const open = rows.filter((x) => !x.done).length;
+    render(view, html`
+      <form class="add-item" id="add-item" autocomplete="off">
+        <input id="new-item" placeholder="Add an item, e.g. 2 lemons" enterkeyhint="done">
+        <button class="btn secondary" type="submit">Add</button>
+      </form>
+      ${rows.length ? html`
+        <p class="muted small list-meta">${open} to buy${rows.length - open ? `, ${rows.length - open} checked` : ""}<span class="save-state">${status}</span></p>
+        <ul class="shop">
+          ${rows.map((x) => html`
+            <li class="${x.done ? "done" : ""}">
+              <button type="button" class="shop-row" data-key="${x.key}" aria-pressed="${x.done}">
+                <span class="tick">${raw(x.done ? "&#10003;" : "")}</span>
+                <span class="shop-text">
+                  <span class="shop-main">${x.amount ? html`<b>${x.amount}${x.partial ? "+" : ""}</b> ` : ""}${x.item}</span>
+                  ${x.recipes.length ? html`<span class="shop-src">${x.recipes.join(", ")}</span>` : ""}
+                </span>
+              </button>
+              <button type="button" class="x" data-del="${x.key}" aria-label="Remove ${x.item}">&times;</button>
+            </li>`)}
+        </ul>
+        <div class="row list-actions">
+          ${rows.length - open ? html`<button type="button" class="btn secondary" id="clear-checked">Remove checked</button>` : ""}
+          <button type="button" class="btn link danger" id="clear-all">Clear list</button>
+        </div>` : html`
+        <div class="empty">
+          <p>Your shopping list is empty.</p>
+          <p class="muted small">Open a recipe and tap "Add to shopping list", or add items above.</p>
+        </div>`}`);
+
+    view.querySelector("#add-item").onsubmit = (e) => {
+      e.preventDefault();
+      const input = view.querySelector("#new-item");
+      const lines = input.value.split(/[\n,;]+/).map((t) => t.trim()).filter(Boolean);
+      if (!lines.length) return;
+      shop.addEntries(lines.map((t) => parseIngredientLine(t)));
+      draw();
+      view.querySelector("#new-item").focus();
+    };
+    view.querySelectorAll("[data-key]").forEach((b) => b.onclick = () => { shop.toggle(b.dataset.key); draw(); });
+    view.querySelectorAll("[data-del]").forEach((b) => b.onclick = () => { shop.removeRow(b.dataset.del); draw(); });
+    view.querySelector("#clear-checked")?.addEventListener("click", () => { shop.clearChecked(); draw(); });
+    view.querySelector("#clear-all")?.addEventListener("click", () => {
+      if (!confirm("Remove everything from the shopping list?")) return;
+      shop.clearAll(); draw();
+    });
+  };
+
+  const off = shop.onSaveState((state, err) => {
+    if (!view.querySelector(".shop, .empty")) return off();
+    status = state === "pending" ? " · saving…" : state === "error" ? " · not saved" : "";
+    if (state === "error") toast(`Couldn't save the list: ${err.message}`, 5000);
+    const el = view.querySelector(".save-state");
+    if (el) el.textContent = status;
+  });
+
+  if (shop.localList()) draw();
+  else render(view, raw(`<div class="empty"><div class="spinner"></div></div>`));
+  try { await shop.loadList(); }
+  catch (e) { toast(`Couldn't load the list: ${e.message}`); }
+  if (location.hash === "#/list") draw();
+}
+
 // ---------------------------------------------------------------- recipe view
 async function viewRecipe(id) {
   setHeader("Recipe", { back: true });
@@ -908,8 +1025,10 @@ async function viewRecipe(id) {
 
       ${r.notes ? html`<h3>Notes</h3><p class="pre">${r.notes}</p>` : ""}
 
+      <button type="button" class="btn primary" id="to-list">Add to shopping list</button>
       <a class="btn secondary" href="#/edit/${encodeURIComponent(r.id)}">Edit recipe</a>
     </article>`);
+  view.querySelector("#to-list").onclick = () => pickForList(r);
   loadThumbs(view);
   view.querySelectorAll("[data-tag-search]").forEach((a) => a.onclick = () => {
     sessionStorage.setItem("recipe-search", a.dataset.tagSearch);
@@ -1084,7 +1203,10 @@ if ("serviceWorker" in navigator) {
       document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); });
     } catch {}
   });
-  // When a new version takes over, reload once so its files are used.
+  // Save pending shopping list changes when the app goes to the background.
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") shop.flush(); });
+
+// When a new version takes over, reload once so its files are used.
   let reloaded = false;
   const hadController = Boolean(navigator.serviceWorker.controller);
   navigator.serviceWorker.addEventListener("controllerchange", () => {

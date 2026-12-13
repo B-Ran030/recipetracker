@@ -167,7 +167,8 @@ input[type="checkbox"] { width: auto; }
 .ing-list li { margin: .25rem 0; }
 .step-list { padding-left: 1.4rem; margin: .3rem 0 1rem; }
 .step-list li { margin: .55rem 0; }
-.recipe > .btn { margin-top: 1.2rem; width: 100%; }
+.recipe > .btn { margin-top: .8rem; width: 100%; }
+.recipe > .btn:first-of-type { margin-top: 1.4rem; }
 
 /* Overlays */
 #toast {
@@ -236,3 +237,31 @@ a.chip { text-decoration: none; }
 .ing-filter .chips { align-items: center; margin: .5rem 0 0; }
 .small-link { min-height: 0; padding: .1rem .4rem; font-size: .85rem; }
 .list-tools .sort { flex: 0 0 auto; width: auto; padding: .45rem .5rem; }
+
+/* Shopping list */
+.add-item { display: flex; gap: .5rem; margin-bottom: .8rem; }
+.add-item input { flex: 1; }
+.list-meta { margin: 0 0 .5rem; }
+.shop { list-style: none; margin: 0 0 1rem; padding: 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.shop li { display: flex; align-items: center; }
+.shop li + li { border-top: 1px solid var(--line); }
+.shop-row { flex: 1; display: flex; align-items: center; gap: .75rem; min-height: 52px; padding: .5rem .8rem; background: none; border: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.tick { width: 24px; height: 24px; flex: 0 0 24px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-size: .85rem; color: var(--accent-ink); }
+.shop li.done .tick { background: var(--accent); border-color: var(--accent); }
+.shop-text { display: flex; flex-direction: column; min-width: 0; }
+.shop-src { font-size: .78rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shop li.done .shop-main { text-decoration: line-through; color: var(--muted); }
+.shop .x { background: none; color: var(--muted); margin-right: .4rem; }
+.list-actions { justify-content: space-between; }
+
+/* Bottom sheet */
+.sheet-wrap { position: fixed; inset: 0; z-index: 45; background: rgba(0,0,0,.4); display: flex; align-items: flex-end; justify-content: center; }
+.sheet { background: var(--panel); width: 100%; max-width: 720px; max-height: 85vh; display: flex; flex-direction: column; border-radius: 18px 18px 0 0; padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom)); }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; }
+.sheet-head h2 { margin: 0; }
+.pick-list { list-style: none; margin: .6rem 0; padding: 0; overflow-y: auto; }
+.pick-list li + li { border-top: 1px solid var(--line); }
+.pick-list label { display: flex; gap: .7rem; align-items: center; padding: .6rem .2rem; }
+.pick-list input { width: 22px; height: 22px; accent-color: var(--accent); flex: 0 0 auto; }
+.sheet-actions { display: flex; gap: .6rem; }
+.sheet-actions .btn { flex: 1; }
