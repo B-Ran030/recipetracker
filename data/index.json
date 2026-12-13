@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13T22:34:52.781Z",
+  "updatedAt": "2026-12-13T22:40:19.823Z",
   "recipes": [
     {
       "id": "chicken-with-caramelized-onion-cardamom-rice-msil",
@@ -78,14 +78,14 @@
         "black pepper",
         "chicken broth"
       ],
-      "rating": null,
+      "rating": 5,
       "book": {
         "isbn": "9781607743941",
         "title": "Jerusalem: A Cookbook"
       },
       "page": "182",
       "createdAt": "2026-12-13T22:33:27.767Z",
-      "updatedAt": "2026-12-13T22:34:52.781Z"
+      "updatedAt": "2026-12-13T22:40:19.823Z"
     }
   ]
 }

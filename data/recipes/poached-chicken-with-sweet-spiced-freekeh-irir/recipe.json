@@ -214,7 +214,7 @@
     },
     "manual": []
   },
-  "rating": null,
+  "rating": 5,
   "source": {
     "book": {
       "isbn": "9781607743941",
@@ -240,5 +240,5 @@
   "thumbnailFrom": "photo-1.jpg",
   "notes": "Method calls for 1 teaspoon salt at the start and ½ teaspoon salt with the freekeh, plus some salt for frying the almonds; these amounts are only in the method. Bulgur can replace freekeh: reduce the stock by about 10 percent and cook for only 5 minutes. Serve with Yogurt with cucumber (page 299). Related recipe: Maqluba (page 127).",
   "createdAt": "2026-12-13T22:33:27.767Z",
-  "updatedAt": "2026-12-13T22:34:52.781Z"
+  "updatedAt": "2026-12-13T22:40:19.823Z"
 }
