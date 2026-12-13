@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13T22:35:36.785Z",
+  "updatedAt": "2026-12-13T22:35:40.254Z",
   "entries": [
     {
       "id": "mxmf62nj02qu",
@@ -53,17 +53,6 @@
       "quantityMax": null,
       "unit": "",
       "text": "2 medium onions, thinly sliced (2 cups / 250 g in total)",
-      "recipeId": "chicken-with-caramelized-onion-cardamom-rice-msil",
-      "recipeTitle": "Chicken with caramelized onion & cardamom rice",
-      "addedAt": "2026-12-13T22:32:40.691Z"
-    },
-    {
-      "id": "mxmf62nn5t1t",
-      "item": "chicken thigh",
-      "quantity": 2.25,
-      "quantityMax": null,
-      "unit": "lb",
-      "text": "2¼ lb / 1 kg skin-on, bone-in chicken thighs, or 1 whole chicken, quartered",
       "recipeId": "chicken-with-caramelized-onion-cardamom-rice-msil",
       "recipeTitle": "Chicken with caramelized onion & cardamom rice",
       "addedAt": "2026-12-13T22:32:40.691Z"
@@ -234,17 +223,6 @@
       "addedAt": "2026-12-13T22:32:48.698Z"
     },
     {
-      "id": "mxmf68u2lyzz",
-      "item": "chicken thigh",
-      "quantity": 2.25,
-      "quantityMax": null,
-      "unit": "lb",
-      "text": "2¼ lb / 1 kg skin-on, bone-in chicken thighs, or 1 whole chicken, quartered",
-      "recipeId": "chicken-with-caramelized-onion-cardamom-rice-msil",
-      "recipeTitle": "Chicken with caramelized onion & cardamom rice",
-      "addedAt": "2026-12-13T22:32:48.698Z"
-    },
-    {
       "id": "mxmf68u2mtmq",
       "item": "cardamom pod",
       "quantity": 10,
@@ -355,7 +333,5 @@
       "addedAt": "2026-12-13T22:32:48.698Z"
     }
   ],
-  "done": [
-    "chicken thigh|weight"
-  ]
+  "done": []
 }
