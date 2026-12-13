@@ -15,6 +15,7 @@ const SHELL = [
   "js/github.js",
   "js/images.js",
   "js/model.js",
+  "js/parse.js",
   "js/settings.js",
   "js/ui.js",
   "vendor/anthropic-sdk.js",

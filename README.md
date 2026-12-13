@@ -47,6 +47,10 @@ layouts).
 - **Add**: tap **Take photo** for each page (or **Choose photos** from your
   library), optionally **Scan barcode** on the back of the cookbook and enter a
   page number, then **Read recipe with Claude**. Check the result and **Save**.
+- **Free option**: tap **Paste recipe text (free)** instead. Copy the text out
+  of a photo with iPhone Live Text (Photos > Live Text button > Copy All) and
+  paste it in. Simple rules split it into ingredients and steps; no Claude key
+  needed, but no automatic tags.
 - **Edit**: open a recipe and tap **Edit recipe** to fix anything, add or remove
   photos, or delete it.
 - **Search**: the search box matches recipe names, ingredients and tags.
