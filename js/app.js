@@ -1,4 +1,4 @@
-import { loadSettings, saveSettings, isConfigured, hasAi, DEFAULT_MODEL } from "./settings.js";
+import { loadSettings, saveSettings, isConfigured, hasAi, DEFAULT_MODEL, MODELS } from "./settings.js";
 import * as gh from "./github.js";
 import {
   INDEX_PATH, BOOKS_PATH, UNITS, recipeDir, recipePath, emptyRecipe, emptyIngredient,
@@ -675,7 +675,12 @@ function viewSettings() {
         <p class="muted small">Used to read recipe photos. Get a key from the
           <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">Claude Console</a>. Usage is billed to that account.</p>
         <label class="field"><span>API key</span><input name="anthropicKey" type="password" value="${s.anthropicKey}" placeholder="sk-ant-…" autocapitalize="off" spellcheck="false"></label>
-        <label class="field"><span>Model</span><input name="model" value="${s.model}" autocapitalize="off" spellcheck="false"></label>
+        <label class="field"><span>Model</span>
+          <select name="model">
+            ${MODELS.map((m) => html`<option value="${m.id}" ${m.id === s.model ? "selected" : ""}>${m.label}</option>`)}
+            ${MODELS.some((m) => m.id === s.model) ? "" : html`<option value="${s.model}" selected>${s.model}</option>`}
+          </select>
+        </label>
       </section>
 
       <p class="muted small">Keys are stored only on this device and are never saved to the repository.</p>

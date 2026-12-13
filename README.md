@@ -30,7 +30,9 @@ and Claude API key are stored only on your phone.
 
 Create a key in the [Claude Console](https://platform.claude.com/settings/keys).
 Photo reading is billed to that Console account. The app uses
-`claude-opus-5-5` by default; you can change the model in Settings.
+Claude Haiku 5.5 by default, at roughly a third of a cent per recipe page. You
+can pick Sonnet or Opus in Settings for harder pages (handwriting, busy
+layouts).
 
 ### 4. Install on your iPhone
 
