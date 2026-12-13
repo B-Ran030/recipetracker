@@ -90,30 +90,73 @@ async function viewList() {
   }
 
   let query = sessionStorage.getItem("recipe-search") || "";
+  let bookFilter = sessionStorage.getItem("recipe-book") || "";
+  let layout = localStorage.getItem("recipe-layout") || "grid"; // "grid" or "list"
+  const bookKey = (b) => (b ? b.isbn || `title:${b.title}` : "");
+
   const draw = (idx, loading = false) => {
     const recipes = (idx?.recipes || []).slice().sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+
+    // Cookbooks that have at least one recipe, for the filter dropdown.
+    const books = new Map();
+    for (const r of recipes) if (r.book) books.set(bookKey(r.book), r.book.title || r.book.isbn);
+    if (bookFilter && bookFilter !== "none" && !books.has(bookFilter)) bookFilter = "";
+    const hasUnbooked = recipes.some((r) => !r.book);
+
     const q = query.trim().toLowerCase();
-    const matches = !q ? recipes : recipes.filter((r) =>
-      r.title.toLowerCase().includes(q) ||
-      r.ingredients.some((i) => i.includes(q)) ||
-      [...r.cuisine, ...r.dishType, ...r.primaryIngredients, ...r.tags].some((t) => t.toLowerCase().includes(q)));
+    const matches = recipes.filter((r) =>
+      (!bookFilter || (bookFilter === "none" ? !r.book : bookKey(r.book) === bookFilter)) &&
+      (!q ||
+        r.title.toLowerCase().includes(q) ||
+        r.ingredients.some((i) => i.includes(q)) ||
+        [...r.cuisine, ...r.dishType, ...r.primaryIngredients, ...r.tags].some((t) => t.toLowerCase().includes(q))));
+    const filtered = Boolean(q || bookFilter);
+    const meta = (r) => [...r.cuisine, ...r.dishType].slice(0, 2).join(" · ");
+    const bookLine = (r) => r.book ? `${r.book.title || "Cookbook"}${r.page ? `, p. ${r.page}` : ""}` : "";
+
     render(view, html`
       <div class="search">
         <input type="search" id="q" placeholder="Search by name, ingredient or tag" value="${query}" autocomplete="off">
       </div>
+      ${recipes.length ? html`
+        <div class="list-tools">
+          ${books.size ? html`
+            <select id="book-filter" aria-label="Filter by cookbook">
+              <option value="">All cookbooks</option>
+              ${[...books].sort((a, b) => a[1].localeCompare(b[1])).map(([k, t]) => html`<option value="${k}" ${k === bookFilter ? "selected" : ""}>${t}</option>`)}
+              ${hasUnbooked ? html`<option value="none" ${bookFilter === "none" ? "selected" : ""}>Not from a cookbook</option>` : ""}
+            </select>` : raw(`<span class="spacer"></span>`)}
+          <div class="seg" role="group" aria-label="Layout">
+            <button type="button" data-layout="grid" class="${layout === "grid" ? "on" : ""}" aria-label="Grid view" aria-pressed="${layout === "grid"}">&#9638;</button>
+            <button type="button" data-layout="list" class="${layout === "list" ? "on" : ""}" aria-label="Condensed list" aria-pressed="${layout === "list"}">&#9776;</button>
+          </div>
+        </div>` : ""}
       ${loading && !recipes.length ? raw(`<div class="empty"><div class="spinner"></div></div>`) : ""}
       ${!loading && !recipes.length ? html`<div class="empty"><p>No recipes yet.</p><a class="btn" href="#/new">Add your first recipe</a></div>` : ""}
-      ${recipes.length && !matches.length ? html`<div class="empty"><p class="muted">No recipes match "${query}".</p></div>` : ""}
-      <ul class="grid">
-        ${matches.map((r) => html`
-          <li><a class="card" href="#/recipe/${encodeURIComponent(r.id)}">
-            <div class="thumb" data-img="${r.thumbnail}"></div>
-            <div class="card-body">
-              <div class="card-title">${r.title || "Untitled"}</div>
-              <div class="card-meta">${[...r.cuisine, ...r.dishType].slice(0, 2).join(" · ")}</div>
-            </div>
-          </a></li>`)}
-      </ul>`);
+      ${recipes.length && !matches.length ? html`<div class="empty"><p class="muted">No recipes match${q ? ` "${query}"` : ""}${bookFilter ? " in this cookbook" : ""}.</p></div>` : ""}
+      ${filtered && matches.length ? html`<p class="muted small count">${matches.length} of ${recipes.length} recipes</p>` : ""}
+      ${layout === "list" ? html`
+        <ul class="rows">
+          ${matches.map((r) => html`
+            <li><a class="row-item" href="#/recipe/${encodeURIComponent(r.id)}">
+              <div class="thumb small" data-img="${r.thumbnail}"></div>
+              <div class="row-body">
+                <div class="card-title">${r.title || "Untitled"}</div>
+                <div class="card-meta">${[meta(r), bookLine(r)].filter(Boolean).join(" · ")}</div>
+              </div>
+            </a></li>`)}
+        </ul>` : html`
+        <ul class="grid">
+          ${matches.map((r) => html`
+            <li><a class="card" href="#/recipe/${encodeURIComponent(r.id)}">
+              <div class="thumb" data-img="${r.thumbnail}"></div>
+              <div class="card-body">
+                <div class="card-title">${r.title || "Untitled"}</div>
+                <div class="card-meta">${meta(r)}</div>
+              </div>
+            </a></li>`)}
+        </ul>`}`);
+
     const input = view.querySelector("#q");
     input.oninput = () => {
       query = input.value;
@@ -124,6 +167,16 @@ async function viewList() {
       again.focus();
       again.setSelectionRange(pos, pos);
     };
+    view.querySelector("#book-filter")?.addEventListener("change", (e) => {
+      bookFilter = e.target.value;
+      sessionStorage.setItem("recipe-book", bookFilter);
+      draw(idx, loading);
+    });
+    view.querySelectorAll("[data-layout]").forEach((b) => b.onclick = () => {
+      layout = b.dataset.layout;
+      localStorage.setItem("recipe-layout", layout);
+      draw(idx, loading);
+    });
     loadThumbs(view);
   };
 
