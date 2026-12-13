@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13T22:40:23.607Z",
+  "updatedAt": "2026-12-13T23:36:58.698Z",
   "recipes": [
     {
       "id": "chicken-with-caramelized-onion-cardamom-rice-msil",
@@ -86,6 +86,38 @@
       "page": "182",
       "createdAt": "2026-12-13T22:33:27.767Z",
       "updatedAt": "2026-12-13T22:40:23.607Z"
+    },
+    {
+      "id": "best-hamburger-patty-recipe-grilled-or-stovetop-vpep",
+      "title": "Best Hamburger Patty Recipe (Grilled or Stovetop)",
+      "thumbnail": "",
+      "cuisine": [
+        "american"
+      ],
+      "dishType": [
+        "burger",
+        "main course"
+      ],
+      "primaryIngredients": [
+        "beef"
+      ],
+      "tags": [],
+      "ingredients": [
+        "ground beef",
+        "cracker",
+        "egg",
+        "worcestershire sauce",
+        "milk",
+        "salt",
+        "garlic powder",
+        "onion powder",
+        "black pepper"
+      ],
+      "rating": null,
+      "book": null,
+      "page": null,
+      "createdAt": "2026-12-13T23:34:03.534Z",
+      "updatedAt": "2026-12-13T23:36:58.698Z"
     }
   ]
 }
