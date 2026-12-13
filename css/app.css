@@ -212,3 +212,27 @@ input[type="checkbox"] { width: auto; }
 .row-body { min-width: 0; }
 .row-body .card-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .row-body .card-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Stars */
+.stars { color: #e0a100; letter-spacing: 1px; white-space: nowrap; }
+.stars.tiny { font-size: .8rem; }
+.stars.big { font-size: 1.6rem; }
+.stars.interactive button { background: none; border: 0; padding: 0 .1rem; font: inherit; color: var(--line); cursor: pointer; line-height: 1; min-width: 36px; min-height: 40px; }
+.stars.interactive button.on { color: #e0a100; }
+#rating { margin: -.2rem 0 .2rem -.2rem; }
+
+/* Tags */
+.tag-row { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: .45rem 0; }
+.tag-label { font-size: .78rem; color: var(--muted); width: 100%; }
+.chip.removable { display: inline-flex; align-items: center; gap: .2rem; padding-right: .2rem; }
+.chip.removable button { border: 0; background: none; color: inherit; font-size: 1rem; line-height: 1; padding: 0 .3rem; cursor: pointer; }
+.chip.mine { background: var(--accent); color: var(--accent-ink); }
+a.chip { text-decoration: none; }
+.tag-add { display: flex; gap: .5rem; margin-top: .6rem; }
+.tag-add input { flex: 1; }
+
+/* Ingredient filter + sort */
+.ing-filter { margin: -.3rem 0 .9rem; }
+.ing-filter .chips { align-items: center; margin: .5rem 0 0; }
+.small-link { min-height: 0; padding: .1rem .4rem; font-size: .85rem; }
+.list-tools .sort { flex: 0 0 auto; width: auto; padding: .45rem .5rem; }

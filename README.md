@@ -53,7 +53,11 @@ layouts).
   needed, but no automatic tags.
 - **Edit**: open a recipe and tap **Edit recipe** to fix anything, add or remove
   photos, or delete it.
-- **Search**: the search box matches recipe names, ingredients and tags.
+- **Find**: search matches names, ingredients and tags. Filter by one or more
+  ingredients (all must match), by cookbook, sort by newest, rating or name,
+  and switch between grid and a condensed list.
+- **Tags and ratings**: tap the stars on a recipe to rate it. Add your own tags
+  (and remove automatic ones) when editing. Tap a tag to search for it.
 
 ## How data is stored
 

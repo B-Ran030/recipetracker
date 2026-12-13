@@ -92,10 +92,21 @@ async function viewList() {
   let query = sessionStorage.getItem("recipe-search") || "";
   let bookFilter = sessionStorage.getItem("recipe-book") || "";
   let layout = localStorage.getItem("recipe-layout") || "grid"; // "grid" or "list"
+  let sort = localStorage.getItem("recipe-sort") || "newest";   // "newest", "rating" or "az"
+  let ingFilter = [];
+  try { ingFilter = JSON.parse(sessionStorage.getItem("recipe-ings") || "[]"); } catch {}
+  const saveIngs = () => sessionStorage.setItem("recipe-ings", JSON.stringify(ingFilter));
   const bookKey = (b) => (b ? b.isbn || `title:${b.title}` : "");
 
   const draw = (idx, loading = false) => {
-    const recipes = (idx?.recipes || []).slice().sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+    const sorters = {
+      newest: (a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""),
+      rating: (a, b) => (b.rating || 0) - (a.rating || 0) || a.title.localeCompare(b.title),
+      az: (a, b) => a.title.localeCompare(b.title),
+    };
+    const recipes = (idx?.recipes || []).slice().sort(sorters[sort] || sorters.newest);
+    const allIngredients = [...new Set(recipes.flatMap((r) => [...r.ingredients, ...r.primaryIngredients]))]
+      .filter((i) => !ingFilter.includes(i)).sort();
 
     // Cookbooks that have at least one recipe, for the filter dropdown.
     const books = new Map();
@@ -106,11 +117,12 @@ async function viewList() {
     const q = query.trim().toLowerCase();
     const matches = recipes.filter((r) =>
       (!bookFilter || (bookFilter === "none" ? !r.book : bookKey(r.book) === bookFilter)) &&
+      ingFilter.every((want) => [...r.ingredients, ...r.primaryIngredients].some((have) => have.includes(want))) &&
       (!q ||
         r.title.toLowerCase().includes(q) ||
         r.ingredients.some((i) => i.includes(q)) ||
         [...r.cuisine, ...r.dishType, ...r.primaryIngredients, ...r.tags].some((t) => t.toLowerCase().includes(q))));
-    const filtered = Boolean(q || bookFilter);
+    const filtered = Boolean(q || bookFilter || ingFilter.length);
     const meta = (r) => [...r.cuisine, ...r.dishType].slice(0, 2).join(" · ");
     const bookLine = (r) => r.book ? `${r.book.title || "Cookbook"}${r.page ? `, p. ${r.page}` : ""}` : "";
 
@@ -122,18 +134,29 @@ async function viewList() {
         <div class="list-tools">
           ${books.size ? html`
             <select id="book-filter" aria-label="Filter by cookbook">
-              <option value="">All cookbooks</option>
+              <option value="">All books</option>
               ${[...books].sort((a, b) => a[1].localeCompare(b[1])).map(([k, t]) => html`<option value="${k}" ${k === bookFilter ? "selected" : ""}>${t}</option>`)}
-              ${hasUnbooked ? html`<option value="none" ${bookFilter === "none" ? "selected" : ""}>Not from a cookbook</option>` : ""}
+              ${hasUnbooked ? html`<option value="none" ${bookFilter === "none" ? "selected" : ""}>No book</option>` : ""}
             </select>` : raw(`<span class="spacer"></span>`)}
+          <select id="sort" aria-label="Sort" class="sort">
+            <option value="newest" ${sort === "newest" ? "selected" : ""}>Newest</option>
+            <option value="rating" ${sort === "rating" ? "selected" : ""}>Top rated</option>
+            <option value="az" ${sort === "az" ? "selected" : ""}>A–Z</option>
+          </select>
           <div class="seg" role="group" aria-label="Layout">
             <button type="button" data-layout="grid" class="${layout === "grid" ? "on" : ""}" aria-label="Grid view" aria-pressed="${layout === "grid"}">&#9638;</button>
             <button type="button" data-layout="list" class="${layout === "list" ? "on" : ""}" aria-label="Condensed list" aria-pressed="${layout === "list"}">&#9776;</button>
           </div>
+        </div>
+        <div class="ing-filter">
+          <input id="ing-input" list="ing-suggest" placeholder="Filter by ingredient, e.g. chicken" autocapitalize="off" enterkeyhint="search">
+          <datalist id="ing-suggest">${allIngredients.map((i) => html`<option value="${i}"></option>`)}</datalist>
+          ${ingFilter.length ? html`<div class="chips">${ingFilter.map((i, n) => html`<span class="chip removable">${i}<button type="button" data-ing-del="${n}" aria-label="Remove ${i}">&times;</button></span>`)}
+            <button type="button" class="btn link small-link" id="ing-clear">Clear</button></div>` : ""}
         </div>` : ""}
       ${loading && !recipes.length ? raw(`<div class="empty"><div class="spinner"></div></div>`) : ""}
       ${!loading && !recipes.length ? html`<div class="empty"><p>No recipes yet.</p><a class="btn" href="#/new">Add your first recipe</a></div>` : ""}
-      ${recipes.length && !matches.length ? html`<div class="empty"><p class="muted">No recipes match${q ? ` "${query}"` : ""}${bookFilter ? " in this cookbook" : ""}.</p></div>` : ""}
+      ${recipes.length && !matches.length ? html`<div class="empty"><p class="muted">No recipes match${q ? ` "${query}"` : ""}${ingFilter.length ? ` with ${ingFilter.join(" + ")}` : ""}${bookFilter ? " in this cookbook" : ""}.</p></div>` : ""}
       ${filtered && matches.length ? html`<p class="muted small count">${matches.length} of ${recipes.length} recipes</p>` : ""}
       ${layout === "list" ? html`
         <ul class="rows">
@@ -142,7 +165,7 @@ async function viewList() {
               <div class="thumb small" data-img="${r.thumbnail}"></div>
               <div class="row-body">
                 <div class="card-title">${r.title || "Untitled"}</div>
-                <div class="card-meta">${[meta(r), bookLine(r)].filter(Boolean).join(" · ")}</div>
+                <div class="card-meta">${starsHtml(r.rating, { size: "tiny" })} ${[meta(r), bookLine(r)].filter(Boolean).join(" · ")}</div>
               </div>
             </a></li>`)}
         </ul>` : html`
@@ -152,6 +175,7 @@ async function viewList() {
               <div class="thumb" data-img="${r.thumbnail}"></div>
               <div class="card-body">
                 <div class="card-title">${r.title || "Untitled"}</div>
+                ${r.rating ? html`<div class="card-meta">${starsHtml(r.rating, { size: "tiny" })}</div>` : ""}
                 <div class="card-meta">${meta(r)}</div>
               </div>
             </a></li>`)}
@@ -167,6 +191,29 @@ async function viewList() {
       again.focus();
       again.setSelectionRange(pos, pos);
     };
+    view.querySelector("#sort")?.addEventListener("change", (e) => {
+      sort = e.target.value;
+      localStorage.setItem("recipe-sort", sort);
+      draw(idx, loading);
+    });
+    const ingInput = view.querySelector("#ing-input");
+    const addIng = () => {
+      const v = ingInput.value.trim().toLowerCase();
+      if (!v) return;
+      if (!ingFilter.includes(v)) ingFilter.push(v);
+      saveIngs();
+      draw(idx, loading);
+    };
+    if (ingInput) {
+      ingInput.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); addIng(); } };
+      ingInput.onchange = () => { if (allIngredients.includes(ingInput.value.trim().toLowerCase())) addIng(); };
+    }
+    view.querySelectorAll("[data-ing-del]").forEach((b) => b.onclick = () => {
+      ingFilter.splice(Number(b.dataset.ingDel), 1);
+      saveIngs();
+      draw(idx, loading);
+    });
+    view.querySelector("#ing-clear")?.addEventListener("click", () => { ingFilter = []; saveIngs(); draw(idx, loading); });
     view.querySelector("#book-filter")?.addEventListener("change", (e) => {
       bookFilter = e.target.value;
       sessionStorage.setItem("recipe-book", bookFilter);
@@ -194,6 +241,42 @@ function loadThumbs(root) {
       el.style.backgroundImage = `url("${url}")`;
     } catch { el.classList.add("no-img"); }
   });
+}
+
+// ---------------------------------------------------------------- stars + tags
+function starsHtml(rating, { interactive = false, size = "" } = {}) {
+  const n = Number(rating) || 0;
+  if (!interactive) {
+    return n ? html`<span class="stars ${size}" aria-label="${n} of 5 stars">${[1, 2, 3, 4, 5].map((i) => raw(i <= n ? "&#9733;" : "&#9734;"))}</span>` : "";
+  }
+  return html`<span class="stars interactive ${size}" role="radiogroup" aria-label="Rating">${[1, 2, 3, 4, 5].map((i) =>
+    html`<button type="button" data-star="${i}" class="${i <= n ? "on" : ""}" role="radio" aria-checked="${i === n}" aria-label="${i} star${i > 1 ? "s" : ""}">${raw(i <= n ? "&#9733;" : "&#9734;")}</button>`)}</span>`;
+}
+
+function normalizeTag(t) {
+  return String(t || "").trim().toLowerCase().replace(/\s+/g, " ").replace(/^#/, "");
+}
+
+function allTags(r) {
+  const a = r.tags?.auto || {};
+  return [...(a.cuisine || []), ...(a.dishType || []), ...(a.primaryIngredients || []), ...(r.tags?.manual || [])];
+}
+
+/** Save only recipe.json and the index (rating changes and the like). */
+async function saveRecipeData(r) {
+  r.updatedAt = new Date().toISOString();
+  const text = JSON.stringify(r, null, 2) + "\n";
+  await gh.commit(async () => {
+    const idx = await gh.readJson(INDEX_PATH, emptyIndex());
+    idx.recipes = idx.recipes.filter((x) => x.id !== r.id).concat(toIndexEntry(r));
+    idx.updatedAt = r.updatedAt;
+    storeIndex(idx);
+    return {
+      message: `Update recipe: ${r.title}`,
+      files: [{ path: recipePath(r.id), text }, { path: INDEX_PATH, text: JSON.stringify(idx, null, 2) + "\n" }],
+    };
+  });
+  recipeCache.set(r.id, JSON.parse(text));
 }
 
 // ---------------------------------------------------------------- new recipe
@@ -458,7 +541,15 @@ function renderEditor(recipe, photos, opts) {
       <button class="x" data-del-step="${idx}" aria-label="Remove step">&times;</button>
     </li>`;
 
+  r.tags ||= { auto: {}, manual: [] };
+  r.tags.auto ||= {};
+  for (const k of ["cuisine", "dishType", "primaryIngredients"]) r.tags.auto[k] ||= [];
+  r.tags.manual ||= [];
   const auto = r.tags.auto;
+  const tagGroups = [["manual", "Yours", r.tags.manual], ["cuisine", "Cuisine", auto.cuisine], ["dishType", "Dish", auto.dishType], ["primaryIngredients", "Main ingredient", auto.primaryIngredients]];
+  const current = new Set(allTags(r));
+  const knownTags = [...new Set((cachedIndex()?.recipes || []).flatMap((x) => [...x.tags, ...x.cuisine, ...x.dishType, ...x.primaryIngredients]))]
+    .filter((t) => !current.has(t)).sort();
   render(view, html`
     <form id="editor" class="stack" autocomplete="off">
       <section class="panel">
@@ -470,9 +561,21 @@ function renderEditor(recipe, photos, opts) {
           <label class="field"><span>Prep time</span><input name="prepTime" value="${r.prepTime}"></label>
           <label class="field"><span>Cook time</span><input name="cookTime" value="${r.cookTime}"></label>
         </div>
-        ${auto.cuisine.length || auto.dishType.length || auto.primaryIngredients.length ? html`
-          <div class="chips">${[...auto.cuisine, ...auto.dishType, ...auto.primaryIngredients].map((t) => html`<span class="chip">${t}</span>`)}</div>
-          <p class="muted small">Tags were added automatically. Editing tags comes in the next update.</p>` : ""}
+        <div class="field"><span>Rating</span><div id="ed-rating">${starsHtml(r.rating, { interactive: true, size: "big" })}</div></div>
+      </section>
+
+      <section class="panel">
+        <h2>Tags</h2>
+        ${tagGroups.map(([key, label, list]) => list.length ? html`
+          <div class="tag-row"><span class="tag-label">${label}</span>
+            ${list.map((t, i) => html`<span class="chip removable ${key === "manual" ? "mine" : ""}">${t}<button type="button" data-tag-del="${key}:${i}" aria-label="Remove tag ${t}">&times;</button></span>`)}
+          </div>` : "")}
+        <div class="tag-add">
+          <input id="tag-input" list="tag-suggest" placeholder="Add a tag, e.g. weeknight" autocapitalize="off" enterkeyhint="done">
+          <button type="button" class="btn secondary" id="tag-add-btn">Add</button>
+        </div>
+        <datalist id="tag-suggest">${knownTags.map((t) => html`<option value="${t}"></option>`)}</datalist>
+        <p class="muted small">Cuisine, dish type and main ingredient were filled in automatically. Remove any that don't fit.</p>
       </section>
 
       <section class="panel">
@@ -518,6 +621,31 @@ function renderEditor(recipe, photos, opts) {
     img.src = p.blob ? URL.createObjectURL(p.blob) : await gh.imageUrl(`${recipeDir(r.id)}/${p.name}`).catch(() => "");
   });
   const sync = () => readForm(r);
+  view.querySelectorAll("#ed-rating [data-star]").forEach((b) => b.onclick = () => {
+    sync();
+    const n = Number(b.dataset.star);
+    r.rating = r.rating === n ? null : n;
+    renderEditor(r, photos, opts);
+  });
+  view.querySelectorAll("[data-tag-del]").forEach((b) => b.onclick = () => {
+    sync();
+    const [key, i] = b.dataset.tagDel.split(":");
+    (key === "manual" ? r.tags.manual : r.tags.auto[key]).splice(Number(i), 1);
+    renderEditor(r, photos, opts);
+  });
+  const addTag = () => {
+    const input = view.querySelector("#tag-input");
+    const tags = input.value.split(",").map(normalizeTag).filter(Boolean);
+    if (!tags.length) return;
+    sync();
+    const have = new Set(allTags(r));
+    for (const t of tags) if (!have.has(t)) { r.tags.manual.push(t); have.add(t); }
+    renderEditor(r, photos, opts);
+    view.querySelector("#tag-input").focus();
+  };
+  view.querySelector("#tag-add-btn").onclick = addTag;
+  view.querySelector("#tag-input").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); addTag(); } };
+  view.querySelector("#tag-input").onchange = (e) => { if (knownTags.includes(normalizeTag(e.target.value))) addTag(); };
   const syncDraft = () => { if (isNew) { draft.photos = photos.map((p) => p.blob); draft.dish = dish.entry?.blob || null; } };
   if (dish.entry) {
     const img = view.querySelector("#ed-dish-img");
@@ -751,8 +879,9 @@ async function viewRecipe(id) {
     <article class="recipe">
       ${r.photos?.length || r.dishPhoto ? html`<div class="gallery">${[r.dishPhoto, ...(r.photos || [])].filter(Boolean).map((p) => html`<div class="gallery-item" data-img="${recipeDir(r.id)}/${p}"></div>`)}</div>` : ""}
       <h2 class="recipe-title">${r.title}</h2>
+      <div id="rating">${starsHtml(r.rating, { interactive: true, size: "big" })}</div>
       ${r.description ? html`<p class="muted">${r.description}</p>` : ""}
-      ${tags.length ? html`<div class="chips">${tags.map((t) => html`<span class="chip">${t}</span>`)}</div>` : ""}
+      ${tags.length ? html`<div class="chips">${tags.map((t) => html`<a class="chip ${(r.tags?.manual || []).includes(t) ? "mine" : ""}" href="#/" data-tag-search="${t}">${t}</a>`)}</div>` : ""}
       <div class="facts">
         ${r.servings ? html`<span><b>Serves</b> ${r.servings}</span>` : ""}
         ${r.yield ? html`<span><b>Makes</b> ${r.yield}</span>` : ""}
@@ -782,6 +911,25 @@ async function viewRecipe(id) {
       <a class="btn secondary" href="#/edit/${encodeURIComponent(r.id)}">Edit recipe</a>
     </article>`);
   loadThumbs(view);
+  view.querySelectorAll("[data-tag-search]").forEach((a) => a.onclick = () => {
+    sessionStorage.setItem("recipe-search", a.dataset.tagSearch);
+  });
+  view.querySelectorAll("#rating [data-star]").forEach((b) => b.onclick = async () => {
+    const n = Number(b.dataset.star);
+    const prev = r.rating;
+    r.rating = r.rating === n ? null : n;
+    const holder = view.querySelector("#rating");
+    holder.innerHTML = starsHtml(r.rating, { interactive: true, size: "big" }).value;
+    try {
+      await saveRecipeData(r);
+      toast(r.rating ? `Rated ${r.rating} star${r.rating > 1 ? "s" : ""}` : "Rating cleared");
+      viewRecipe(id);
+    } catch (e) {
+      r.rating = prev;
+      toast(`Couldn't save rating: ${e.message}`, 5000);
+      viewRecipe(id);
+    }
+  });
   view.querySelectorAll(".gallery-item").forEach((el) => el.onclick = async () => {
     const url = await gh.imageUrl(el.dataset.img);
     const ov = document.createElement("div");
