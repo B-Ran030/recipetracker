@@ -118,15 +118,17 @@ added up. Checked rows are listed in `done` by that combined key.
 }
 ```
 
-## Planned files
+## calendar.json
 
-`calendar.json` (step 4), keyed by ISO week:
+The weekly plan, keyed by ISO week (Monday to Sunday). Recipes are listed in
+the order they show under the week.
 
 ```json
 {
   "schemaVersion": 1,
+  "updatedAt": "…",
   "weeks": {
-    "2026-W50": [{ "recipeId": "weeknight-turkey-chili-c4ui" }]
+    "2026-W50": [{ "recipeId": "weeknight-turkey-chili-c4ui" }, { "recipeId": "pancakes-x1y2" }]
   }
 }
 ```

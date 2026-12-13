@@ -69,7 +69,7 @@ main { padding: 1rem; max-width: 720px; margin: 0 auto; }
   border-top: 1px solid var(--line);
 }
 .tabbar a {
-  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
   color: var(--muted); text-decoration: none; font-size: .72rem; gap: 2px;
 }
 .tabbar a.active { color: var(--accent); }
@@ -265,3 +265,23 @@ a.chip { text-decoration: none; }
 .pick-list input { width: 22px; height: 22px; accent-color: var(--accent); flex: 0 0 auto; }
 .sheet-actions { display: flex; gap: .6rem; }
 .sheet-actions .btn { flex: 1; }
+
+/* Weekly plan */
+.week { margin-bottom: 1.1rem; scroll-margin-top: 70px; }
+.week-head { display: flex; align-items: baseline; gap: .6rem; padding: .3rem .2rem .45rem; border-bottom: 2px solid var(--line); }
+.week.current .week-head { border-bottom-color: var(--accent); }
+.week-num { font-weight: 700; font-size: 1.05rem; }
+.week-dates { color: var(--muted); font-size: .9rem; }
+.badge { margin-left: auto; background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: .05rem .55rem; font-size: .72rem; font-weight: 600; }
+.week.past { opacity: .7; }
+.week-list { list-style: none; margin: .4rem 0 0; padding: 0; }
+.week-list li { display: flex; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; margin-bottom: .4rem; }
+.week-list .row-item { flex: 1; min-width: 0; }
+.week-item-actions { display: flex; gap: .2rem; padding-right: .4rem; }
+.mini { width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--accent-soft); color: var(--accent); font-size: 1rem; cursor: pointer; }
+.week-actions { display: flex; justify-content: space-between; flex-wrap: wrap; }
+.more-weeks { width: 100%; }
+.week-choice, .recipe-choice { width: 100%; display: flex; align-items: center; gap: .7rem; background: none; border: 0; padding: .65rem .2rem; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.week-choice { flex-direction: column; align-items: flex-start; gap: .1rem; }
+.sheet-search { margin-top: .6rem; }
+.pad { padding: .8rem .2rem; }
