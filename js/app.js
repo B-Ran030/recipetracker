@@ -760,6 +760,21 @@ function viewSettings() {
 
 // ---------------------------------------------------------------- start
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  window.addEventListener("load", async () => {
+    try {
+      const reg = await navigator.serviceWorker.register("sw.js", { updateViaCache: "none" });
+      // Home screen apps on iPhone resume rather than reload, so check for an
+      // update whenever the app comes back to the foreground.
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); });
+    } catch {}
+  });
+  // When a new version takes over, reload once so its files are used.
+  let reloaded = false;
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadController || reloaded || (draft && draft.photos.length)) return;
+    reloaded = true;
+    location.reload();
+  });
 }
 route();
