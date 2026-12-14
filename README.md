@@ -68,11 +68,13 @@ layouts).
   to put every ingredient for that week on the list.
 - **Edit**: open a recipe and tap **Edit recipe** to fix anything, add or remove
   photos, or delete it.
-- **Find**: search matches names, ingredients and tags. Filter by one or more
-  ingredients (all must match), by cookbook, sort by newest, rating or name,
-  and switch between grid and a condensed list.
-- **Tags and ratings**: tap the stars on a recipe to rate it. Add your own tags
-  (and remove automatic ones) when editing. Tap a tag to search for it.
+- **Find**: search matches names, ingredients and tags. Filter by cookbook,
+  sort by newest, rating or name, and switch between grid and a condensed list.
+- **Tags and ratings**: tap the stars on a recipe to rate it out of 10; the
+  rating shows as a badge (e.g. 8★) on the thumbnail. Add your own tags (and
+  remove automatic ones) when editing. Tap a tag to search for it.
+- **Themes**: Settings > Colour theme has six colour themes, plus light, dark
+  or matching the iPhone. The choice is kept on each device.
 
 ## How data is stored
 

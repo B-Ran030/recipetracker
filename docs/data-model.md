@@ -31,7 +31,7 @@ data/
 | `instructions` | array of `{ group, text }` | `group` is an optional section heading |
 | `tags.auto` | `{ cuisine[], dishType[], primaryIngredients[] }` | filled in by Claude; lowercase |
 | `tags.manual` | string[] | your own tags (step 2) |
-| `rating` | 1-5 or null | star rating (step 2) |
+| `rating` | 1-10 or null | star rating out of 10 (ratings saved before Version 10 were out of 5 and are doubled once; `index.json` then has `"ratingScale": 10`) |
 | `source.book` | `{ isbn, title, authors[], publisher, year, coverUrl }` or null | |
 | `source.page` | string or null | e.g. `"112"` or `"112-113"` |
 | `source.url`, `source.notes` | string | `url` is the web page a recipe was imported from |

@@ -13,6 +13,14 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" href="icons/favicon.png">
   <link rel="stylesheet" href="css/app.css">
+  <script>
+    // Apply the saved colour theme before first paint (see js/theme.js).
+    try {
+      const t = JSON.parse(localStorage.getItem("recipe-theme") || "{}");
+      if (t.theme && t.theme !== "paprika") document.documentElement.dataset.theme = t.theme;
+      if (t.mode === "light" || t.mode === "dark") document.documentElement.dataset.mode = t.mode;
+    } catch {}
+  </script>
 </head>
 <body>
   <header class="topbar">

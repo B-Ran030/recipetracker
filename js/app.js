@@ -13,6 +13,7 @@ import { parseRecipeText, parseIngredientLine } from "./parse.js";
 import * as shop from "./shopping.js";
 import * as cal from "./calendar.js";
 import { APP_VERSION, APP_DATE } from "./version.js";
+import { THEMES, MODES, loadTheme, saveTheme, applyTheme } from "./theme.js";
 import { html, raw, render, toast, setHeader, setActiveTab, busy } from "./ui.js";
 
 const view = document.getElementById("view");
@@ -34,9 +35,37 @@ function storeIndex(idx) {
   try { localStorage.setItem(INDEX_CACHE, JSON.stringify(idx)); } catch {}
 }
 async function fetchIndex() {
-  const idx = await gh.readJson(INDEX_PATH, emptyIndex());
+  let idx = await gh.readJson(INDEX_PATH, emptyIndex());
+  if (idx.ratingScale !== 10) idx = await migrateRatings().catch(() => idx);
   storeIndex(idx);
   return idx;
+}
+
+// Ratings were out of 5 before Version 10. Double them once, in one commit,
+// and mark the index so it never happens twice.
+async function migrateRatings() {
+  let out = null;
+  await gh.commit(async () => {
+    const idx = await gh.readJson(INDEX_PATH, emptyIndex());
+    const files = [];
+    if (idx.ratingScale !== 10) {
+      for (const e of idx.recipes) {
+        if (!e.rating) continue;
+        e.rating = Math.min(10, e.rating * 2);
+        const r = await gh.readJson(recipePath(e.id)).catch(() => null);
+        if (r) {
+          r.rating = e.rating;
+          files.push({ path: recipePath(e.id), text: JSON.stringify(r, null, 2) + "\n" });
+          recipeCache.set(e.id, r);
+        }
+      }
+    }
+    idx.ratingScale = 10;
+    out = idx;
+    files.push({ path: INDEX_PATH, text: JSON.stringify(idx, null, 2) + "\n" });
+    return { message: "Switch ratings to 10 stars", files };
+  });
+  return out;
 }
 async function getRecipe(id, { fresh = false } = {}) {
   if (!fresh && recipeCache.has(id)) return recipeCache.get(id);
@@ -98,9 +127,6 @@ async function viewList() {
   let bookFilter = sessionStorage.getItem("recipe-book") || "";
   let layout = localStorage.getItem("recipe-layout") || "grid"; // "grid" or "list"
   let sort = localStorage.getItem("recipe-sort") || "newest";   // "newest", "rating" or "az"
-  let ingFilter = [];
-  try { ingFilter = JSON.parse(sessionStorage.getItem("recipe-ings") || "[]"); } catch {}
-  const saveIngs = () => sessionStorage.setItem("recipe-ings", JSON.stringify(ingFilter));
   const bookKey = (b) => (b ? b.isbn || `title:${b.title}` : "");
 
   const draw = (idx, loading = false) => {
@@ -110,30 +136,22 @@ async function viewList() {
       az: (a, b) => a.title.localeCompare(b.title),
     };
     const recipes = (idx?.recipes || []).slice().sort(sorters[sort] || sorters.newest);
-    const allIngredients = [...new Set(recipes.flatMap((r) => [...r.ingredients, ...r.primaryIngredients]))]
-      .filter((i) => !ingFilter.includes(i)).sort();
 
     // Cookbooks that have at least one recipe, for the filter dropdown.
     const books = new Map();
     for (const r of recipes) if (r.book) books.set(bookKey(r.book), r.book.title || r.book.isbn);
     if (bookFilter && bookFilter !== "none" && !books.has(bookFilter)) bookFilter = "";
     const hasUnbooked = recipes.some((r) => !r.book);
-
-    const q = query.trim().toLowerCase();
-    const matches = recipes.filter((r) =>
-      (!bookFilter || (bookFilter === "none" ? !r.book : bookKey(r.book) === bookFilter)) &&
-      ingFilter.every((want) => [...r.ingredients, ...r.primaryIngredients].some((have) => have.includes(want))) &&
-      (!q ||
-        r.title.toLowerCase().includes(q) ||
-        r.ingredients.some((i) => i.includes(q)) ||
-        [...r.cuisine, ...r.dishType, ...r.primaryIngredients, ...r.tags].some((t) => t.toLowerCase().includes(q))));
-    const filtered = Boolean(q || bookFilter || ingFilter.length);
     const meta = (r) => [...r.cuisine, ...r.dishType].slice(0, 2).join(" · ");
     const bookLine = (r) => r.book ? `${r.book.title || "Cookbook"}${r.page ? `, p. ${r.page}` : ""}` : "";
 
+    // Keep typing going if the list refreshes from GitHub mid-word.
+    const old = view.querySelector("#q");
+    const typing = old && document.activeElement === old ? old.selectionStart : null;
+
     render(view, html`
       <div class="search">
-        <input type="search" id="q" placeholder="Search by name, ingredient or tag" value="${query}" autocomplete="off">
+        <input type="search" id="q" placeholder="Search by name, ingredient or tag" value="${query}" autocomplete="off" autocorrect="off">
       </div>
       ${recipes.length ? html`
         <div class="list-tools">
@@ -152,73 +170,67 @@ async function viewList() {
             <button type="button" data-layout="grid" class="${layout === "grid" ? "on" : ""}" aria-label="Grid view" aria-pressed="${layout === "grid"}">&#9638;</button>
             <button type="button" data-layout="list" class="${layout === "list" ? "on" : ""}" aria-label="Condensed list" aria-pressed="${layout === "list"}">&#9776;</button>
           </div>
-        </div>
-        <div class="ing-filter">
-          <input id="ing-input" list="ing-suggest" placeholder="Filter by ingredient, e.g. chicken" autocapitalize="off" enterkeyhint="search">
-          <datalist id="ing-suggest">${allIngredients.map((i) => html`<option value="${i}"></option>`)}</datalist>
-          ${ingFilter.length ? html`<div class="chips">${ingFilter.map((i, n) => html`<span class="chip removable">${i}<button type="button" data-ing-del="${n}" aria-label="Remove ${i}">&times;</button></span>`)}
-            <button type="button" class="btn link small-link" id="ing-clear">Clear</button></div>` : ""}
         </div>` : ""}
-      ${loading && !recipes.length ? raw(`<div class="empty"><div class="spinner"></div></div>`) : ""}
-      ${!loading && !recipes.length ? html`<div class="empty"><p>No recipes yet.</p><a class="btn" href="#/new">Add your first recipe</a></div>` : ""}
-      ${recipes.length && !matches.length ? html`<div class="empty"><p class="muted">No recipes match${q ? ` "${query}"` : ""}${ingFilter.length ? ` with ${ingFilter.join(" + ")}` : ""}${bookFilter ? " in this cookbook" : ""}.</p></div>` : ""}
-      ${filtered && matches.length ? html`<p class="muted small count">${matches.length} of ${recipes.length} recipes</p>` : ""}
-      ${layout === "list" ? html`
-        <ul class="rows">
-          ${matches.map((r) => html`
-            <li><a class="row-item" href="#/recipe/${encodeURIComponent(r.id)}">
-              <div class="thumb small" data-img="${r.thumbnail}"></div>
-              <div class="row-body">
-                <div class="card-title">${r.title || "Untitled"}</div>
-                <div class="card-meta">${starsHtml(r.rating, { size: "tiny" })} ${[meta(r), bookLine(r)].filter(Boolean).join(" · ")}</div>
-              </div>
-            </a></li>`)}
-        </ul>` : html`
-        <ul class="grid">
-          ${matches.map((r) => html`
-            <li><a class="card" href="#/recipe/${encodeURIComponent(r.id)}">
-              <div class="thumb" data-img="${r.thumbnail}"></div>
-              <div class="card-body">
-                <div class="card-title">${r.title || "Untitled"}</div>
-                ${r.rating ? html`<div class="card-meta">${starsHtml(r.rating, { size: "tiny" })}</div>` : ""}
-                <div class="card-meta">${meta(r)}</div>
-              </div>
-            </a></li>`)}
-        </ul>`}`);
+      <div id="results"></div>`);
 
+    // Words to search, built once per draw rather than on every keystroke.
+    const hay = new Map(recipes.map((r) => [r, [r.title, ...r.ingredients, ...r.cuisine, ...r.dishType, ...r.primaryIngredients, ...r.tags].join("\n").toLowerCase()]));
+    const results = view.querySelector("#results");
+    const drawResults = () => {
+      const q = query.trim().toLowerCase();
+      const matches = recipes.filter((r) =>
+        (!bookFilter || (bookFilter === "none" ? !r.book : bookKey(r.book) === bookFilter)) &&
+        (!q || hay.get(r).includes(q)));
+      const filtered = Boolean(q || bookFilter);
+      render(results, html`
+        ${loading && !recipes.length ? raw(`<div class="empty"><div class="spinner"></div></div>`) : ""}
+        ${!loading && !recipes.length ? html`<div class="empty"><p>No recipes yet.</p><a class="btn" href="#/new">Add your first recipe</a></div>` : ""}
+        ${recipes.length && !matches.length ? html`<div class="empty"><p class="muted">No recipes match${q ? ` "${query}"` : ""}${bookFilter ? " in this cookbook" : ""}.</p></div>` : ""}
+        ${filtered && matches.length ? html`<p class="muted small count">${matches.length} of ${recipes.length} recipes</p>` : ""}
+        ${layout === "list" ? html`
+          <ul class="rows">
+            ${matches.map((r) => html`
+              <li><a class="row-item" href="#/recipe/${encodeURIComponent(r.id)}">
+                <div class="thumb small" data-img="${r.thumbnail}">${ratingBadge(r.rating)}</div>
+                <div class="row-body">
+                  <div class="card-title">${r.title || "Untitled"}</div>
+                  <div class="card-meta">${[meta(r), bookLine(r)].filter(Boolean).join(" · ")}</div>
+                </div>
+              </a></li>`)}
+          </ul>` : html`
+          <ul class="grid">
+            ${matches.map((r) => html`
+              <li><a class="card" href="#/recipe/${encodeURIComponent(r.id)}">
+                <div class="thumb" data-img="${r.thumbnail}">${ratingBadge(r.rating)}</div>
+                <div class="card-body">
+                  <div class="card-title">${r.title || "Untitled"}</div>
+                  <div class="card-meta">${meta(r)}</div>
+                </div>
+              </a></li>`)}
+          </ul>`}`);
+      loadThumbs(results);
+    };
+    drawResults();
+    if (typing != null) { const q = view.querySelector("#q"); q.focus(); q.setSelectionRange(typing, typing); }
+
+    // Only the results redraw while typing, after a short pause, so the box
+    // never loses letters.
     const input = view.querySelector("#q");
+    let timer = 0;
     input.oninput = () => {
       query = input.value;
-      sessionStorage.setItem("recipe-search", query);
-      const pos = input.selectionStart;
-      draw(idx, loading);
-      const again = view.querySelector("#q");
-      again.focus();
-      again.setSelectionRange(pos, pos);
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        sessionStorage.setItem("recipe-search", query);
+        drawResults();
+      }, 250);
     };
+    input.onsearch = () => { query = input.value; clearTimeout(timer); sessionStorage.setItem("recipe-search", query); drawResults(); };
     view.querySelector("#sort")?.addEventListener("change", (e) => {
       sort = e.target.value;
       localStorage.setItem("recipe-sort", sort);
       draw(idx, loading);
     });
-    const ingInput = view.querySelector("#ing-input");
-    const addIng = () => {
-      const v = ingInput.value.trim().toLowerCase();
-      if (!v) return;
-      if (!ingFilter.includes(v)) ingFilter.push(v);
-      saveIngs();
-      draw(idx, loading);
-    };
-    if (ingInput) {
-      ingInput.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); addIng(); } };
-      ingInput.onchange = () => { if (allIngredients.includes(ingInput.value.trim().toLowerCase())) addIng(); };
-    }
-    view.querySelectorAll("[data-ing-del]").forEach((b) => b.onclick = () => {
-      ingFilter.splice(Number(b.dataset.ingDel), 1);
-      saveIngs();
-      draw(idx, loading);
-    });
-    view.querySelector("#ing-clear")?.addEventListener("click", () => { ingFilter = []; saveIngs(); draw(idx, loading); });
     view.querySelector("#book-filter")?.addEventListener("change", (e) => {
       bookFilter = e.target.value;
       sessionStorage.setItem("recipe-book", bookFilter);
@@ -229,7 +241,6 @@ async function viewList() {
       localStorage.setItem("recipe-layout", layout);
       draw(idx, loading);
     });
-    loadThumbs(view);
   };
 
   draw(cachedIndex(), true);
@@ -249,13 +260,23 @@ function loadThumbs(root) {
 }
 
 // ---------------------------------------------------------------- stars + tags
+const MAX_STARS = 10;
+
 function starsHtml(rating, { interactive = false, size = "" } = {}) {
   const n = Number(rating) || 0;
+  const all = Array.from({ length: MAX_STARS }, (_, i) => i + 1);
   if (!interactive) {
-    return n ? html`<span class="stars ${size}" aria-label="${n} of 5 stars">${[1, 2, 3, 4, 5].map((i) => raw(i <= n ? "&#9733;" : "&#9734;"))}</span>` : "";
+    return n ? html`<span class="stars ${size}" aria-label="${n} of ${MAX_STARS} stars">${all.map((i) => raw(i <= n ? "&#9733;" : "&#9734;"))}</span>` : "";
   }
-  return html`<span class="stars interactive ${size}" role="radiogroup" aria-label="Rating">${[1, 2, 3, 4, 5].map((i) =>
-    html`<button type="button" data-star="${i}" class="${i <= n ? "on" : ""}" role="radio" aria-checked="${i === n}" aria-label="${i} star${i > 1 ? "s" : ""}">${raw(i <= n ? "&#9733;" : "&#9734;")}</button>`)}</span>`;
+  return html`<span class="stars interactive ${size}" role="radiogroup" aria-label="Rating out of ${MAX_STARS}">${all.map((i) =>
+    html`<button type="button" data-star="${i}" class="${i <= n ? "on" : ""}" role="radio" aria-checked="${i === n}" aria-label="${i} star${i > 1 ? "s" : ""}">${raw(i <= n ? "&#9733;" : "&#9734;")}</button>`)}</span>
+    <span class="rating-num">${n ? `${n}/${MAX_STARS}` : ""}</span>`;
+}
+
+/** Small "8★" badge for the corner of a thumbnail. */
+function ratingBadge(rating) {
+  const n = Number(rating) || 0;
+  return n ? html`<span class="rating-badge" aria-label="Rated ${n} of ${MAX_STARS}">${n}&#9733;</span>` : "";
 }
 
 function normalizeTag(t) {
@@ -1132,7 +1153,7 @@ function pickRecipe(onPick) {
     const hits = recipes.filter((r) => !q || r.title.toLowerCase().includes(q) || r.ingredients.some((i) => i.includes(q)) || r.tags.some((t) => t.includes(q)));
     render(list, html`${hits.length ? hits.map((r) => html`
       <li><button type="button" class="recipe-choice" data-id="${r.id}">
-        <div class="thumb small" data-img="${r.thumbnail}"></div>
+        <div class="thumb small" data-img="${r.thumbnail}">${ratingBadge(r.rating)}</div>
         <span>${r.title}</span>
       </button></li>`) : html`<li class="muted small pad">No recipes found.</li>`}`);
     loadThumbs(list);
@@ -1320,7 +1341,7 @@ async function viewRecipe(id) {
     holder.innerHTML = starsHtml(r.rating, { interactive: true, size: "big" }).value;
     try {
       await saveRecipeData(r);
-      toast(r.rating ? `Rated ${r.rating} star${r.rating > 1 ? "s" : ""}` : "Rating cleared");
+      toast(r.rating ? `Rated ${r.rating} out of ${MAX_STARS}` : "Rating cleared");
       viewRecipe(id);
     } catch (e) {
       r.rating = prev;
@@ -1386,6 +1407,8 @@ function viewSettings() {
       <button class="btn primary big" type="submit">Save settings</button>
       <button type="button" class="btn link danger" id="forget">Remove keys from this device</button>
 
+      <section class="panel" id="theme-panel"></section>
+
       <section class="panel">
         <h2>About</h2>
         <p class="version-line"><b>Version ${APP_VERSION}</b> <span class="muted small">(${APP_DATE})</span></p>
@@ -1393,6 +1416,23 @@ function viewSettings() {
         <button type="button" class="btn secondary" id="update-now">Reload latest version</button>
       </section>
     </form>`);
+
+  const drawThemes = () => {
+    const cur = loadTheme();
+    const panel = view.querySelector("#theme-panel");
+    render(panel, html`
+      <h2>Colour theme</h2>
+      <div class="themes" role="radiogroup" aria-label="Colour theme">
+        ${THEMES.map((t) => html`<button type="button" class="theme-opt ${t.id === cur.theme ? "on" : ""}" data-theme-id="${t.id}" role="radio" aria-checked="${t.id === cur.theme}">
+          <span class="theme-swatch">${t.colors.map((c) => raw(`<i style="background:${c}"></i>`))}</span>${t.name}</button>`)}
+      </div>
+      <label class="field"><span>Light or dark</span>
+        <select id="theme-mode">${MODES.map((m) => html`<option value="${m.id}" ${m.id === cur.mode ? "selected" : ""}>${m.name}</option>`)}</select>
+      </label>`);
+    panel.querySelectorAll("[data-theme-id]").forEach((b) => b.onclick = () => { saveTheme({ theme: b.dataset.themeId }); drawThemes(); });
+    panel.querySelector("#theme-mode").onchange = (e) => { saveTheme({ mode: e.target.value }); };
+  };
+  drawThemes();
 
   const f = view.querySelector("#settings");
   const read = () => {
@@ -1494,4 +1534,5 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
     location.reload();
   });
 }
+applyTheme();
 route();

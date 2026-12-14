@@ -1,27 +1,53 @@
 :root {
-  --bg: #fbf7f2;
+  /* Theme colours. Each theme in Settings overrides these --t-* values;
+     the -d ones are used in dark mode. Default theme: Paprika. */
+  --t-accent: #c2542d; --t-soft: #f6e3d9; --t-bg: #fbf7f2; --t-line: #e9e1d7; --t-muted: #7d7268; --t-ink: #2b2520;
+  --t-accent-d: #e0734a; --t-soft-d: #3b2a22; --t-bg-d: #1c1916; --t-panel-d: #26221e; --t-line-d: #3a342e; --t-muted-d: #a99d91;
+
+  --bg: var(--t-bg);
   --panel: #ffffff;
-  --ink: #2b2520;
-  --muted: #7d7268;
-  --line: #e9e1d7;
-  --accent: #c2542d;
+  --ink: var(--t-ink);
+  --muted: var(--t-muted);
+  --line: var(--t-line);
+  --accent: var(--t-accent);
   --accent-ink: #ffffff;
-  --accent-soft: #f6e3d9;
+  --accent-soft: var(--t-soft);
   --danger: #b3261e;
   --radius: 14px;
   --tabbar-h: 58px;
   color-scheme: light dark;
 }
+:root[data-mode="light"] { color-scheme: light; }
+:root[data-mode="dark"] { color-scheme: dark; }
+:root[data-mode="dark"] {
+  --bg: var(--t-bg-d); --panel: var(--t-panel-d); --ink: #f2ebe3; --muted: var(--t-muted-d);
+  --line: var(--t-line-d); --accent: var(--t-accent-d); --accent-soft: var(--t-soft-d); --accent-ink: #15120f;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #1c1916;
-    --panel: #26221e;
-    --ink: #f2ebe3;
-    --muted: #a99d91;
-    --line: #3a342e;
-    --accent: #e0734a;
-    --accent-soft: #3b2a22;
+  :root:not([data-mode="light"]) {
+    --bg: var(--t-bg-d); --panel: var(--t-panel-d); --ink: #f2ebe3; --muted: var(--t-muted-d);
+    --line: var(--t-line-d); --accent: var(--t-accent-d); --accent-soft: var(--t-soft-d); --accent-ink: #15120f;
   }
+}
+:root[data-theme="basil"] {
+  --t-accent: #3d7a4a; --t-soft: #dfeee2; --t-bg: #f5f8f2; --t-line: #dce6d7; --t-muted: #6c7768; --t-ink: #222a22;
+  --t-accent-d: #6fbf7f; --t-soft-d: #22352a; --t-bg-d: #151a16; --t-panel-d: #1e2620; --t-line-d: #2f3b32; --t-muted-d: #9aab9c;
+}
+:root[data-theme="blueberry"] {
+  --t-accent: #2f5fb3; --t-soft: #e0e9f8; --t-bg: #f4f7fb; --t-line: #dbe3ee; --t-muted: #687487; --t-ink: #1f2633;
+  --t-accent-d: #7aa5f0; --t-soft-d: #1f2c45; --t-bg-d: #12161e; --t-panel-d: #1b212c; --t-line-d: #2c3545; --t-muted-d: #97a3b8;
+}
+:root[data-theme="plum"] {
+  --t-accent: #8a3d7c; --t-soft: #f2e1ee; --t-bg: #faf5f8; --t-line: #eadbe5; --t-muted: #7f6c7a; --t-ink: #2b2029;
+  --t-accent-d: #d987c8; --t-soft-d: #3a2335; --t-bg-d: #1a1419; --t-panel-d: #251c23; --t-line-d: #3a2e37; --t-muted-d: #b09aab;
+}
+:root[data-theme="saffron"] {
+  --t-accent: #b07400; --t-soft: #f8ecd2; --t-bg: #fcf9f1; --t-line: #ece3cf; --t-muted: #7f735c; --t-ink: #2b2618;
+  --t-accent-d: #f0b43c; --t-soft-d: #3a2e15; --t-bg-d: #1b1811; --t-panel-d: #25211a; --t-line-d: #3a3427; --t-muted-d: #b3a68b;
+}
+:root[data-theme="slate"] {
+  --t-accent: #3f4a56; --t-soft: #e5e8ec; --t-bg: #f6f7f8; --t-line: #e0e3e7; --t-muted: #6e757d; --t-ink: #1f2328;
+  --t-accent-d: #a9b6c4; --t-soft-d: #2a3038; --t-bg-d: #15171a; --t-panel-d: #1e2125; --t-line-d: #31363c; --t-muted-d: #9aa2ab;
 }
 
 * { box-sizing: border-box; }
@@ -52,7 +78,7 @@ h4 { font-size: .95rem; margin: .8rem 0 .2rem; color: var(--muted); }
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
 }
-.topbar h1 { font-size: 1.15rem; margin: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar h1 { font-size: 1.15rem; line-height: 1.25; margin: 0; flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .icon-btn { background: none; border: 0; color: var(--accent); font-size: 2rem; line-height: 1; padding: 0 .4rem 0 0; }
 .topbar-spacer { width: 1.5rem; }
 
@@ -114,10 +140,15 @@ input[type="checkbox"] { width: auto; }
 .search { margin-bottom: 1rem; }
 .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .8rem; }
 .card { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; color: inherit; text-decoration: none; }
-.thumb { aspect-ratio: 1; background: var(--accent-soft) center/cover no-repeat; }
-.thumb.no-img { background-image: url("../icons/icon-192.png"); background-size: 40%; opacity: .5; }
+.thumb { position: relative; aspect-ratio: 1; background: var(--accent-soft) center/cover no-repeat; }
+.rating-badge {
+  position: absolute; top: .4rem; right: .4rem; padding: .12rem .42rem; border-radius: 999px;
+  background: rgba(0,0,0,.62); color: #ffc83d; font-size: .8rem; font-weight: 700; line-height: 1.3; white-space: nowrap;
+}
+.thumb.small .rating-badge { top: auto; bottom: -.3rem; right: -.35rem; font-size: .66rem; padding: .05rem .3rem; }
+.thumb.no-img { background-image: url("../icons/icon-192.png"); background-size: 40%; }
 .card-body { padding: .55rem .65rem .7rem; }
-.card-title { font-weight: 600; line-height: 1.25; }
+.card-title { font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
 .card-meta { font-size: .78rem; color: var(--muted); margin-top: .15rem; }
 
 .empty { text-align: center; padding: 3rem 1rem; }
@@ -211,14 +242,17 @@ input[type="checkbox"] { width: auto; }
 .row-item { display: flex; gap: .7rem; align-items: center; padding: .5rem .7rem; color: inherit; text-decoration: none; }
 .thumb.small { width: 52px; height: 52px; flex: 0 0 52px; border-radius: 8px; aspect-ratio: auto; }
 .row-body { min-width: 0; }
-.row-body .card-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.thumb.small { overflow: visible; }
 .row-body .card-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* Stars */
 .stars { color: #e0a100; letter-spacing: 1px; white-space: nowrap; }
 .stars.tiny { font-size: .8rem; }
 .stars.big { font-size: 1.6rem; }
-.stars.interactive button { background: none; border: 0; padding: 0 .1rem; font: inherit; color: var(--line); cursor: pointer; line-height: 1; min-width: 36px; min-height: 40px; }
+.stars.interactive { display: inline-flex; flex-wrap: nowrap; }
+.stars.interactive.big { font-size: 1.45rem; }
+.stars.interactive button { background: none; border: 0; padding: 0; font: inherit; color: var(--line); cursor: pointer; line-height: 1; min-width: 29px; min-height: 40px; }
+.rating-num { font-size: .9rem; font-weight: 600; color: var(--muted); margin-left: .3rem; vertical-align: middle; }
 .stars.interactive button.on { color: #e0a100; }
 #rating { margin: -.2rem 0 .2rem -.2rem; }
 
@@ -232,9 +266,7 @@ a.chip { text-decoration: none; }
 .tag-add { display: flex; gap: .5rem; margin-top: .6rem; }
 .tag-add input { flex: 1; }
 
-/* Ingredient filter + sort */
-.ing-filter { margin: -.3rem 0 .9rem; }
-.ing-filter .chips { align-items: center; margin: .5rem 0 0; }
+/* Sort */
 .small-link { min-height: 0; padding: .1rem .4rem; font-size: .85rem; }
 .list-tools .sort { flex: 0 0 auto; width: auto; padding: .45rem .5rem; }
 
@@ -285,3 +317,10 @@ a.chip { text-decoration: none; }
 .week-choice { flex-direction: column; align-items: flex-start; gap: .1rem; }
 .sheet-search { margin-top: .6rem; }
 .pad { padding: .8rem .2rem; }
+
+/* Theme picker */
+.themes { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin: .3rem 0 .8rem; }
+.theme-opt { display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: .55rem .3rem; border: 2px solid var(--line); border-radius: 12px; background: var(--panel); color: inherit; font: inherit; font-size: .85rem; cursor: pointer; }
+.theme-opt.on { border-color: var(--accent); }
+.theme-swatch { display: flex; width: 44px; height: 22px; border-radius: 999px; overflow: hidden; border: 1px solid rgba(0,0,0,.1); }
+.theme-swatch i { flex: 1; }
