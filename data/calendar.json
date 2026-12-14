@@ -1,14 +1,5 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13T22:41:03.189Z",
-  "weeks": {
-    "2026-W50": [
-      {
-        "recipeId": "chicken-with-caramelized-onion-cardamom-rice-msil"
-      },
-      {
-        "recipeId": "poached-chicken-with-sweet-spiced-freekeh-irir"
-      }
-    ]
-  }
+  "updatedAt": "2026-12-14T02:03:24.929Z",
+  "weeks": {}
 }
