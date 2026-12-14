@@ -64,7 +64,7 @@ export function emptyRecipe() {
       auto: { cuisine: [], dishType: [], primaryIngredients: [] }, // set by AI (step 2 adds editing)
       manual: [],                                                  // your own tags (step 2)
     },
-    rating: null,            // 1-5 stars (step 2)
+    rating: null,            // 1-10 stars
     source: {
       book: null,            // { isbn, title, authors[], publisher, year, coverUrl }
       page: null,            // number or string like "112-113"
@@ -121,7 +121,7 @@ export function toIndexEntry(r) {
 }
 
 export function emptyIndex() {
-  return { schemaVersion: SCHEMA_VERSION, updatedAt: new Date().toISOString(), recipes: [] };
+  return { schemaVersion: SCHEMA_VERSION, ratingScale: 10, updatedAt: new Date().toISOString(), recipes: [] };
 }
 
 /** Format a quantity like 1.5 as "1 1/2" for display. */
