@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13T22:41:41.491Z",
+  "updatedAt": "2026-12-14T00:11:56.478Z",
   "entries": [
     {
       "id": "mxmf62nj02qu",
@@ -331,6 +331,160 @@
       "recipeId": "chicken-with-caramelized-onion-cardamom-rice-msil",
       "recipeTitle": "Chicken with caramelized onion & cardamom rice",
       "addedAt": "2026-12-13T22:32:48.698Z"
+    },
+    {
+      "id": "mxmipq6603ur",
+      "item": "ground beef",
+      "quantity": 1.5,
+      "quantityMax": null,
+      "unit": "lb",
+      "text": "1 ½ pounds lean ground beef",
+      "recipeId": "best-hamburger-ever-pkwm",
+      "recipeTitle": "Best Hamburger Ever",
+      "addedAt": "2026-12-14T00:11:56.478Z"
+    },
+    {
+      "id": "mxmipq661is5",
+      "item": "onion",
+      "quantity": 0.5,
+      "quantityMax": null,
+      "unit": "",
+      "text": "½ onion, finely chopped",
+      "recipeId": "best-hamburger-ever-pkwm",
+      "recipeTitle": "Best Hamburger Ever",
+      "addedAt": "2026-12-14T00:11:56.478Z"
+    },
+    {
+      "id": "mxmipq662ibp",
+      "item": "cheese",
+      "quantity": 0.5,
+      "quantityMax": null,
+      "unit": "cup",
+      "text": "½ cup shredded Colby Jack or Cheddar cheese",
+      "recipeId": "best-hamburger-ever-pkwm",
+      "recipeTitle": "Best Hamburger Ever",
+      "addedAt": "2026-12-14T00:11:56.478Z"
+    },
+    {
+      "id": "mxmipq663mji",
+      "item": "egg",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "",
+      "text": "1 large egg",
+      "recipeId": "best-hamburger-ever-pkwm",
+      "recipeTitle": "Best Hamburger Ever",
+      "addedAt": "2026-12-14T00:11:56.478Z"
+    },
+    {
+      "id": "mxmipq664sq3",
+      "item": "onion soup mix",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "package",
+      "text": "1 (1 ounce) envelope dry onion soup mix",
+      "recipeId": "best-hamburger-ever-pkwm",
+      "recipeTitle": "Best Hamburger Ever",
+      "addedAt": "2026-12-14T00:11:56.478Z"
+    },
+    {
+      "id": "mxmipq6651jt",
+      "item": "garlic",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "clove",
+      "text": "1 clove garlic, minced",
+      "recipeId": "best-hamburger-ever-pkwm",
+      "recipeTitle": "Best Hamburger Ever",
+      "addedAt": "2026-12-14T00:11:56.478Z"
+    },
+    {
+      "id": "mxmipq666ojw",
+      "item": "garlic powder",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "text": "1 tablespoon garlic powder",
+      "recipeId": "best-hamburger-ever-pkwm",
+      "recipeTitle": "Best Hamburger Ever",
+      "addedAt": "2026-12-14T00:11:56.478Z"
+    },
+    {
+      "id": "mxmipq6678gl",
+      "item": "soy sauce",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "tsp",
+      "text": "1 teaspoon soy sauce",
+      "recipeId": "best-hamburger-ever-pkwm",
+      "recipeTitle": "Best Hamburger Ever",
+      "addedAt": "2026-12-14T00:11:56.478Z"
+    },
+    {
+      "id": "mxmipq668qpa",
+      "item": "worcestershire sauce",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "tsp",
+      "text": "1 tsp worcestershire sauce",
+      "recipeId": "best-hamburger-ever-pkwm",
+      "recipeTitle": "Best Hamburger Ever",
+      "addedAt": "2026-12-14T00:11:56.478Z"
+    },
+    {
+      "id": "mxmipq6699qu",
+      "item": "parsley",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "tsp",
+      "text": "1 teaspoon dried parsley",
+      "recipeId": "best-hamburger-ever-pkwm",
+      "recipeTitle": "Best Hamburger Ever",
+      "addedAt": "2026-12-14T00:11:56.478Z"
+    },
+    {
+      "id": "mxmipq66ainz",
+      "item": "basil",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "tsp",
+      "text": "1 teaspoon dried basil",
+      "recipeId": "best-hamburger-ever-pkwm",
+      "recipeTitle": "Best Hamburger Ever",
+      "addedAt": "2026-12-14T00:11:56.478Z"
+    },
+    {
+      "id": "mxmipq66biel",
+      "item": "oregano",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "tsp",
+      "text": "1 teaspoon dried oregano",
+      "recipeId": "best-hamburger-ever-pkwm",
+      "recipeTitle": "Best Hamburger Ever",
+      "addedAt": "2026-12-14T00:11:56.478Z"
+    },
+    {
+      "id": "mxmipq66ckuh",
+      "item": "rosemary",
+      "quantity": 0.5,
+      "quantityMax": null,
+      "unit": "tsp",
+      "text": "½ teaspoon crushed dried rosemary",
+      "recipeId": "best-hamburger-ever-pkwm",
+      "recipeTitle": "Best Hamburger Ever",
+      "addedAt": "2026-12-14T00:11:56.478Z"
+    },
+    {
+      "id": "mxmipq66dg6b",
+      "item": "salt and pepper",
+      "quantity": null,
+      "quantityMax": null,
+      "unit": "pinch",
+      "text": "pinch of salt and pepper or to taste",
+      "recipeId": "best-hamburger-ever-pkwm",
+      "recipeTitle": "Best Hamburger Ever",
+      "addedAt": "2026-12-14T00:11:56.478Z"
     }
   ],
   "done": [
