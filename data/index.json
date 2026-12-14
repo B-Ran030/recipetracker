@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13T23:36:58.698Z",
+  "updatedAt": "2026-12-14T00:11:40.660Z",
   "recipes": [
     {
       "id": "chicken-with-caramelized-onion-cardamom-rice-msil",
@@ -118,6 +118,42 @@
       "page": null,
       "createdAt": "2026-12-13T23:34:03.534Z",
       "updatedAt": "2026-12-13T23:36:58.698Z"
+    },
+    {
+      "id": "best-hamburger-ever-pkwm",
+      "title": "Best Hamburger Ever",
+      "thumbnail": "",
+      "cuisine": [
+        "american"
+      ],
+      "dishType": [
+        "burger"
+      ],
+      "primaryIngredients": [
+        "beef"
+      ],
+      "tags": [],
+      "ingredients": [
+        "ground beef",
+        "onion",
+        "cheese",
+        "egg",
+        "onion soup mix",
+        "garlic",
+        "garlic powder",
+        "soy sauce",
+        "worcestershire sauce",
+        "parsley",
+        "basil",
+        "oregano",
+        "rosemary",
+        "salt and pepper"
+      ],
+      "rating": null,
+      "book": null,
+      "page": null,
+      "createdAt": "2026-12-13T23:37:19.445Z",
+      "updatedAt": "2026-12-14T00:11:40.660Z"
     }
   ]
 }
