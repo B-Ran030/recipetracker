@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T01:46:24.286Z",
+  "updatedAt": "2026-12-17T01:53:48.738Z",
   "weeks": {
     "2026-W51": [
       {
@@ -8,6 +8,9 @@
       },
       {
         "recipeId": "chicken-mushroom-cream-soup-5b45"
+      },
+      {
+        "recipeId": "crockpot-pumpkin-chili-el50"
       }
     ]
   }
