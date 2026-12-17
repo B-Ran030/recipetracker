@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T15:05:16.634Z",
+  "updatedAt": "2026-12-17T15:05:22.007Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1118,6 +1118,7 @@
     "pumpkin pie spice|volume",
     "salt|volume",
     "soy sauce|volume",
-    "sugar|volume"
+    "sugar|volume",
+    "sweet potato|weight"
   ]
 }
