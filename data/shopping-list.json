@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T15:02:28.780Z",
+  "updatedAt": "2026-12-17T15:02:46.517Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1099,6 +1099,7 @@
     "cinnamon|unit:pinch",
     "clove|unit:",
     "coriander|volume",
-    "cornstarch|volume"
+    "cornstarch|volume",
+    "garlic|unit:clove"
   ]
 }
