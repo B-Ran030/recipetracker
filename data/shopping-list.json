@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T16:55:49.190Z",
+  "updatedAt": "2026-12-17T16:55:54.060Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1145,6 +1145,7 @@
     "egg|unit:",
     "chive|unit:",
     "broccoli crown|unit:",
-    "chicken|unit:"
+    "chicken|unit:",
+    "potato|unit:"
   ]
 }
