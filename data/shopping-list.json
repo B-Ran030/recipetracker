@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T15:01:59.226Z",
+  "updatedAt": "2026-12-17T15:02:13.845Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1094,6 +1094,7 @@
     "cardamom|unit:",
     "cayenne|unit:pinch",
     "cayenne pepper|unit:pinch",
-    "cheddar cheese|volume"
+    "cheddar cheese|volume",
+    "chili powder|volume"
   ]
 }
