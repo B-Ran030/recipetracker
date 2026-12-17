@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T15:37:35.136Z",
+  "updatedAt": "2026-12-17T15:39:16.142Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1128,6 +1128,7 @@
     "bay leaf|unit:",
     "green onion|volume",
     "flat-leaf parsley|unit:",
-    "cilantro|volume"
+    "cilantro|volume",
+    "mushroom|weight"
   ]
 }
