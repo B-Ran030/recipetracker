@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "id": "potato-crust-quiche-with-bacon-and-caramelized-o-1fld",
+  "title": "Potato Crust Quiche with Bacon and Caramelized Onions",
+  "description": "This potato-crust quiche swaps pastry for boiled potatoes pressed into a springform pan, then bakes until the edges turn golden.",
+  "servings": 6,
+  "yield": "",
+  "prepTime": "15 minutes",
+  "cookTime": "1 hour 10 minutes",
+  "totalTime": "1 hour 45 minutes",
+  "ingredients": [
+    {
+      "group": "",
+      "quantity": 4,
+      "quantityMax": 5,
+      "unit": "slice",
+      "item": "bacon",
+      "descriptor": "",
+      "preparation": "cooked and chopped (about ½ cup chopped)",
+      "optional": false,
+      "text": "4-5 slices of bacon, cooked and chopped (about ½ cup chopped)"
+    },
+    {
+      "group": "",
+      "quantity": 2,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "butter",
+      "descriptor": "",
+      "preparation": "plus more for the pan",
+      "optional": false,
+      "text": "2 tbsp butter plus more for the pan"
+    },
+    {
+      "group": "",
+      "quantity": 0.5,
+      "quantityMax": null,
+      "unit": "tsp",
+      "item": "salt",
+      "descriptor": "kosher",
+      "preparation": "plus more for the potatoes",
+      "optional": false,
+      "text": "½ tsp kosher salt plus more for the potatoes"
+    },
+    {
+      "group": "",
+      "quantity": 0.5,
+      "quantityMax": null,
+      "unit": "tsp",
+      "item": "sugar",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "½ tsp sugar"
+    },
+    {
+      "group": "",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "",
+      "item": "onion",
+      "descriptor": "large red",
+      "preparation": "thinly sliced",
+      "optional": false,
+      "text": "1 large red onion, thinly sliced"
+    },
+    {
+      "group": "",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "",
+      "item": "onion",
+      "descriptor": "large yellow",
+      "preparation": "thinly sliced",
+      "optional": false,
+      "text": "1 large yellow onion, thinly sliced"
+    },
+    {
+      "group": "",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "chicken stock paste",
+      "descriptor": "Better than Bouillon",
+      "preparation": "",
+      "optional": false,
+      "text": "1 tbsp Better than Bouillon chicken stock paste"
+    },
+    {
+      "group": "",
+      "quantity": 6,
+      "quantityMax": null,
+      "unit": "",
+      "item": "potato",
+      "descriptor": "medium russet or yellow",
+      "preparation": "halved",
+      "optional": false,
+      "text": "6 medium russet or yellow potatoes"
+    },
+    {
+      "group": "",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "olive oil",
+      "descriptor": "extra-virgin",
+      "preparation": "",
+      "optional": false,
+      "text": "1 tbsp extra-virgin olive oil"
+    },
+    {
+      "group": "",
+      "quantity": 6,
+      "quantityMax": null,
+      "unit": "",
+      "item": "egg",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "6 eggs"
+    },
+    {
+      "group": "",
+      "quantity": 0.5,
+      "quantityMax": null,
+      "unit": "cup",
+      "item": "half and half cream",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "½ cup half and half cream"
+    },
+    {
+      "group": "",
+      "quantity": 0.5,
+      "quantityMax": null,
+      "unit": "cup",
+      "item": "ricotta",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "½ cup ricotta"
+    },
+    {
+      "group": "",
+      "quantity": 1.25,
+      "quantityMax": null,
+      "unit": "cup",
+      "item": "cheddar cheese",
+      "descriptor": "",
+      "preparation": "freshly grated, divided",
+      "optional": false,
+      "text": "1 ¼ cup freshly grated cheddar cheese, divided"
+    },
+    {
+      "group": "",
+      "quantity": 0.25,
+      "quantityMax": null,
+      "unit": "cup",
+      "item": "green onion",
+      "descriptor": "",
+      "preparation": "diced",
+      "optional": false,
+      "text": "¼ cup diced green onion"
+    },
+    {
+      "group": "",
+      "quantity": 0.5,
+      "quantityMax": null,
+      "unit": "tsp",
+      "item": "pepper",
+      "descriptor": "ground",
+      "preparation": "",
+      "optional": false,
+      "text": "½ tsp ground pepper"
+    },
+    {
+      "group": "",
+      "quantity": null,
+      "quantityMax": null,
+      "unit": "",
+      "item": "chive",
+      "descriptor": "fresh",
+      "preparation": "minced, for garnish",
+      "optional": false,
+      "text": "Fresh minced chives for garnish"
+    }
+  ],
+  "instructions": [
+    {
+      "group": "",
+      "text": "Day before: Cook the bacon and place on a paper towel lined plate to remove any excess fat. Chop and store in the fridge until ready to use."
+    },
+    {
+      "group": "",
+      "text": "Caramelize the onions: Melt the butter in a medium skillet over medium heat. Add the sliced onions, ½ teaspoon of sugar and ½ teaspoon of salt and stir with a wooden spoon. Cover and cook for 5 minutes. Remove the lid and turn to a moderately low heat. Cook the onions for 20-25 minutes, stirring every 3-4 minutes so they don’t burn - this is the most important thing. They should be a nice golden brown color once they’ve fully caramelized. Once caramelized, stir in the chicken stock paste to combine and then remove the onions from the heat."
+    },
+    {
+      "group": "",
+      "text": "Boil the potatoes: Halve the potatoes and place in a large pot of salted water. Bring to a boil over high heat, then reduce to medium-high, cooking the potatoes until soft and fork-tender, about 20-25 minutes. Drain and pat the potatoes well to dry. Once slightly cooled, use your hands to peel the skins off the potatoes."
+    },
+    {
+      "group": "",
+      "text": "Preheat the oven to 425F and grease a 9-10 inch spring form pan with cooking spray, olive oil or softened butter."
+    },
+    {
+      "group": "",
+      "text": "Prepare the potato crust: Add the peeled potatoes to the prepared springform pan. Use the bottom of a glass to press the potatoes into the bottom and up the sides of the pan to shape the crust evenly. Drizzle the crust with a bit of olive oil and sprinkle lightly with salt. Bake until the crust begins to turn crisp and golden around the edges, 20-25 minutes."
+    },
+    {
+      "group": "",
+      "text": "Prepare the filling: In a large mixing bowl whisk the eggs and cream and then add in the chopped cooked bacon, ricotta, caramelized onions, 1 cup freshly grated cheddar cheese, diced green onion and ground pepper."
+    },
+    {
+      "group": "",
+      "text": "Pour the egg mixture into the prepared potato crust and top with the ¼ cup remaining grated cheddar cheese. Bake for about 30 minutes or until the quiche is set and does not jiggle in the center."
+    },
+    {
+      "group": "",
+      "text": "Let cool in the pan on a wire cooling rack for 20 minutes before garnishing with fresh minced chives. Remove the outer rim of the spring form pan before slicing and serving."
+    }
+  ],
+  "tags": {
+    "auto": {
+      "cuisine": [
+        "french"
+      ],
+      "dishType": [
+        "quiche",
+        "breakfast"
+      ],
+      "primaryIngredients": [
+        "potato",
+        "bacon",
+        "egg"
+      ]
+    },
+    "manual": []
+  },
+  "rating": null,
+  "source": {
+    "book": null,
+    "page": null,
+    "url": "https://www.foodbymaria.com/potato-crust-quiche-with-bacon-and-caramelized-onions/",
+    "notes": ""
+  },
+  "photos": [],
+  "dishPhoto": "dish-mxqxcel5.jpg",
+  "thumbnail": "thumb-mxqxcelt.jpg",
+  "thumbnailFrom": "dish-mxqxcel5.jpg",
+  "notes": "",
+  "createdAt": "2026-12-17T02:10:41.703Z",
+  "updatedAt": "2026-12-17T02:12:33.881Z"
+}

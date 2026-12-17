@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T01:54:59.957Z",
+  "updatedAt": "2026-12-17T02:12:33.881Z",
   "recipes": [
     {
       "id": "glazed-tofu-with-sweet-potatoes-and-silky-red-pe-eucj",
@@ -165,6 +165,46 @@
       "page": "184",
       "createdAt": "2026-12-13T20:21:09.816Z",
       "updatedAt": "2026-12-17T01:54:59.957Z"
+    },
+    {
+      "id": "potato-crust-quiche-with-bacon-and-caramelized-o-1fld",
+      "title": "Potato Crust Quiche with Bacon and Caramelized Onions",
+      "thumbnail": "data/recipes/potato-crust-quiche-with-bacon-and-caramelized-o-1fld/thumb-mxqxcelt.jpg",
+      "cuisine": [
+        "french"
+      ],
+      "dishType": [
+        "quiche",
+        "breakfast"
+      ],
+      "primaryIngredients": [
+        "potato",
+        "bacon",
+        "egg"
+      ],
+      "tags": [],
+      "ingredients": [
+        "bacon",
+        "butter",
+        "salt",
+        "sugar",
+        "onion",
+        "chicken stock paste",
+        "potato",
+        "olive oil",
+        "egg",
+        "half and half cream",
+        "ricotta",
+        "cheddar cheese",
+        "green onion",
+        "pepper",
+        "chive"
+      ],
+      "rating": null,
+      "book": null,
+      "page": null,
+      "createdAt": "2026-12-17T02:10:41.703Z",
+      "updatedAt": "2026-12-17T02:12:33.881Z"
     }
   ],
   "ratingScale": 10
