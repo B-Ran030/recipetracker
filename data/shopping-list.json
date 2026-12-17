@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T15:53:40.960Z",
+  "updatedAt": "2026-12-17T15:55:47.295Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1138,6 +1138,7 @@
     "flank steak|weight",
     "sage|volume",
     "salt|unit:",
-    "bacon|unit:slice"
+    "bacon|unit:slice",
+    "ricotta|volume"
   ]
 }
