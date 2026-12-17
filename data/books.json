@@ -9,5 +9,15 @@
     "publisher": "Ten Speed Press",
     "year": "2012",
     "coverUrl": "https://covers.openlibrary.org/b/id/7265264-M.jpg"
+  },
+  "9780593233252": {
+    "isbn": "9780593233252",
+    "title": "Dinner in One: 100 Recipes -- One Pot/Pan/Dish -- in under One Hour",
+    "authors": [
+      "Melissa Clark"
+    ],
+    "publisher": "Potter/Ten Speed/Harmony/Rodale",
+    "year": "2022",
+    "coverUrl": "https://covers.openlibrary.org/b/id/12986723-M.jpg"
   }
 }

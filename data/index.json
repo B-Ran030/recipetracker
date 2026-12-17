@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14T02:03:59.135Z",
+  "updatedAt": "2026-12-17T01:40:34.334Z",
   "recipes": [
     {
       "id": "chicken-with-caramelized-onion-cardamom-rice-msil",
@@ -43,6 +43,51 @@
       "page": "184",
       "createdAt": "2026-12-13T20:21:09.816Z",
       "updatedAt": "2026-12-13T20:30:26.681Z"
+    },
+    {
+      "id": "glazed-tofu-with-sweet-potatoes-and-silky-red-pe-eucj",
+      "title": "Glazed Tofu with Sweet Potatoes and Silky Red Peppers",
+      "thumbnail": "data/recipes/glazed-tofu-with-sweet-potatoes-and-silky-red-pe-eucj/thumb-mxqw79h7.jpg",
+      "cuisine": [
+        "american"
+      ],
+      "dishType": [
+        "main dish",
+        "sheet pan dinner"
+      ],
+      "primaryIngredients": [
+        "tofu",
+        "sweet potato",
+        "bell pepper"
+      ],
+      "tags": [],
+      "ingredients": [
+        "tofu",
+        "sweet potato",
+        "bell pepper",
+        "sage",
+        "paprika",
+        "kosher salt",
+        "allspice",
+        "cayenne",
+        "olive oil",
+        "soy sauce",
+        "vinegar",
+        "honey",
+        "garlic",
+        "coriander",
+        "black pepper",
+        "shallot",
+        "cilantro"
+      ],
+      "rating": null,
+      "book": {
+        "isbn": "9780593233252",
+        "title": "Dinner in One: 100 Recipes -- One Pot/Pan/Dish -- in under One Hour"
+      },
+      "page": "56",
+      "createdAt": "2026-12-17T01:35:55.747Z",
+      "updatedAt": "2026-12-17T01:40:34.334Z"
     }
   ],
   "ratingScale": 10

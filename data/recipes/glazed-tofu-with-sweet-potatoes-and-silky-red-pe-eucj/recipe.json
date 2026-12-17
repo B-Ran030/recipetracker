@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "id": "glazed-tofu-with-sweet-potatoes-and-silky-red-pe-eucj",
+  "title": "Glazed Tofu with Sweet Potatoes and Silky Red Peppers",
+  "description": "If there's someone in your life who swears tofu is always boring and bland, this is the dish to change their mind. Full of verve from a pungent soy sauce-honey marinade zipped up with fresh sage and spices, it's deeply flavored, thoroughly tender, and utterly compelling. The vegetables roasted alongside get very soft and caramelized, the sweet potatoes becoming velvety and the peppers, juicy and sweet as they brown. And if your family and friends are still not impressed with the tofu, this dish works beautifully with chicken (see Swap It Out).",
+  "servings": null,
+  "yield": "Serves 3 or 4",
+  "prepTime": "",
+  "cookTime": "35 to 40 minutes",
+  "totalTime": "",
+  "ingredients": [
+    {
+      "group": "",
+      "quantity": 2,
+      "quantityMax": null,
+      "unit": "package",
+      "item": "tofu",
+      "descriptor": "firm, 14-ounce",
+      "preparation": "each cut crosswise into three 1½-inch-thick slices",
+      "optional": false,
+      "text": "2 (14-ounce) packages firm tofu, each cut crosswise into three 1½-inch-thick slices"
+    },
+    {
+      "group": "",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "lb",
+      "item": "sweet potato",
+      "descriptor": "",
+      "preparation": "peeled and cut lengthwise into ½-inch-thick wedges",
+      "optional": false,
+      "text": "1 pound sweet potatoes, peeled and cut lengthwise into ½-inch-thick wedges"
+    },
+    {
+      "group": "",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "",
+      "item": "bell pepper",
+      "descriptor": "large red (or yellow or orange)",
+      "preparation": "sliced into ½-inch-thick strips",
+      "optional": false,
+      "text": "1 large red (or yellow or orange) bell pepper, sliced into ½-inch-thick strips"
+    },
+    {
+      "group": "",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "sage",
+      "descriptor": "fresh",
+      "preparation": "finely chopped",
+      "optional": false,
+      "text": "1 tablespoon finely chopped fresh sage"
+    },
+    {
+      "group": "",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "tsp",
+      "item": "paprika",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "1 teaspoon paprika"
+    },
+    {
+      "group": "",
+      "quantity": 0.5,
+      "quantityMax": null,
+      "unit": "tsp",
+      "item": "kosher salt",
+      "descriptor": "",
+      "preparation": "plus more as needed",
+      "optional": false,
+      "text": "½ teaspoon kosher salt, plus more as needed"
+    },
+    {
+      "group": "",
+      "quantity": 0.125,
+      "quantityMax": null,
+      "unit": "tsp",
+      "item": "allspice",
+      "descriptor": "ground",
+      "preparation": "",
+      "optional": false,
+      "text": "⅛ teaspoon ground allspice"
+    },
+    {
+      "group": "",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "pinch",
+      "item": "cayenne",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "Pinch of cayenne"
+    },
+    {
+      "group": "",
+      "quantity": 0.44,
+      "quantityMax": null,
+      "unit": "cup",
+      "item": "olive oil",
+      "descriptor": "extra-virgin",
+      "preparation": "divided",
+      "optional": false,
+      "text": "0.44 cup extra-virgin olive oil, divided"
+    },
+    {
+      "group": "",
+      "quantity": 0.25,
+      "quantityMax": null,
+      "unit": "cup",
+      "item": "soy sauce",
+      "descriptor": "or tamari",
+      "preparation": "",
+      "optional": false,
+      "text": "¼ cup soy sauce or tamari"
+    },
+    {
+      "group": "",
+      "quantity": 1.5,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "vinegar",
+      "descriptor": "apple cider",
+      "preparation": "",
+      "optional": false,
+      "text": "1½ tablespoons apple cider vinegar"
+    },
+    {
+      "group": "",
+      "quantity": 1.5,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "honey",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "1½ tablespoons honey"
+    },
+    {
+      "group": "",
+      "quantity": 4,
+      "quantityMax": null,
+      "unit": "clove",
+      "item": "garlic",
+      "descriptor": "",
+      "preparation": "finely grated or minced",
+      "optional": false,
+      "text": "4 garlic cloves, finely grated or minced"
+    },
+    {
+      "group": "",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "coriander",
+      "descriptor": "ground",
+      "preparation": "",
+      "optional": false,
+      "text": "1 tablespoon ground coriander"
+    },
+    {
+      "group": "",
+      "quantity": null,
+      "quantityMax": null,
+      "unit": "",
+      "item": "black pepper",
+      "descriptor": "freshly ground",
+      "preparation": "",
+      "optional": false,
+      "text": "Freshly ground black pepper"
+    },
+    {
+      "group": "",
+      "quantity": 2,
+      "quantityMax": null,
+      "unit": "",
+      "item": "shallot",
+      "descriptor": "large",
+      "preparation": "cut into ¼-inch wedges",
+      "optional": false,
+      "text": "2 large shallots, cut into ¼-inch wedges"
+    },
+    {
+      "group": "",
+      "quantity": 0.5,
+      "quantityMax": null,
+      "unit": "cup",
+      "item": "cilantro",
+      "descriptor": "fresh",
+      "preparation": "chopped leaves and tender stems, for serving",
+      "optional": false,
+      "text": "½ cup chopped fresh cilantro leaves and tender stems, for serving"
+    }
+  ],
+  "instructions": [
+    {
+      "group": "",
+      "text": "Heat the oven to 400°F and, if you like, line a rimmed sheet pan with a silicone liner or parchment paper."
+    },
+    {
+      "group": "",
+      "text": "Arrange the tofu pieces, cut side down, on a clean kitchen towel or paper towels. Cover with another towel and place a cutting board on top. If your cutting board is lightweight, stack a few cans or a skillet on top to weight it down. Let the tofu drain for at least 10 minutes and up to 30 minutes."
+    },
+    {
+      "group": "",
+      "text": "In a large bowl, toss the sweet potatoes, bell pepper, sage, paprika, salt, allspice, and cayenne with 3 tablespoons of the oil. Arrange in a single layer on the sheet pan and cook until the potatoes and peppers begin to soften, 15 minutes."
+    },
+    {
+      "group": "",
+      "text": "Meanwhile, in a small bowl, whisk together the remaining ¼ cup oil, the soy sauce, vinegar, honey, garlic, and coriander. Remove the towels from the tofu and lightly season with salt and pepper. Place the tofu in the same bowl you used for the sweet potatoes and pour in three-quarters of the soy sauce mixture. (Reserve the remaining sauce for serving.) Toss gently to combine."
+    },
+    {
+      "group": "",
+      "text": "Remove the sheet pan from the oven, scatter the shallots onto the sweet potatoes and peppers, and toss to incorporate. Nestle the tofu amid the vegetables, making sure the tofu is surrounded by them but not on top of them (the tofu should touch the sheet pan). If you have extra soy marinade from the large bowl, spoon it on top of the tofu. Bake until the tofu and vegetables are browned, 35 to 40 minutes, tossing the vegetables halfway through."
+    },
+    {
+      "group": "",
+      "text": "To serve, drizzle the reserved soy mixture on the tofu and vegetables, and top with the cilantro."
+    }
+  ],
+  "tags": {
+    "auto": {
+      "cuisine": [
+        "american"
+      ],
+      "dishType": [
+        "main dish",
+        "sheet pan dinner"
+      ],
+      "primaryIngredients": [
+        "tofu",
+        "sweet potato",
+        "bell pepper"
+      ]
+    },
+    "manual": []
+  },
+  "rating": null,
+  "source": {
+    "book": {
+      "isbn": "9780593233252",
+      "title": "Dinner in One: 100 Recipes -- One Pot/Pan/Dish -- in under One Hour",
+      "authors": [
+        "Melissa Clark"
+      ],
+      "publisher": "Potter/Ten Speed/Harmony/Rodale",
+      "year": "2022",
+      "coverUrl": "https://covers.openlibrary.org/b/id/12986723-M.jpg"
+    },
+    "page": "56",
+    "url": "",
+    "notes": ""
+  },
+  "photos": [
+    "photo-1.jpg"
+  ],
+  "dishPhoto": "dish-mxqw79ge.jpg",
+  "thumbnail": "thumb-mxqw79h7.jpg",
+  "thumbnailFrom": "dish-mxqw79ge.jpg",
+  "notes": "Swap It Out: this dish works beautifully with chicken.",
+  "createdAt": "2026-12-17T01:35:55.747Z",
+  "updatedAt": "2026-12-17T01:40:34.334Z"
+}
