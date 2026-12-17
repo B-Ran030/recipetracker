@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T15:03:49.702Z",
+  "updatedAt": "2026-12-17T15:03:51.251Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1109,6 +1109,7 @@
     "kosher salt|volume",
     "milk|volume",
     "oil|volume",
-    "olive oil|volume"
+    "olive oil|volume",
+    "olive oil|unit:"
   ]
 }
