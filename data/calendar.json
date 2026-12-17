@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T02:12:56.818Z",
+  "updatedAt": "2026-12-17T14:26:49.040Z",
   "weeks": {
     "2026-W51": [
       {
@@ -16,6 +16,9 @@
     "2026-W52": [
       {
         "recipeId": "potato-crust-quiche-with-bacon-and-caramelized-o-1fld"
+      },
+      {
+        "recipeId": "better-than-take-out-beef-and-broccoli-gy2o"
       }
     ]
   }
