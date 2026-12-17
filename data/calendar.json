@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T14:26:49.040Z",
+  "updatedAt": "2026-12-17T14:31:46.014Z",
   "weeks": {
     "2026-W51": [
       {
@@ -19,6 +19,9 @@
       },
       {
         "recipeId": "better-than-take-out-beef-and-broccoli-gy2o"
+      },
+      {
+        "recipeId": "cinnamon-roll-french-toast-casserole-588b"
       }
     ]
   }
