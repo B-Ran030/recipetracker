@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T15:05:41.111Z",
+  "updatedAt": "2026-12-17T15:05:59.702Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1122,6 +1122,8 @@
     "sweet potato|weight",
     "vanilla extract|volume",
     "vegetable oil|volume",
-    "vinegar|volume"
+    "vinegar|volume",
+    "white vinegar|volume",
+    "water|volume"
   ]
 }
