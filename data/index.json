@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T14:31:34.080Z",
+  "updatedAt": "2026-12-17T14:39:17.058Z",
   "recipes": [
     {
       "id": "glazed-tofu-with-sweet-potatoes-and-silky-red-pe-eucj",
@@ -324,6 +324,40 @@
       "page": null,
       "createdAt": "2026-12-17T14:30:33.909Z",
       "updatedAt": "2026-12-17T14:31:34.080Z"
+    },
+    {
+      "id": "baba-ganoush-2vqu",
+      "title": "Baba Ganoush",
+      "thumbnail": "data/recipes/baba-ganoush-2vqu/thumb-mxro0oyo.jpg",
+      "cuisine": [
+        "middle eastern"
+      ],
+      "dishType": [
+        "dip",
+        "appetizer"
+      ],
+      "primaryIngredients": [
+        "eggplant",
+        "tahini"
+      ],
+      "tags": [],
+      "ingredients": [
+        "eggplant",
+        "tahini",
+        "garlic",
+        "vinegar",
+        "cayenne pepper",
+        "parsley",
+        "salt"
+      ],
+      "rating": null,
+      "book": {
+        "isbn": "9781984824080",
+        "title": "Together: our community cookbook"
+      },
+      "page": "48",
+      "createdAt": "2026-12-17T14:38:18.965Z",
+      "updatedAt": "2026-12-17T14:39:17.058Z"
     }
   ],
   "ratingScale": 10

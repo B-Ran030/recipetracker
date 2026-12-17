@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "id": "baba-ganoush-2vqu",
+  "title": "Baba Ganoush",
+  "description": "You'll find versions of this dip all over the Middle East. My mum taught me this recipe when I was 15 years old and I've made it ever since. It has a lovely smoky flavor and - once the eggplant is cooked - takes no time at all. Pictured opposite (below), with Hummus (top; see page 46).",
+  "servings": 4,
+  "yield": "",
+  "prepTime": "",
+  "cookTime": "40-45 minutes",
+  "totalTime": "",
+  "ingredients": [
+    {
+      "group": "",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "",
+      "item": "eggplant",
+      "descriptor": "large or 2 medium, about 550g/1¼ lb",
+      "preparation": "",
+      "optional": false,
+      "text": "1 large or 2 medium eggplants, about 550g/1¼ lb"
+    },
+    {
+      "group": "",
+      "quantity": 3,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "tahini",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "3 tbsp tahini"
+    },
+    {
+      "group": "",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "clove",
+      "item": "garlic",
+      "descriptor": "",
+      "preparation": "finely chopped",
+      "optional": false,
+      "text": "1 garlic clove, finely chopped"
+    },
+    {
+      "group": "",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "vinegar",
+      "descriptor": "white wine",
+      "preparation": "",
+      "optional": false,
+      "text": "1 tbsp white wine vinegar"
+    },
+    {
+      "group": "",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "pinch",
+      "item": "cayenne pepper",
+      "descriptor": "",
+      "preparation": "plus extra to garnish",
+      "optional": false,
+      "text": "pinch of cayenne pepper, plus extra to garnish"
+    },
+    {
+      "group": "",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "parsley",
+      "descriptor": "",
+      "preparation": "freshly chopped",
+      "optional": false,
+      "text": "1 tbsp freshly chopped parsley"
+    },
+    {
+      "group": "",
+      "quantity": null,
+      "quantityMax": null,
+      "unit": "",
+      "item": "salt",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "salt"
+    }
+  ],
+  "instructions": [
+    {
+      "group": "",
+      "text": "Preheat the oven to 450°F. Place the eggplant in a baking dish and roast for 40–45 minutes, or until well charred and soft. Set aside to cool."
+    },
+    {
+      "group": "",
+      "text": "When the eggplant is cool enough to handle, peel off the skin and place the flesh in a bowl. Using a fork, beat the eggplant until it forms a smooth puree."
+    },
+    {
+      "group": "",
+      "text": "Spoon the tahini into a separate bowl. Dilute with 1 tablespoon of warm water; at first it will thicken. Add another tablespoon of water and mix until the tahini becomes creamy again. Add the garlic, vinegar and eggplant puree and mix until well blended. Season with salt and cayenne pepper, then gently mix in the parsley."
+    },
+    {
+      "group": "",
+      "text": "Spoon into a serving bowl and sprinkle with a little more cayenne pepper to serve."
+    }
+  ],
+  "tags": {
+    "auto": {
+      "cuisine": [
+        "middle eastern"
+      ],
+      "dishType": [
+        "dip",
+        "appetizer"
+      ],
+      "primaryIngredients": [
+        "eggplant",
+        "tahini"
+      ]
+    },
+    "manual": []
+  },
+  "rating": null,
+  "source": {
+    "book": {
+      "isbn": "9781984824080",
+      "title": "Together: our community cookbook",
+      "authors": [
+        "Jenny Zarins",
+        "Lindsay Nicholson"
+      ],
+      "publisher": "",
+      "year": "2018",
+      "coverUrl": "https://covers.openlibrary.org/b/isbn/9781984824080-M.jpg?default=false"
+    },
+    "page": "48",
+    "url": "",
+    "notes": ""
+  },
+  "photos": [
+    "photo-1.jpg"
+  ],
+  "dishPhoto": "dish-mxro0oxu.jpg",
+  "thumbnail": "thumb-mxro0oyo.jpg",
+  "thumbnailFrom": "dish-mxro0oxu.jpg",
+  "notes": "",
+  "createdAt": "2026-12-17T14:38:18.965Z",
+  "updatedAt": "2026-12-17T14:39:17.058Z"
+}
