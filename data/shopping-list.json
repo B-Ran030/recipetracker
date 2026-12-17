@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T15:55:47.295Z",
+  "updatedAt": "2026-12-17T16:03:10.672Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1139,6 +1139,8 @@
     "sage|volume",
     "salt|unit:",
     "bacon|unit:slice",
-    "ricotta|volume"
+    "ricotta|volume",
+    "heavy cream|volume",
+    "half and half cream|volume"
   ]
 }
