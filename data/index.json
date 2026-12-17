@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T02:14:00.322Z",
+  "updatedAt": "2026-12-17T02:14:34.200Z",
   "recipes": [
     {
       "id": "glazed-tofu-with-sweet-potatoes-and-silky-red-pe-eucj",
@@ -198,10 +198,13 @@
         "flat-leaf parsley"
       ],
       "rating": null,
-      "book": null,
+      "book": {
+        "isbn": "9781984824080",
+        "title": "Together: our community cookbook"
+      },
       "page": "72",
       "createdAt": "2026-12-17T01:41:04.807Z",
-      "updatedAt": "2026-12-17T02:14:00.322Z"
+      "updatedAt": "2026-12-17T02:14:34.200Z"
     }
   ],
   "ratingScale": 10
