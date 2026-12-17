@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T15:00:12.465Z",
+  "updatedAt": "2026-12-17T15:00:15.770Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1085,6 +1085,7 @@
     "all-purpose flour|volume",
     "allspice|volume",
     "baking soda|volume",
-    "beef stock|volume"
+    "beef stock|volume",
+    "bell pepper|unit:"
   ]
 }
