@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T15:06:23.464Z",
+  "updatedAt": "2026-12-17T15:37:30.137Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1125,6 +1125,7 @@
     "vinegar|volume",
     "white vinegar|volume",
     "water|volume",
-    "bay leaf|unit:"
+    "bay leaf|unit:",
+    "green onion|volume"
   ]
 }
