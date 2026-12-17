@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T16:57:28.095Z",
+  "updatedAt": "2026-12-17T16:59:30.654Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1148,6 +1148,7 @@
     "chicken|unit:",
     "potato|unit:",
     "shallot|unit:",
-    "eggplant|unit:"
+    "eggplant|unit:",
+    "gluten-free bread loaf|unit:"
   ]
 }
