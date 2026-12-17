@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T16:03:12.294Z",
+  "updatedAt": "2026-12-17T16:22:14.967Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1142,6 +1142,7 @@
     "ricotta|volume",
     "heavy cream|volume",
     "half and half cream|volume",
-    "egg|unit:"
+    "egg|unit:",
+    "chive|unit:"
   ]
 }
