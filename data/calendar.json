@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T14:31:46.014Z",
+  "updatedAt": "2026-12-17T14:39:30.040Z",
   "weeks": {
     "2026-W51": [
       {
@@ -22,6 +22,9 @@
       },
       {
         "recipeId": "cinnamon-roll-french-toast-casserole-588b"
+      },
+      {
+        "recipeId": "baba-ganoush-2vqu"
       }
     ]
   }
