@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T15:02:22.123Z",
+  "updatedAt": "2026-12-17T15:02:26.993Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1097,6 +1097,7 @@
     "cheddar cheese|volume",
     "chili powder|volume",
     "cinnamon|unit:pinch",
-    "clove|unit:"
+    "clove|unit:",
+    "coriander|volume"
   ]
 }
