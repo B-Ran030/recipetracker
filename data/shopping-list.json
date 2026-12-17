@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T15:05:34.251Z",
+  "updatedAt": "2026-12-17T15:05:36.204Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1120,6 +1120,7 @@
     "soy sauce|volume",
     "sugar|volume",
     "sweet potato|weight",
-    "vanilla extract|volume"
+    "vanilla extract|volume",
+    "vegetable oil|volume"
   ]
 }
