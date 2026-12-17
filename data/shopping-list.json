@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T15:47:45.598Z",
+  "updatedAt": "2026-12-17T15:52:25.326Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1135,6 +1135,8 @@
     "tomato|weight",
     "onion|unit:",
     "ginger root|volume",
-    "flank steak|weight"
+    "flank steak|weight",
+    "sage|volume",
+    "salt|unit:"
   ]
 }
