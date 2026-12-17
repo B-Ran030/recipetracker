@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T15:05:59.702Z",
+  "updatedAt": "2026-12-17T15:06:23.464Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1124,6 +1124,7 @@
     "vegetable oil|volume",
     "vinegar|volume",
     "white vinegar|volume",
-    "water|volume"
+    "water|volume",
+    "bay leaf|unit:"
   ]
 }
