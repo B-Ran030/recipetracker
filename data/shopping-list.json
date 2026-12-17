@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T15:00:03.448Z",
+  "updatedAt": "2026-12-17T15:00:07.943Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1081,5 +1081,8 @@
       "addedAt": "2026-12-17T15:00:03.448Z"
     }
   ],
-  "done": []
+  "done": [
+    "all-purpose flour|volume",
+    "allspice|volume"
+  ]
 }
