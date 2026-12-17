@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T15:00:19.341Z",
+  "updatedAt": "2026-12-17T15:01:32.132Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1088,6 +1088,7 @@
     "beef stock|volume",
     "bell pepper|unit:",
     "black bean|weight",
-    "black pepper|unit:"
+    "black pepper|unit:",
+    "butter|volume"
   ]
 }
