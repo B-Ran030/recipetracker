@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T15:01:36.472Z",
+  "updatedAt": "2026-12-17T15:01:46.670Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1091,6 +1091,8 @@
     "black pepper|unit:",
     "butter|volume",
     "brown sugar|volume",
-    "cardamom|unit:"
+    "cardamom|unit:",
+    "cayenne|unit:pinch",
+    "cayenne pepper|unit:pinch"
   ]
 }
