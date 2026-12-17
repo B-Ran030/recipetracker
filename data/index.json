@@ -1,49 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T01:53:28.209Z",
+  "updatedAt": "2026-12-17T01:54:59.957Z",
   "recipes": [
-    {
-      "id": "chicken-with-caramelized-onion-cardamom-rice-msil",
-      "title": "Chicken with caramelized onion & cardamom rice",
-      "thumbnail": "data/recipes/chicken-with-caramelized-onion-cardamom-rice-msil/thumb-mxmasvqy.jpg",
-      "cuisine": [
-        "palestinian"
-      ],
-      "dishType": [
-        "rice dish",
-        "casserole"
-      ],
-      "primaryIngredients": [
-        "chicken",
-        "rice"
-      ],
-      "tags": [],
-      "ingredients": [
-        "sugar",
-        "water",
-        "barberry",
-        "olive oil",
-        "onion",
-        "chicken thigh",
-        "cardamom pod",
-        "clove",
-        "cinnamon stick",
-        "basmati rice",
-        "parsley",
-        "dill",
-        "cilantro",
-        "greek yogurt",
-        "salt and black pepper"
-      ],
-      "rating": null,
-      "book": {
-        "isbn": "9781607743941",
-        "title": "Jerusalem: A Cookbook"
-      },
-      "page": "184",
-      "createdAt": "2026-12-13T20:21:09.816Z",
-      "updatedAt": "2026-12-13T20:30:26.681Z"
-    },
     {
       "id": "glazed-tofu-with-sweet-potatoes-and-silky-red-pe-eucj",
       "title": "Glazed Tofu with Sweet Potatoes and Silky Red Peppers",
@@ -165,6 +123,48 @@
       "page": null,
       "createdAt": "2026-12-17T01:51:15.686Z",
       "updatedAt": "2026-12-17T01:53:28.209Z"
+    },
+    {
+      "id": "chicken-with-caramelized-onion-cardamom-rice-msil",
+      "title": "Chicken with caramelized onion & cardamom rice",
+      "thumbnail": "data/recipes/chicken-with-caramelized-onion-cardamom-rice-msil/thumb-mxqwptlo.jpg",
+      "cuisine": [
+        "palestinian"
+      ],
+      "dishType": [
+        "rice dish",
+        "casserole"
+      ],
+      "primaryIngredients": [
+        "chicken",
+        "rice"
+      ],
+      "tags": [],
+      "ingredients": [
+        "sugar",
+        "water",
+        "barberry",
+        "olive oil",
+        "onion",
+        "chicken thigh",
+        "cardamom pod",
+        "clove",
+        "cinnamon stick",
+        "basmati rice",
+        "parsley",
+        "dill",
+        "cilantro",
+        "greek yogurt",
+        "salt and black pepper"
+      ],
+      "rating": null,
+      "book": {
+        "isbn": "9781607743941",
+        "title": "Jerusalem: A Cookbook"
+      },
+      "page": "184",
+      "createdAt": "2026-12-13T20:21:09.816Z",
+      "updatedAt": "2026-12-17T01:54:59.957Z"
     }
   ],
   "ratingScale": 10
