@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "id": "crockpot-pumpkin-chili-el50",
+  "title": "Crockpot Pumpkin Chili",
+  "description": "",
+  "servings": 6,
+  "yield": "",
+  "prepTime": "",
+  "cookTime": "3 hours",
+  "totalTime": "",
+  "ingredients": [
+    {
+      "group": "",
+      "quantity": null,
+      "quantityMax": null,
+      "unit": "",
+      "item": "olive oil",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "olive oil"
+    },
+    {
+      "group": "",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "lb",
+      "item": "turkey",
+      "descriptor": "ground",
+      "preparation": "",
+      "optional": false,
+      "text": "1 lb ground turkey"
+    },
+    {
+      "group": "",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "",
+      "item": "onion",
+      "descriptor": "",
+      "preparation": "chopped",
+      "optional": false,
+      "text": "1 chopped onion"
+    },
+    {
+      "group": "",
+      "quantity": 14.5,
+      "quantityMax": null,
+      "unit": "oz",
+      "item": "tomato",
+      "descriptor": "",
+      "preparation": "diced",
+      "optional": false,
+      "text": "14.5 oz diced tomatoes"
+    },
+    {
+      "group": "",
+      "quantity": 15,
+      "quantityMax": null,
+      "unit": "oz",
+      "item": "pumpkin puree",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "15 oz pumpkin puree"
+    },
+    {
+      "group": "",
+      "quantity": 15,
+      "quantityMax": null,
+      "unit": "oz",
+      "item": "kidney bean",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "15 oz kidney beans"
+    },
+    {
+      "group": "",
+      "quantity": 15,
+      "quantityMax": null,
+      "unit": "oz",
+      "item": "black bean",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "15 oz black beans"
+    },
+    {
+      "group": "",
+      "quantity": 1.5,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "brown sugar",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "1 1/2 tbsp brown sugar"
+    },
+    {
+      "group": "",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "pumpkin pie spice",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "1 Tbs pumpkin pie spice"
+    },
+    {
+      "group": "",
+      "quantity": 2,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "chili powder",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "2 tbsp chili powder"
+    },
+    {
+      "group": "",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "tsp",
+      "item": "salt",
+      "descriptor": "approximately",
+      "preparation": "",
+      "optional": false,
+      "text": "add ~1 tsp salt"
+    }
+  ],
+  "instructions": [
+    {
+      "group": "",
+      "text": "Brown ground turkey & sauté onions"
+    },
+    {
+      "group": "",
+      "text": "Stir in all ingredients in crockpot"
+    },
+    {
+      "group": "",
+      "text": "Cover & cook on low for 3 hours"
+    }
+  ],
+  "tags": {
+    "auto": {
+      "cuisine": [
+        "american"
+      ],
+      "dishType": [
+        "chili",
+        "slow cooker"
+      ],
+      "primaryIngredients": [
+        "turkey",
+        "pumpkin",
+        "black bean"
+      ]
+    },
+    "manual": []
+  },
+  "rating": null,
+  "source": {
+    "book": null,
+    "page": null,
+    "url": "",
+    "notes": ""
+  },
+  "photos": [
+    "photo-1.jpg",
+    "photo-2.jpg"
+  ],
+  "dishPhoto": "dish-mxqwnuky.jpg",
+  "thumbnail": "thumb-mxqwnulu.jpg",
+  "thumbnailFrom": "dish-mxqwnuky.jpg",
+  "notes": "Handwritten card. Brown sugar is better with 1 1/2 Tbs and chili powder is better with 2 Tbs, per the card's margin notes. Add about 1 tsp salt.",
+  "createdAt": "2026-12-17T01:51:15.686Z",
+  "updatedAt": "2026-12-17T01:53:28.209Z"
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T01:46:11.155Z",
+  "updatedAt": "2026-12-17T01:53:28.209Z",
   "recipes": [
     {
       "id": "chicken-with-caramelized-onion-cardamom-rice-msil",
@@ -129,6 +129,42 @@
       "page": "72",
       "createdAt": "2026-12-17T01:41:04.807Z",
       "updatedAt": "2026-12-17T01:46:11.155Z"
+    },
+    {
+      "id": "crockpot-pumpkin-chili-el50",
+      "title": "Crockpot Pumpkin Chili",
+      "thumbnail": "data/recipes/crockpot-pumpkin-chili-el50/thumb-mxqwnulu.jpg",
+      "cuisine": [
+        "american"
+      ],
+      "dishType": [
+        "chili",
+        "slow cooker"
+      ],
+      "primaryIngredients": [
+        "turkey",
+        "pumpkin",
+        "black bean"
+      ],
+      "tags": [],
+      "ingredients": [
+        "olive oil",
+        "turkey",
+        "onion",
+        "tomato",
+        "pumpkin puree",
+        "kidney bean",
+        "black bean",
+        "brown sugar",
+        "pumpkin pie spice",
+        "chili powder",
+        "salt"
+      ],
+      "rating": null,
+      "book": null,
+      "page": null,
+      "createdAt": "2026-12-17T01:51:15.686Z",
+      "updatedAt": "2026-12-17T01:53:28.209Z"
     }
   ],
   "ratingScale": 10
