@@ -1,5 +1,11 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14T02:03:24.929Z",
-  "weeks": {}
+  "updatedAt": "2026-12-17T01:40:59.720Z",
+  "weeks": {
+    "2026-W51": [
+      {
+        "recipeId": "glazed-tofu-with-sweet-potatoes-and-silky-red-pe-eucj"
+      }
+    ]
+  }
 }
