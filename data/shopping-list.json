@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T15:02:26.993Z",
+  "updatedAt": "2026-12-17T15:02:28.780Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1098,6 +1098,7 @@
     "chili powder|volume",
     "cinnamon|unit:pinch",
     "clove|unit:",
-    "coriander|volume"
+    "coriander|volume",
+    "cornstarch|volume"
   ]
 }
