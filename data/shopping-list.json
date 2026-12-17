@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T15:03:18.608Z",
+  "updatedAt": "2026-12-17T15:03:28.505Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1103,6 +1103,7 @@
     "garlic|unit:clove",
     "ginger|volume",
     "granulated sugar|volume",
-    "ground cinnamon|volume"
+    "ground cinnamon|volume",
+    "honey|volume"
   ]
 }
