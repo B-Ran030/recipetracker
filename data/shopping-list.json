@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T15:52:25.326Z",
+  "updatedAt": "2026-12-17T15:53:40.960Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1137,6 +1137,7 @@
     "ginger root|volume",
     "flank steak|weight",
     "sage|volume",
-    "salt|unit:"
+    "salt|unit:",
+    "bacon|unit:slice"
   ]
 }
