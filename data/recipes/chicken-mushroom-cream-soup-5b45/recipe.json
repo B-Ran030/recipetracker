@@ -218,17 +218,7 @@
   },
   "rating": null,
   "source": {
-    "book": {
-      "isbn": "9781984824080",
-      "title": "Together: our community cookbook",
-      "authors": [
-        "Jenny Zarins",
-        "Lindsay Nicholson"
-      ],
-      "publisher": "",
-      "year": "2018",
-      "coverUrl": "https://covers.openlibrary.org/b/isbn/9781984824080-M.jpg?default=false"
-    },
+    "book": null,
     "page": "72",
     "url": "",
     "notes": ""
@@ -241,5 +231,5 @@
   "thumbnailFrom": "dish-mxqwehcj.jpg",
   "notes": "",
   "createdAt": "2026-12-17T01:41:04.807Z",
-  "updatedAt": "2026-12-17T01:46:11.155Z"
+  "updatedAt": "2026-12-17T02:12:42.094Z"
 }
