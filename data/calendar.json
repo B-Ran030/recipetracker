@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T01:53:48.738Z",
+  "updatedAt": "2026-12-17T02:12:56.818Z",
   "weeks": {
     "2026-W51": [
       {
@@ -11,6 +11,11 @@
       },
       {
         "recipeId": "crockpot-pumpkin-chili-el50"
+      }
+    ],
+    "2026-W52": [
+      {
+        "recipeId": "potato-crust-quiche-with-bacon-and-caramelized-o-1fld"
       }
     ]
   }
