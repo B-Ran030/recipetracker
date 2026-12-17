@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T15:03:59.851Z",
+  "updatedAt": "2026-12-17T15:04:15.053Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1111,6 +1111,7 @@
     "oil|volume",
     "olive oil|volume",
     "olive oil|unit:",
-    "paprika|volume"
+    "paprika|volume",
+    "parsley|volume"
   ]
 }
