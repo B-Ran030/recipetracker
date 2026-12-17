@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "id": "better-than-take-out-beef-and-broccoli-gy2o",
+  "title": "Better Than Take Out Beef and Broccoli",
+  "description": "",
+  "servings": null,
+  "yield": "",
+  "prepTime": "",
+  "cookTime": "",
+  "totalTime": "",
+  "ingredients": [
+    {
+      "group": "Steak Marinade",
+      "quantity": 1.5,
+      "quantityMax": null,
+      "unit": "lb",
+      "item": "flank steak",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "1 1/2 pound flank steak"
+    },
+    {
+      "group": "Steak Marinade",
+      "quantity": 0.5,
+      "quantityMax": null,
+      "unit": "tsp",
+      "item": "baking soda",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "1/2 teaspoon baking soda"
+    },
+    {
+      "group": "Steak Marinade",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "tsp",
+      "item": "granulated sugar",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "1 teaspoon granulated sugar"
+    },
+    {
+      "group": "Steak Marinade",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "cornstarch",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "1 Tablespoon cornstarch"
+    },
+    {
+      "group": "Steak Marinade",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "soy sauce",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "1 Tablespoon soy sauce"
+    },
+    {
+      "group": "Steak Marinade",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "water",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "1 Tablespoon water"
+    },
+    {
+      "group": "Steak Marinade",
+      "quantity": 2,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "vegetable oil",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "2 Tablespoons vegetable oil"
+    },
+    {
+      "group": "Beef and Broccoli",
+      "quantity": 2,
+      "quantityMax": null,
+      "unit": "",
+      "item": "broccoli crown",
+      "descriptor": "",
+      "preparation": "cut into bite sized pieces",
+      "optional": false,
+      "text": "2 broccoli crowns cut into bite sized pieces"
+    },
+    {
+      "group": "Beef and Broccoli",
+      "quantity": 0.3333333333333333,
+      "quantityMax": null,
+      "unit": "cup",
+      "item": "soy sauce",
+      "descriptor": "low sodium",
+      "preparation": "",
+      "optional": false,
+      "text": "1/3 cup low sodium soy sauce"
+    },
+    {
+      "group": "Beef and Broccoli",
+      "quantity": 3,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "beef stock",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "3 Tablespoon beef stock"
+    },
+    {
+      "group": "Beef and Broccoli",
+      "quantity": 2,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "brown sugar",
+      "descriptor": "packed",
+      "preparation": "",
+      "optional": false,
+      "text": "2 Tablespoon brown sugar packed"
+    },
+    {
+      "group": "Beef and Broccoli",
+      "quantity": 4,
+      "quantityMax": null,
+      "unit": "clove",
+      "item": "garlic",
+      "descriptor": "",
+      "preparation": "minced fine",
+      "optional": false,
+      "text": "4 garlic cloves minced fine"
+    },
+    {
+      "group": "Beef and Broccoli",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "tsp",
+      "item": "ginger root",
+      "descriptor": "fresh",
+      "preparation": "minced fine",
+      "optional": false,
+      "text": "1 teaspoon fresh ginger root minced fine"
+    },
+    {
+      "group": "Beef and Broccoli",
+      "quantity": 1.5,
+      "quantityMax": null,
+      "unit": "tsp",
+      "item": "white vinegar",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "1 1/2 teaspoon white vinegar"
+    },
+    {
+      "group": "Beef and Broccoli",
+      "quantity": 2,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "all-purpose flour",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "2 Tablespoon flour"
+    },
+    {
+      "group": "Beef and Broccoli",
+      "quantity": 3,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "oil",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "3 Tablespoon oil"
+    }
+  ],
+  "instructions": [
+    {
+      "group": "Steak Marinade",
+      "text": "Trim excess fat off flank steak, cut into 1 1/2 to 2 inch slices. Mix the remaining ingredients in a bowl and whisk together. Add steak to a gallon sized zip lock bag and pour in marinade. Massage marinade into meat so all of it is covered. Place in fridge and let marinade 1 hour."
+    },
+    {
+      "group": "Beef and Broccoli",
+      "text": "First, mix the \"gravy\" by placing the soy, stock, brown sugar, garlic, ginger, vinegar and flour into a bowl, whisk to combine until there is no lumps of flour. Set aside."
+    },
+    {
+      "group": "Beef and Broccoli",
+      "text": "In a large, heavy bottom skillet, heat over high temp until very hot. Place 2 Tablespoons of the oil into skillet. Place broccoli into oil, very carefully (make sure broccoli is COMPLETELY dry or you will get hot oil splattered all over). Saute broccoli for 3 minutes, stirring occasionally. Place on a plate and set aside."
+    },
+    {
+      "group": "Beef and Broccoli",
+      "text": "Keeping the heat over high heat, add in the remaining vegetable oil. VERY CAREFULLY add in the marinated steak and half of the sauce. Make sure beef covers the bottom of the pan and let sit for 1 minute to form a good sear. Stir and flatten to cover the bottom of the pan again, sear for another minute. Keep doing this until beef is nicely seared and cooked through, there is no pink left. This can take 8-10 minutes."
+    },
+    {
+      "group": "Beef and Broccoli",
+      "text": "Add in the broccoli and the remaining sauce. Toss to coat and let cook one additional minute. Serve with your favorite sides, enjoy!"
+    }
+  ],
+  "tags": {
+    "auto": {
+      "cuisine": [
+        "american",
+        "chinese-american"
+      ],
+      "dishType": [
+        "stir-fry"
+      ],
+      "primaryIngredients": [
+        "beef",
+        "broccoli"
+      ]
+    },
+    "manual": []
+  },
+  "rating": null,
+  "source": {
+    "book": null,
+    "page": null,
+    "url": "",
+    "notes": ""
+  },
+  "photos": [
+    "photo-1.jpg"
+  ],
+  "dishPhoto": "dish-mxrninv5.jpg",
+  "thumbnail": "thumb-mxrninvp.jpg",
+  "thumbnailFrom": "dish-mxrninv5.jpg",
+  "notes": "",
+  "createdAt": "2026-12-17T14:23:51.700Z",
+  "updatedAt": "2026-12-17T14:25:15.857Z"
+}
