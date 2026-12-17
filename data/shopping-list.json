@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T15:02:18.101Z",
+  "updatedAt": "2026-12-17T15:02:22.123Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1096,6 +1096,7 @@
     "cayenne pepper|unit:pinch",
     "cheddar cheese|volume",
     "chili powder|volume",
-    "cinnamon|unit:pinch"
+    "cinnamon|unit:pinch",
+    "clove|unit:"
   ]
 }
