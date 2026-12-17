@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T15:01:34.569Z",
+  "updatedAt": "2026-12-17T15:01:36.472Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1090,6 +1090,7 @@
     "black bean|weight",
     "black pepper|unit:",
     "butter|volume",
-    "brown sugar|volume"
+    "brown sugar|volume",
+    "cardamom|unit:"
   ]
 }
