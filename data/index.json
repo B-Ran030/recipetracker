@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T02:14:34.200Z",
+  "updatedAt": "2026-12-17T02:19:43.852Z",
   "recipes": [
     {
       "id": "glazed-tofu-with-sweet-potatoes-and-silky-red-pe-eucj",
@@ -205,6 +205,50 @@
       "page": "72",
       "createdAt": "2026-12-17T01:41:04.807Z",
       "updatedAt": "2026-12-17T02:14:34.200Z"
+    },
+    {
+      "id": "vegan-zuppa-toscana-healthy-tuscan-soup-6k6y",
+      "title": "Vegan Zuppa Toscana (Healthy Tuscan Soup)",
+      "thumbnail": "data/recipes/vegan-zuppa-toscana-healthy-tuscan-soup-6k6y/thumb-mxqxlme0.jpg",
+      "cuisine": [
+        "italian"
+      ],
+      "dishType": [
+        "soup"
+      ],
+      "primaryIngredients": [
+        "mushroom",
+        "cannellini bean",
+        "potato"
+      ],
+      "tags": [],
+      "ingredients": [
+        "mushroom",
+        "onion",
+        "olive oil",
+        "red chili flake",
+        "thyme",
+        "fennel seed",
+        "garlic",
+        "apple cider vinegar",
+        "potato",
+        "cannellini bean",
+        "vegetable stock",
+        "kale",
+        "parsley",
+        "lemon juice",
+        "sea salt",
+        "black pepper",
+        "cashew",
+        "milk",
+        "nutritional yeast",
+        "bread"
+      ],
+      "rating": null,
+      "book": null,
+      "page": null,
+      "createdAt": "2026-12-17T02:16:51.778Z",
+      "updatedAt": "2026-12-17T02:19:43.852Z"
     }
   ],
   "ratingScale": 10

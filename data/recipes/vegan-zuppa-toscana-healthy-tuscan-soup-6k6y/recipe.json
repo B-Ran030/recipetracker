@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "id": "vegan-zuppa-toscana-healthy-tuscan-soup-6k6y",
+  "title": "Vegan Zuppa Toscana (Healthy Tuscan Soup)",
+  "description": "This hearty vegan Zuppa Toscana features shredded mushrooms, creamy white beans, tender potatoes, and kale in a rich cashew cream broth. It's comforting, protein-packed, and perfect with crusty bread.",
+  "servings": 4,
+  "yield": "",
+  "prepTime": "20 minutes",
+  "cookTime": "45 minutes",
+  "totalTime": "1 hour 5 minutes",
+  "ingredients": [
+    {
+      "group": "",
+      "quantity": 5.3,
+      "quantityMax": null,
+      "unit": "oz",
+      "item": "mushroom",
+      "descriptor": "oyster or shimeji",
+      "preparation": "",
+      "optional": false,
+      "text": "5.3 oz (150 g) oyster or shimeji mushrooms - see notes"
+    },
+    {
+      "group": "",
+      "quantity": 2,
+      "quantityMax": null,
+      "unit": "",
+      "item": "onion",
+      "descriptor": "yellow",
+      "preparation": "diced",
+      "optional": false,
+      "text": "2 yellow onions - diced"
+    },
+    {
+      "group": "",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "olive oil",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "1 tbsp (15 ml) olive oil"
+    },
+    {
+      "group": "",
+      "quantity": 0.5,
+      "quantityMax": null,
+      "unit": "tsp",
+      "item": "red chili flake",
+      "descriptor": "red",
+      "preparation": "",
+      "optional": false,
+      "text": "½ tsp (1 g) red chili flakes"
+    },
+    {
+      "group": "",
+      "quantity": 2,
+      "quantityMax": null,
+      "unit": "tsp",
+      "item": "thyme",
+      "descriptor": "dried",
+      "preparation": "",
+      "optional": false,
+      "text": "2 tsp (2 g) dried thyme"
+    },
+    {
+      "group": "",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "tsp",
+      "item": "fennel seed",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "1 tsp (2 g) fennel seeds"
+    },
+    {
+      "group": "",
+      "quantity": 8,
+      "quantityMax": null,
+      "unit": "clove",
+      "item": "garlic",
+      "descriptor": "",
+      "preparation": "minced",
+      "optional": false,
+      "text": "8 cloves (cloves) garlic - minced"
+    },
+    {
+      "group": "",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "apple cider vinegar",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "1 tbsp (15 ml) apple cider vinegar"
+    },
+    {
+      "group": "",
+      "quantity": 2,
+      "quantityMax": null,
+      "unit": "",
+      "item": "potato",
+      "descriptor": "",
+      "preparation": "diced in small cubes, about 18oz – 500g",
+      "optional": false,
+      "text": "2 potatoes - diced in small cubes, about 18oz – 500g"
+    },
+    {
+      "group": "",
+      "quantity": 3,
+      "quantityMax": null,
+      "unit": "cup",
+      "item": "cannellini bean",
+      "descriptor": "",
+      "preparation": "cooked",
+      "optional": false,
+      "text": "3 cups (530 g) cannellini beans - cooked"
+    },
+    {
+      "group": "",
+      "quantity": 5.5,
+      "quantityMax": null,
+      "unit": "cup",
+      "item": "vegetable stock",
+      "descriptor": "low sodium",
+      "preparation": "",
+      "optional": false,
+      "text": "5 ½ cups (1.3 L) low sodium vegetable stock"
+    },
+    {
+      "group": "",
+      "quantity": 4,
+      "quantityMax": null,
+      "unit": "cup",
+      "item": "kale",
+      "descriptor": "",
+      "preparation": "stem removed and finely chopped",
+      "optional": false,
+      "text": "4 cups (85 g) kale - stem removed and finely chopped"
+    },
+    {
+      "group": "",
+      "quantity": 0.5,
+      "quantityMax": null,
+      "unit": "cup",
+      "item": "parsley",
+      "descriptor": "fresh",
+      "preparation": "finely chopped",
+      "optional": false,
+      "text": "½ cup (30 g) fresh parsley - finely chopped"
+    },
+    {
+      "group": "",
+      "quantity": 3,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "lemon juice",
+      "descriptor": "fresh",
+      "preparation": "",
+      "optional": false,
+      "text": "3 tbsp (45 ml) fresh lemon juice"
+    },
+    {
+      "group": "",
+      "quantity": null,
+      "quantityMax": null,
+      "unit": "to taste",
+      "item": "sea salt",
+      "descriptor": "flakes",
+      "preparation": "",
+      "optional": false,
+      "text": "sea salt flakes - to taste, see notes"
+    },
+    {
+      "group": "",
+      "quantity": null,
+      "quantityMax": null,
+      "unit": "to taste",
+      "item": "black pepper",
+      "descriptor": "freshly ground",
+      "preparation": "",
+      "optional": false,
+      "text": "freshly ground black pepper - to taste"
+    },
+    {
+      "group": "Cashew cream",
+      "quantity": 0.5,
+      "quantityMax": null,
+      "unit": "cup",
+      "item": "cashew",
+      "descriptor": "raw",
+      "preparation": "",
+      "optional": false,
+      "text": "½ cup (65 g) raw cashews"
+    },
+    {
+      "group": "Cashew cream",
+      "quantity": 1.25,
+      "quantityMax": null,
+      "unit": "cup",
+      "item": "milk",
+      "descriptor": "dairy-free, soy",
+      "preparation": "",
+      "optional": false,
+      "text": "1 ¼ cups (300 ml) dairy-free milk - I use soy"
+    },
+    {
+      "group": "Cashew cream",
+      "quantity": 0.5,
+      "quantityMax": null,
+      "unit": "cup",
+      "item": "nutritional yeast",
+      "descriptor": "",
+      "preparation": "see notes",
+      "optional": false,
+      "text": "½ cup (60 g) nutritional yeast - see notes"
+    },
+    {
+      "group": "Cashew cream",
+      "quantity": null,
+      "quantityMax": null,
+      "unit": "",
+      "item": "bread",
+      "descriptor": "",
+      "preparation": "to serve",
+      "optional": false,
+      "text": "bread - to serve"
+    }
+  ],
+  "instructions": [
+    {
+      "group": "",
+      "text": "Soak the cashews in hot water for 20 minutes. Drain and set aside."
+    },
+    {
+      "group": "",
+      "text": "Wash the mushrooms thoroughly. Using your hands, shred them into thin strips. Add to a large pot on medium heat and cook for about 10 minutes, stirring regularly, until most of the water has evaporated."
+    },
+    {
+      "group": "",
+      "text": "Add the onions, olive oil, chili flakes, thyme, fennel seeds, a pinch of sea salt flakes, and pepper to the pot. Cook for 5 minutes, stirring regularly."
+    },
+    {
+      "group": "",
+      "text": "Add the garlic and cook for a further 10 minutes, stirring only a couple of times to let the mushrooms develop some browning. It could be tempting to shorten the cooking time, but this is an important step in building the flavors."
+    },
+    {
+      "group": "",
+      "text": "Add the apple cider vinegar to deglaze and cook while stirring for a further 1 minute."
+    },
+    {
+      "group": "",
+      "text": "Add the diced potatoes, cooked beans, and broth. Cook partially covered at a low simmer for 20 to 25 minutes. Pierce a potato with a fork to ensure the potatoes are fully cooked. You should not encounter any resistance."
+    },
+    {
+      "group": "",
+      "text": "Make the cashew cream: blend the cashews, milk, and nutritional yeast. Make sure it's completely blended and you can't see any bits and pieces left."
+    },
+    {
+      "group": "",
+      "text": "Stir in the cream into the pot along with the kale and parsley. Cook for a further 5 minutes. Turn off the heat, stir in the lemon juice, and taste, adjusting the salt and pepper as needed. Serve with a slice of toasted sourdough or our gluten-free bread. Enjoy!"
+    }
+  ],
+  "tags": {
+    "auto": {
+      "cuisine": [
+        "italian"
+      ],
+      "dishType": [
+        "soup"
+      ],
+      "primaryIngredients": [
+        "mushroom",
+        "cannellini bean",
+        "potato"
+      ]
+    },
+    "manual": []
+  },
+  "rating": null,
+  "source": {
+    "book": null,
+    "page": null,
+    "url": "https://plantbaes.com/zuppa-toscana/?fbclid=IwZnRzaAWQJVhleHRuA2FlbQIxMQBwZG9mBWZkaWQWUURAs0Zf3v28-MU8_vqIleCXmgAYCXNydGMGYXBwX2lkCjY2Mjg1NjgzNzkAAR8StSBAinE7UHuDq5E7xx1f_hQz_OSOmOYqKbxYPTxL1V_uztDasVHnolhQ_w_aem__4Rcd_KOCQcApguvIsB7wQ#recipe",
+    "notes": ""
+  },
+  "photos": [],
+  "dishPhoto": "dish-mxqxlmcs.jpg",
+  "thumbnail": "thumb-mxqxlme0.jpg",
+  "thumbnailFrom": "dish-mxqxlmcs.jpg",
+  "notes": "Salt: saltiness of broth varies by brand; start with a pinch of salt and adjust at the end. Mushrooms: any mushroom works if oyster mushrooms are unavailable (cremini and portobello are good alternatives). Nut-free: swap cashews for sunflower seeds, or use 1.5 cups store-bought soy cream instead of cashew cream. Soy-free: use a soy-free dairy-free milk. Oil-free: skip the oil and use 2 tbsp water or broth to prevent sticking; monitor more closely. Nutritional yeast: flavor varies by brand; start with half and add more to taste. Gluten-free: serve with gluten-free bread and use certified gluten-free vegetable stock.",
+  "createdAt": "2026-12-17T02:16:51.778Z",
+  "updatedAt": "2026-12-17T02:19:43.852Z"
+}
