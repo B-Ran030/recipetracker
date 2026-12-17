@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T15:00:17.701Z",
+  "updatedAt": "2026-12-17T15:00:19.341Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1087,6 +1087,7 @@
     "baking soda|volume",
     "beef stock|volume",
     "bell pepper|unit:",
-    "black bean|weight"
+    "black bean|weight",
+    "black pepper|unit:"
   ]
 }
