@@ -1,10 +1,13 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T01:40:59.720Z",
+  "updatedAt": "2026-12-17T01:46:24.286Z",
   "weeks": {
     "2026-W51": [
       {
         "recipeId": "glazed-tofu-with-sweet-potatoes-and-silky-red-pe-eucj"
+      },
+      {
+        "recipeId": "chicken-mushroom-cream-soup-5b45"
       }
     ]
   }
