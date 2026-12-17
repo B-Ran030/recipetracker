@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T01:40:34.334Z",
+  "updatedAt": "2026-12-17T01:46:11.155Z",
   "recipes": [
     {
       "id": "chicken-with-caramelized-onion-cardamom-rice-msil",
@@ -88,6 +88,47 @@
       "page": "56",
       "createdAt": "2026-12-17T01:35:55.747Z",
       "updatedAt": "2026-12-17T01:40:34.334Z"
+    },
+    {
+      "id": "chicken-mushroom-cream-soup-5b45",
+      "title": "Chicken & Mushroom Cream Soup",
+      "thumbnail": "data/recipes/chicken-mushroom-cream-soup-5b45/thumb-mxqwehdb.jpg",
+      "cuisine": [
+        "egyptian"
+      ],
+      "dishType": [
+        "soup"
+      ],
+      "primaryIngredients": [
+        "chicken",
+        "mushroom"
+      ],
+      "tags": [],
+      "ingredients": [
+        "butter",
+        "onion",
+        "garlic",
+        "cardamom",
+        "clove",
+        "bay leaf",
+        "ginger",
+        "allspice",
+        "cinnamon",
+        "chicken",
+        "water",
+        "all-purpose flour",
+        "heavy cream",
+        "mushroom",
+        "flat-leaf parsley"
+      ],
+      "rating": null,
+      "book": {
+        "isbn": "9781984824080",
+        "title": "Together: our community cookbook"
+      },
+      "page": "72",
+      "createdAt": "2026-12-17T01:41:04.807Z",
+      "updatedAt": "2026-12-17T01:46:11.155Z"
     }
   ],
   "ratingScale": 10

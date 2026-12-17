@@ -19,5 +19,16 @@
     "publisher": "Potter/Ten Speed/Harmony/Rodale",
     "year": "2022",
     "coverUrl": "https://covers.openlibrary.org/b/id/12986723-M.jpg"
+  },
+  "9781984824080": {
+    "isbn": "9781984824080",
+    "title": "Together: our community cookbook",
+    "authors": [
+      "Jenny Zarins",
+      "Lindsay Nicholson"
+    ],
+    "publisher": "",
+    "year": "2018",
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9781984824080-M.jpg?default=false"
   }
 }

@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "id": "chicken-mushroom-cream-soup-5b45",
+  "title": "Chicken & Mushroom Cream Soup",
+  "description": "I live in Cairo, but came over after the Grenfell fire to help my sister-in-law Munira. I got this recipe from a neighbor back home. It is very special - shredded chicken in a creamy base scented with cardamom, cinnamon and ginger - so naturally I made it for the women in the Kitchen. I guarantee you haven't had chicken soup like this before.",
+  "servings": 4,
+  "yield": "",
+  "prepTime": "",
+  "cookTime": "",
+  "totalTime": "",
+  "ingredients": [
+    {
+      "group": "",
+      "quantity": 4,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "butter",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "4 tbsp butter"
+    },
+    {
+      "group": "",
+      "quantity": 2,
+      "quantityMax": null,
+      "unit": "",
+      "item": "onion",
+      "descriptor": "",
+      "preparation": "chopped",
+      "optional": false,
+      "text": "2 onions, chopped"
+    },
+    {
+      "group": "",
+      "quantity": 2,
+      "quantityMax": null,
+      "unit": "clove",
+      "item": "garlic",
+      "descriptor": "",
+      "preparation": "thinly sliced",
+      "optional": false,
+      "text": "2 garlic cloves, thinly sliced"
+    },
+    {
+      "group": "",
+      "quantity": 5,
+      "quantityMax": null,
+      "unit": "",
+      "item": "cardamom",
+      "descriptor": "pods",
+      "preparation": "lightly crushed",
+      "optional": false,
+      "text": "5 cardamom pods, lightly crushed"
+    },
+    {
+      "group": "",
+      "quantity": 2,
+      "quantityMax": null,
+      "unit": "",
+      "item": "clove",
+      "descriptor": "whole",
+      "preparation": "",
+      "optional": false,
+      "text": "2 cloves"
+    },
+    {
+      "group": "",
+      "quantity": 2,
+      "quantityMax": null,
+      "unit": "",
+      "item": "bay leaf",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "2 bay leaves"
+    },
+    {
+      "group": "",
+      "quantity": 0.5,
+      "quantityMax": null,
+      "unit": "tsp",
+      "item": "ginger",
+      "descriptor": "ground",
+      "preparation": "",
+      "optional": false,
+      "text": "1/2 tsp ground ginger"
+    },
+    {
+      "group": "",
+      "quantity": 0.25,
+      "quantityMax": null,
+      "unit": "tsp",
+      "item": "allspice",
+      "descriptor": "ground",
+      "preparation": "",
+      "optional": false,
+      "text": "1/4 tsp ground allspice"
+    },
+    {
+      "group": "",
+      "quantity": null,
+      "quantityMax": null,
+      "unit": "pinch",
+      "item": "cinnamon",
+      "descriptor": "ground",
+      "preparation": "",
+      "optional": false,
+      "text": "pinch of ground cinnamon"
+    },
+    {
+      "group": "",
+      "quantity": 0.5,
+      "quantityMax": null,
+      "unit": "",
+      "item": "chicken",
+      "descriptor": "half, about 650g/1 1/2 lb",
+      "preparation": "",
+      "optional": false,
+      "text": "1/2 chicken, about 650g/1 1/2 lb"
+    },
+    {
+      "group": "",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "l",
+      "item": "water",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "1 liter/1 quart water"
+    },
+    {
+      "group": "",
+      "quantity": 3,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "all-purpose flour",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "3 tbsp all-purpose flour"
+    },
+    {
+      "group": "",
+      "quantity": 150,
+      "quantityMax": null,
+      "unit": "ml",
+      "item": "heavy cream",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "150ml/⅔ cup heavy cream"
+    },
+    {
+      "group": "",
+      "quantity": 250,
+      "quantityMax": null,
+      "unit": "g",
+      "item": "mushroom",
+      "descriptor": "",
+      "preparation": "sliced",
+      "optional": false,
+      "text": "250g/9 oz mushrooms, sliced"
+    },
+    {
+      "group": "",
+      "quantity": null,
+      "quantityMax": null,
+      "unit": "",
+      "item": "flat-leaf parsley",
+      "descriptor": "fresh",
+      "preparation": "to garnish",
+      "optional": false,
+      "text": "fresh flat-leaf parsley, to garnish"
+    }
+  ],
+  "instructions": [
+    {
+      "group": "",
+      "text": "Melt 1 tablespoon butter in a large heavy pot over medium-low heat. Add the onions and cook for 5 minutes, until soft."
+    },
+    {
+      "group": "",
+      "text": "Add the garlic and spices and cook for 1 minute, until fragrant. Add the chicken, skin side down, and the water. Bring to a simmer, skim off the foam on the surface and cook for 35 minutes. Turn off the heat and let cool for about 1 hour."
+    },
+    {
+      "group": "",
+      "text": "When the chicken is cool enough to handle, strain the stock and reserve. Peel off and discard the chicken skin. Shred the chicken into bite-size pieces and set aside."
+    },
+    {
+      "group": "",
+      "text": "Melt 2 tablespoons of the butter in the pot used for the stock. Stir in the flour and cook for 1 minute, until the paste is lightly golden. Whisk in the reserved stock and the cream and bring to a simmer."
+    },
+    {
+      "group": "",
+      "text": "Meanwhile, melt the remaining 1 tablespoon butter in a pan over medium heat and stir-fry the mushrooms for 5 minutes, until lightly golden and the liquid has evaporated."
+    },
+    {
+      "group": "",
+      "text": "Add the mushrooms and shredded chicken to the soup and simmer for 10-15 minutes. Serve garnished with parsley."
+    }
+  ],
+  "tags": {
+    "auto": {
+      "cuisine": [
+        "egyptian"
+      ],
+      "dishType": [
+        "soup"
+      ],
+      "primaryIngredients": [
+        "chicken",
+        "mushroom"
+      ]
+    },
+    "manual": []
+  },
+  "rating": null,
+  "source": {
+    "book": {
+      "isbn": "9781984824080",
+      "title": "Together: our community cookbook",
+      "authors": [
+        "Jenny Zarins",
+        "Lindsay Nicholson"
+      ],
+      "publisher": "",
+      "year": "2018",
+      "coverUrl": "https://covers.openlibrary.org/b/isbn/9781984824080-M.jpg?default=false"
+    },
+    "page": "72",
+    "url": "",
+    "notes": ""
+  },
+  "photos": [
+    "photo-1.jpg"
+  ],
+  "dishPhoto": "dish-mxqwehcj.jpg",
+  "thumbnail": "thumb-mxqwehdb.jpg",
+  "thumbnailFrom": "dish-mxqwehcj.jpg",
+  "notes": "",
+  "createdAt": "2026-12-17T01:41:04.807Z",
+  "updatedAt": "2026-12-17T01:46:11.155Z"
+}
