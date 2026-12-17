@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T15:03:31.910Z",
+  "updatedAt": "2026-12-17T15:03:44.250Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1106,6 +1106,7 @@
     "ground cinnamon|volume",
     "honey|volume",
     "kidney bean|weight",
-    "kosher salt|volume"
+    "kosher salt|volume",
+    "milk|volume"
   ]
 }
