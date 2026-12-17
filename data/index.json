@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T14:25:15.857Z",
+  "updatedAt": "2026-12-17T14:31:34.080Z",
   "recipes": [
     {
       "id": "glazed-tofu-with-sweet-potatoes-and-silky-red-pe-eucj",
@@ -288,6 +288,42 @@
       "page": null,
       "createdAt": "2026-12-17T14:23:51.700Z",
       "updatedAt": "2026-12-17T14:25:15.857Z"
+    },
+    {
+      "id": "cinnamon-roll-french-toast-casserole-588b",
+      "title": "Cinnamon Roll French Toast Casserole",
+      "thumbnail": "",
+      "cuisine": [
+        "american"
+      ],
+      "dishType": [
+        "breakfast",
+        "casserole"
+      ],
+      "primaryIngredients": [
+        "bread",
+        "egg",
+        "cinnamon"
+      ],
+      "tags": [],
+      "ingredients": [
+        "gluten-free bread loaf",
+        "brown sugar",
+        "ground cinnamon",
+        "egg",
+        "milk",
+        "granulated sugar",
+        "vanilla extract",
+        "all-purpose flour",
+        "salt",
+        "butter",
+        "powdered sugar"
+      ],
+      "rating": null,
+      "book": null,
+      "page": null,
+      "createdAt": "2026-12-17T14:30:33.909Z",
+      "updatedAt": "2026-12-17T14:31:34.080Z"
     }
   ],
   "ratingScale": 10

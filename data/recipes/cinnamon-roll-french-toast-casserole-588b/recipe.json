@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "id": "cinnamon-roll-french-toast-casserole-588b",
+  "title": "Cinnamon Roll French Toast Casserole",
+  "description": "",
+  "servings": 18,
+  "yield": "",
+  "prepTime": "",
+  "cookTime": "1 hour",
+  "totalTime": "",
+  "ingredients": [
+    {
+      "group": "Bottom Layer",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "",
+      "item": "gluten-free bread loaf",
+      "descriptor": "",
+      "preparation": "toasted",
+      "optional": false,
+      "text": "1 loaf (1) gluten-free bread, toasted"
+    },
+    {
+      "group": "Bottom Layer",
+      "quantity": 0.5,
+      "quantityMax": null,
+      "unit": "cup",
+      "item": "brown sugar",
+      "descriptor": "packed",
+      "preparation": "",
+      "optional": false,
+      "text": "½ cup (110 g) brown sugar, packed"
+    },
+    {
+      "group": "Bottom Layer",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "ground cinnamon",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "1 tbsp (1 tablespoon) ground cinnamon"
+    },
+    {
+      "group": "Egg Mixture",
+      "quantity": 6,
+      "quantityMax": null,
+      "unit": "",
+      "item": "egg",
+      "descriptor": "large",
+      "preparation": "whisked",
+      "optional": false,
+      "text": "6 (6) large eggs, whisked"
+    },
+    {
+      "group": "Egg Mixture",
+      "quantity": 2,
+      "quantityMax": null,
+      "unit": "cup",
+      "item": "milk",
+      "descriptor": "dairy-free, use almond, cashew or coconut milk",
+      "preparation": "",
+      "optional": false,
+      "text": "2 cups (488 g) milk, dairy-free use almond, cashew or coconut milk"
+    },
+    {
+      "group": "Egg Mixture",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "tsp",
+      "item": "ground cinnamon",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "1 tsp (1 teaspoon) ground cinnamon"
+    },
+    {
+      "group": "Egg Mixture",
+      "quantity": 0.5,
+      "quantityMax": null,
+      "unit": "cup",
+      "item": "granulated sugar",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "½ cup (100 g) granulated sugar"
+    },
+    {
+      "group": "Egg Mixture",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "vanilla extract",
+      "descriptor": "pure",
+      "preparation": "",
+      "optional": false,
+      "text": "1 tbsp (1 tablespoon) pure vanilla extract"
+    },
+    {
+      "group": "Crumb Topping",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "cup",
+      "item": "all-purpose flour",
+      "descriptor": "gluten-free, I like Pillsbury gluten-free",
+      "preparation": "",
+      "optional": false,
+      "text": "1 cup (136 g) all-purpose gluten-free flour, I like Pillsbury gluten-free"
+    },
+    {
+      "group": "Crumb Topping",
+      "quantity": 0.5,
+      "quantityMax": null,
+      "unit": "cup",
+      "item": "brown sugar",
+      "descriptor": "packed",
+      "preparation": "",
+      "optional": false,
+      "text": "½ cup (110 g) brown sugar, packed"
+    },
+    {
+      "group": "Crumb Topping",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "tsp",
+      "item": "ground cinnamon",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "1 tsp (1 teaspoon) ground cinnamon"
+    },
+    {
+      "group": "Crumb Topping",
+      "quantity": 0.25,
+      "quantityMax": null,
+      "unit": "tsp",
+      "item": "salt",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "¼ tsp (0.25 teaspoon) salt"
+    },
+    {
+      "group": "Crumb Topping",
+      "quantity": 0.5,
+      "quantityMax": null,
+      "unit": "cup",
+      "item": "butter",
+      "descriptor": "unsalted",
+      "preparation": "melted",
+      "optional": false,
+      "text": "½ cup (113.5 g) unsalted butter, melted"
+    },
+    {
+      "group": "Glaze",
+      "quantity": 2,
+      "quantityMax": null,
+      "unit": "cup",
+      "item": "powdered sugar",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "2 cups powdered sugar"
+    },
+    {
+      "group": "Glaze",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "tsp",
+      "item": "vanilla extract",
+      "descriptor": "pure",
+      "preparation": "",
+      "optional": false,
+      "text": "1 tsp pure vanilla extract"
+    },
+    {
+      "group": "Glaze",
+      "quantity": 2,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "milk",
+      "descriptor": "dairy-free, use almond, cashew or coconut milk",
+      "preparation": "",
+      "optional": false,
+      "text": "2 tbsp milk, dairy-free use almond, cashew or coconut milk"
+    }
+  ],
+  "instructions": [
+    {
+      "group": "",
+      "text": "Preheat the oven to 350°F."
+    },
+    {
+      "group": "",
+      "text": "Cut one loaf of the gluten-free bread into small pieces."
+    },
+    {
+      "group": "",
+      "text": "Spread the bread pieces evenly on an ungreased baking sheet and bake for 5-10 minutes until nicely toasted, watching closely since ovens vary. Remove from the oven and set aside."
+    },
+    {
+      "group": "",
+      "text": "Spray a 13 x 9-inch baking dish with gluten-free cooking spray."
+    },
+    {
+      "group": "",
+      "text": "In a small bowl, mix the ½ cup brown sugar and 1 tablespoon ground cinnamon. Sprinkle this mixture over the bottom of the pan, then add the toasted bread pieces on top."
+    },
+    {
+      "group": "",
+      "text": "In a large measuring cup or medium bowl, whisk the eggs, milk, granulated sugar, vanilla extract and ground cinnamon until well blended. Pour the egg mixture evenly over the bread pieces."
+    },
+    {
+      "group": "Crumb Topping",
+      "text": "In a small bowl, add the gluten-free flour, brown sugar, salt, ground cinnamon and melted butter and mix until crumbly. Sprinkle the crumb mixture evenly over the top of the casserole."
+    },
+    {
+      "group": "",
+      "text": "Bake for 1 hour on the middle rack. It is done when a toothpick inserted in the center comes out clean, the sides pull away from the pan, and the casserole is firm rather than jiggly. Watch closely since ovens vary."
+    },
+    {
+      "group": "Glaze",
+      "text": "Mix all glaze ingredients together in a small bowl until smooth. Let the casserole cool a few minutes before drizzling on the glaze and serving."
+    }
+  ],
+  "tags": {
+    "auto": {
+      "cuisine": [
+        "american"
+      ],
+      "dishType": [
+        "breakfast",
+        "casserole"
+      ],
+      "primaryIngredients": [
+        "bread",
+        "egg",
+        "cinnamon"
+      ]
+    },
+    "manual": []
+  },
+  "rating": null,
+  "source": {
+    "book": null,
+    "page": null,
+    "url": "https://www.mamaknowsglutenfree.com/cinnamon-roll-french-toast-casserole/",
+    "notes": ""
+  },
+  "photos": [],
+  "dishPhoto": "",
+  "thumbnail": "",
+  "thumbnailFrom": "",
+  "notes": "Double the recipe and bake in a 13x9-inch or 15x10-inch dish; you may need to add 5-10 minutes to the bake time and check the center for doneness. Chopped pecans or walnuts can be sprinkled on before baking for crunch and flavor.",
+  "createdAt": "2026-12-17T14:30:33.909Z",
+  "updatedAt": "2026-12-17T14:31:34.080Z"
+}
