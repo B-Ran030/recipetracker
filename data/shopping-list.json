@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T15:03:47.797Z",
+  "updatedAt": "2026-12-17T15:03:49.702Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1108,6 +1108,7 @@
     "kidney bean|weight",
     "kosher salt|volume",
     "milk|volume",
-    "oil|volume"
+    "oil|volume",
+    "olive oil|volume"
   ]
 }
