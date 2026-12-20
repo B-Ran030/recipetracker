@@ -1,7 +1,7 @@
 // Service worker: caches the app shell so the app opens offline and installs
 // cleanly on iOS. Only same-origin app files are cached. Calls to the GitHub
 // and Claude APIs are never intercepted.
-const VERSION = "v11"; // keep in step with js/version.js and version.json
+const VERSION = "v12"; // keep in step with js/version.js and version.json
 const CACHE = `recipe-shell-${VERSION}`;
 const SHELL = [
   "./",
@@ -11,6 +11,7 @@ const SHELL = [
   "js/app.js",
   "js/ai.js",
   "js/barcode.js",
+  "js/print.js",
   "js/calendar.js",
   "js/books.js",
   "js/github.js",
@@ -26,6 +27,7 @@ const SHELL = [
   "js/webimport.js",
   "vendor/anthropic-sdk.js",
   "vendor/zxing.js",
+  "vendor/jspdf.js",
   "icons/apple-touch-icon.png",
   "icons/icon-192.png",
   "icons/icon-512.png",
