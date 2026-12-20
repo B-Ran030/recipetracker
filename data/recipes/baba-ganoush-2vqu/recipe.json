@@ -121,7 +121,7 @@
     },
     "manual": []
   },
-  "rating": null,
+  "rating": 3,
   "source": {
     "book": {
       "isbn": "9781984824080",
@@ -146,5 +146,5 @@
   "thumbnailFrom": "dish-mxro0oxu.jpg",
   "notes": "",
   "createdAt": "2026-12-17T14:38:18.965Z",
-  "updatedAt": "2026-12-17T14:39:17.058Z"
+  "updatedAt": "2026-12-20T00:03:45.012Z"
 }
