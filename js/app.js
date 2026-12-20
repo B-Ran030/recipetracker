@@ -1309,7 +1309,7 @@ async function viewRecipe(id) {
             <div class="muted small">${(b?.authors || []).join(", ")}${r.source.page ? ` · page ${r.source.page}` : ""}</div>
           </div>
         </div>` : ""}
-      ${/^https?:/.test(r.source?.url || "") ? html`<p class="small"><a href="${r.source.url}" target="_blank" rel="noopener noreferrer">Original recipe on ${hostOf(r.source.url)} &#8599;</a></p>` : ""}
+      ${/^https?:/.test(r.source?.url || "") ? html`<p class="small no-print"><a href="${r.source.url}" target="_blank" rel="noopener noreferrer">Original recipe on ${hostOf(r.source.url)} &#8599;</a></p>` : ""}
 
       <h3>Ingredients</h3>
       ${groups(r.ingredients || []).map((g) => html`
@@ -1323,12 +1323,16 @@ async function viewRecipe(id) {
 
       ${r.notes ? html`<h3>Notes</h3><p class="pre">${r.notes}</p>` : ""}
 
+      ${/^https?:/.test(r.source?.url || "") ? html`<p class="print-only small">Source: ${r.source.url}</p>` : ""}
+
       <button type="button" class="btn primary" id="to-list">Add to shopping list</button>
       <button type="button" class="btn secondary" id="to-week">Add to a week</button>
+      <button type="button" class="btn secondary" id="print">Print recipe</button>
       <a class="btn secondary" href="#/edit/${encodeURIComponent(r.id)}">Edit recipe</a>
     </article>`);
   view.querySelector("#to-list").onclick = () => pickForList(r);
   view.querySelector("#to-week").onclick = () => pickWeek(r);
+  view.querySelector("#print").onclick = () => window.print();
   loadThumbs(view);
   view.querySelectorAll("[data-tag-search]").forEach((a) => a.onclick = () => {
     sessionStorage.setItem("recipe-search", a.dataset.tagSearch);
