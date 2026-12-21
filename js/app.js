@@ -1170,7 +1170,7 @@ const ordinal = (n) => {
   return n + (t >= 11 && t <= 13 ? "th" : o === 1 ? "st" : o === 2 ? "nd" : o === 3 ? "rd" : "th");
 };
 
-/** "Last made Week 51 · Made 3 times" for the recipe page, or "". */
+/** "Last made Dec 14 – 20 · Made 3 times" for the recipe page, or "". */
 function madeSummary(recipeId) {
   const thisKey = cal.weekKey(cal.weekStart());
   const { count, weeks } = cal.cookHistory(recipeId, thisKey);
@@ -1182,7 +1182,7 @@ function madeSummary(recipeId) {
   return parts.join(" · ");
 }
 
-/** "Last made Week 48 · 4th time" for a recipe on a week card, or "". */
+/** "Last made Nov 23 – 29 · 4th time" for a recipe on a week card, or "". */
 function madeOnWeek(recipeId, key) {
   const { count, weeks } = cal.cookHistory(recipeId, key);
   const before = weeks.filter((k) => k < key);
