@@ -41,14 +41,40 @@ export function addWeeks(monday, n) {
   return x;
 }
 
-/** "Dec 8 – 14" or "Dec 29 – Jan 4". */
+/** "Dec 8 – 14, 2026", "Dec 29 – Jan 4, 2027" or "Dec 28, 2026 – Jan 3, 2027". */
 export function weekRange(monday) {
   const sun = new Date(monday);
   sun.setDate(sun.getDate() + 6);
   const m = (d) => d.toLocaleDateString(undefined, { month: "short" });
+  if (monday.getFullYear() !== sun.getFullYear())
+    return `${m(monday)} ${monday.getDate()}, ${monday.getFullYear()} – ${m(sun)} ${sun.getDate()}, ${sun.getFullYear()}`;
   return monday.getMonth() === sun.getMonth()
-    ? `${m(monday)} ${monday.getDate()} – ${sun.getDate()}`
-    : `${m(monday)} ${monday.getDate()} – ${m(sun)} ${sun.getDate()}`;
+    ? `${m(monday)} ${monday.getDate()} – ${sun.getDate()}, ${sun.getFullYear()}`
+    : `${m(monday)} ${monday.getDate()} – ${m(sun)} ${sun.getDate()}, ${sun.getFullYear()}`;
+}
+
+/** "Week 51" for a week key, or "Week 50, 2025" when it isn't this year. */
+export function weekLabel(key) {
+  const [, y, w] = /^(\d{4})-W(\d{2})$/.exec(key) || [];
+  if (!y) return key;
+  const thisYear = isoWeek(new Date()).year;
+  return `Week ${Number(w)}${Number(y) === thisYear ? "" : `, ${y}`}`;
+}
+
+/**
+ * How often a recipe was cooked, from the plan, counting weeks up to and
+ * including `throughKey`. Returns { count, weeks } with weeks oldest first.
+ */
+export function cookHistory(recipeId, throughKey) {
+  const all = localPlan()?.weeks || {};
+  const weeks = [];
+  let count = 0;
+  for (const key of Object.keys(all).sort()) {
+    if (key > throughKey) continue;
+    const n = (all[key] || []).filter((e) => e.recipeId === recipeId).length;
+    if (n) { count += n; weeks.push(key); }
+  }
+  return { count, weeks };
 }
 
 // ---------------------------------------------------------------- data
