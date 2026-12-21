@@ -41,14 +41,49 @@ export function addWeeks(monday, n) {
   return x;
 }
 
-/** "Dec 8 – 14" or "Dec 29 – Jan 4". */
-export function weekRange(monday) {
+/**
+ * "Dec 8 – 14, 2026", "Dec 29 – Jan 4, 2027" or "Dec 28, 2026 – Jan 3, 2027".
+ * With `skipYear`, the year is left out when the whole week is in that year.
+ */
+export function weekRange(monday, { skipYear } = {}) {
   const sun = new Date(monday);
   sun.setDate(sun.getDate() + 6);
   const m = (d) => d.toLocaleDateString(undefined, { month: "short" });
+  if (monday.getFullYear() !== sun.getFullYear())
+    return `${m(monday)} ${monday.getDate()}, ${monday.getFullYear()} – ${m(sun)} ${sun.getDate()}, ${sun.getFullYear()}`;
+  const y = sun.getFullYear() === skipYear ? "" : `, ${sun.getFullYear()}`;
   return monday.getMonth() === sun.getMonth()
-    ? `${m(monday)} ${monday.getDate()} – ${sun.getDate()}`
-    : `${m(monday)} ${monday.getDate()} – ${m(sun)} ${sun.getDate()}`;
+    ? `${m(monday)} ${monday.getDate()} – ${sun.getDate()}${y}`
+    : `${m(monday)} ${monday.getDate()} – ${m(sun)} ${sun.getDate()}${y}`;
+}
+
+/** Monday (local) of an ISO week key like "2026-W51". */
+export function mondayOf(key) {
+  const [, y, w] = /^(\d{4})-W(\d{2})$/.exec(key) || [];
+  if (!y) return null;
+  return addWeeks(weekStart(new Date(Number(y), 0, 4)), Number(w) - 1);
+}
+
+/** "Dec 14 – 20" for a week key, with the year when it isn't this year. */
+export function weekLabel(key) {
+  const d = mondayOf(key);
+  return d ? weekRange(d, { skipYear: new Date().getFullYear() }) : key;
+}
+
+/**
+ * How often a recipe was cooked, from the plan, counting weeks up to and
+ * including `throughKey`. Returns { count, weeks } with weeks oldest first.
+ */
+export function cookHistory(recipeId, throughKey) {
+  const all = localPlan()?.weeks || {};
+  const weeks = [];
+  let count = 0;
+  for (const key of Object.keys(all).sort()) {
+    if (key > throughKey) continue;
+    const n = (all[key] || []).filter((e) => e.recipeId === recipeId).length;
+    if (n) { count += n; weeks.push(key); }
+  }
+  return { count, weeks };
 }
 
 // ---------------------------------------------------------------- data

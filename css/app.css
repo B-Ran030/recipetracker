@@ -312,6 +312,9 @@ a.chip { text-decoration: none; }
 .week.current .week-head { border-bottom-color: var(--accent); }
 .week-num { font-weight: 700; font-size: 1.05rem; }
 .week-dates { color: var(--muted); font-size: .9rem; }
+.made { margin: .1rem 0 .3rem; }
+.made:empty { display: none; }
+.week-list .made { margin: .15rem 0 0; font-size: .78rem; }
 .badge { margin-left: auto; background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: .05rem .55rem; font-size: .72rem; font-weight: 600; }
 .week.past { opacity: .7; }
 .week-list { list-style: none; margin: .4rem 0 0; padding: 0; }

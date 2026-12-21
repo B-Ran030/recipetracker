@@ -1165,6 +1165,33 @@ function pickRecipe(onPick) {
   draw();
 }
 
+const ordinal = (n) => {
+  const t = n % 100, o = n % 10;
+  return n + (t >= 11 && t <= 13 ? "th" : o === 1 ? "st" : o === 2 ? "nd" : o === 3 ? "rd" : "th");
+};
+
+/** "Last made Dec 14 – 20 · Made 3 times" for the recipe page, or "". */
+function madeSummary(recipeId) {
+  const thisKey = cal.weekKey(cal.weekStart());
+  const { count, weeks } = cal.cookHistory(recipeId, thisKey);
+  if (!count) return "";
+  const last = weeks[weeks.length - 1];
+  const parts = [];
+  if (!(count === 1 && last === thisKey)) parts.push(`Last made ${cal.weekLabel(last)}`);
+  if (count > 1) parts.push(`Made ${count} times`);
+  return parts.join(" · ");
+}
+
+/** "Last made Nov 23 – 29 · 4th time" for a recipe on a week card, or "". */
+function madeOnWeek(recipeId, key) {
+  const { count, weeks } = cal.cookHistory(recipeId, key);
+  const before = weeks.filter((k) => k < key);
+  const parts = [];
+  if (before.length) parts.push(`Last made ${cal.weekLabel(before[before.length - 1])}`);
+  if (count > 1) parts.push(`${ordinal(count)} time`);
+  return parts.join(" · ");
+}
+
 let weekRangeState = { before: 2, after: 8 };
 
 async function viewWeek() {
@@ -1199,7 +1226,7 @@ async function viewWeek() {
                 return html`<li>
                   <a class="row-item" href="#/recipe/${encodeURIComponent(it.recipeId)}">
                     <div class="thumb small" data-img="${r?.thumbnail || ""}"></div>
-                    <div class="row-body"><div class="card-title">${r?.title || "Deleted recipe"}</div></div>
+                    <div class="row-body"><div class="card-title">${r?.title || "Deleted recipe"}</div>${(() => { const m = madeOnWeek(it.recipeId, key); return m ? html`<div class="made muted small">${m}</div>` : ""; })()}</div>
                   </a>
                   <div class="week-item-actions">
                     ${i > 0 ? html`<button type="button" class="mini" data-up="${key}:${i}" aria-label="Move up">&#8593;</button>` : ""}
@@ -1295,6 +1322,7 @@ async function viewRecipe(id) {
       ${r.photos?.length || r.dishPhoto ? html`<div class="gallery">${[r.dishPhoto, ...(r.photos || [])].filter(Boolean).map((p) => html`<div class="gallery-item" data-img="${recipeDir(r.id)}/${p}"></div>`)}</div>` : ""}
       <h2 class="recipe-title">${r.title}</h2>
       <div id="rating">${starsHtml(r.rating, { interactive: true, size: "big" })}</div>
+      <p class="made muted small" id="made">${madeSummary(r.id)}</p>
       ${r.description ? html`<p class="muted">${r.description}</p>` : ""}
       ${tags.length ? html`<div class="chips">${tags.map((t) => html`<a class="chip ${(r.tags?.manual || []).includes(t) ? "mine" : ""}" href="#/" data-tag-search="${t}">${t}</a>`)}</div>` : ""}
       <div class="facts">
@@ -1333,6 +1361,10 @@ async function viewRecipe(id) {
     </article>`);
   view.querySelector("#to-list").onclick = () => pickForList(r);
   view.querySelector("#to-week").onclick = () => pickWeek(r);
+  cal.loadPlan().then(() => {
+    const el = view.querySelector("#made");
+    if (el) el.textContent = madeSummary(r.id);
+  }).catch(() => {});
   if (isIOS) preloadPdf().catch(() => {});
   view.querySelector("#print").onclick = async () => {
     try { await printRecipe(r); }
