@@ -8,6 +8,7 @@ import { resizePhoto, makeThumbnail } from "./images.js";
 import { extractRecipe, extractRecipeFromText, extractRecipeFromUrl } from "./ai.js";
 import * as web from "./webimport.js";
 import { scanIsbn } from "./barcode.js";
+import { printRecipe, preloadPdf, isIOS } from "./print.js";
 import { lookupBook, isValidIsbn, toIsbn13 } from "./books.js";
 import { parseRecipeText, parseIngredientLine } from "./parse.js";
 import * as shop from "./shopping.js";
@@ -1332,7 +1333,11 @@ async function viewRecipe(id) {
     </article>`);
   view.querySelector("#to-list").onclick = () => pickForList(r);
   view.querySelector("#to-week").onclick = () => pickWeek(r);
-  view.querySelector("#print").onclick = () => window.print();
+  if (isIOS) preloadPdf().catch(() => {});
+  view.querySelector("#print").onclick = async () => {
+    try { await printRecipe(r); }
+    catch (e) { toast(`Couldn't open the print sheet: ${e.message || e}`, 5000); }
+  };
   loadThumbs(view);
   view.querySelectorAll("[data-tag-search]").forEach((a) => a.onclick = () => {
     sessionStorage.setItem("recipe-search", a.dataset.tagSearch);
