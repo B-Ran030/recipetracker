@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T15:54:16.083Z",
+  "updatedAt": "2026-12-23T15:57:55.042Z",
   "weeks": {
     "2026-W51": [
       {
@@ -25,6 +25,9 @@
       },
       {
         "recipeId": "vegan-zuppa-toscana-healthy-tuscan-soup-6k6y"
+      },
+      {
+        "recipeId": "lentil-salad-with-garlic-and-herbs-1kdg"
       }
     ]
   }
