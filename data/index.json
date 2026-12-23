@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T15:57:32.679Z",
+  "updatedAt": "2026-12-23T16:09:18.889Z",
   "recipes": [
     {
       "id": "glazed-tofu-with-sweet-potatoes-and-silky-red-pe-eucj",
@@ -392,6 +392,44 @@
       "page": "218",
       "createdAt": "2026-12-23T15:53:34.973Z",
       "updatedAt": "2026-12-23T15:57:32.679Z"
+    },
+    {
+      "id": "the-best-meatball-recipe-ever-fejy",
+      "title": "The Best Meatball Recipe Ever",
+      "thumbnail": "",
+      "cuisine": [
+        "italian"
+      ],
+      "dishType": [
+        "main dish",
+        "pasta"
+      ],
+      "primaryIngredients": [
+        "beef",
+        "pork"
+      ],
+      "tags": [],
+      "ingredients": [
+        "bread",
+        "onion",
+        "garlic",
+        "beef",
+        "pork",
+        "egg",
+        "parsley",
+        "rosemary",
+        "basil",
+        "parmesan cheese",
+        "salt",
+        "pepper",
+        "spaghetti",
+        "pomodoro sauce"
+      ],
+      "rating": null,
+      "book": null,
+      "page": null,
+      "createdAt": "2026-12-23T16:04:02.889Z",
+      "updatedAt": "2026-12-23T16:09:18.889Z"
     }
   ],
   "ratingScale": 10

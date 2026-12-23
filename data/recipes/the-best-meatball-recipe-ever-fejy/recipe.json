@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "id": "the-best-meatball-recipe-ever-fejy",
+  "title": "The Best Meatball Recipe Ever",
+  "description": "This Homemade Italian Meatball Recipe is jam-packed with beef, pork, cheese, bread, herbs, and a secret procedure, making it the best.",
+  "servings": 40,
+  "yield": "",
+  "prepTime": "30 minutes",
+  "cookTime": "30 minutes",
+  "totalTime": "",
+  "ingredients": [
+    {
+      "group": "For the Meatballs",
+      "quantity": 8,
+      "quantityMax": null,
+      "unit": "oz",
+      "item": "bread",
+      "descriptor": "French or Italian",
+      "preparation": "submerged in cold water",
+      "optional": false,
+      "text": "2/3 loaf of French or Italian bread submerged in cold water, about 8 ounces"
+    },
+    {
+      "group": "For the Meatballs",
+      "quantity": 2,
+      "quantityMax": null,
+      "unit": "",
+      "item": "onion",
+      "descriptor": "small yellow",
+      "preparation": "peeled and small diced",
+      "optional": false,
+      "text": "2 small peeled and small diced yellow onion"
+    },
+    {
+      "group": "For the Meatballs",
+      "quantity": 4,
+      "quantityMax": null,
+      "unit": "clove",
+      "item": "garlic",
+      "descriptor": "",
+      "preparation": "finely minced",
+      "optional": false,
+      "text": "4 finely minced cloves of garlic"
+    },
+    {
+      "group": "For the Meatballs",
+      "quantity": 1.5,
+      "quantityMax": null,
+      "unit": "lb",
+      "item": "beef",
+      "descriptor": "90/10 ground sirloin",
+      "preparation": "",
+      "optional": false,
+      "text": "1 ½ pounds 90/10 ground sirloin"
+    },
+    {
+      "group": "For the Meatballs",
+      "quantity": 1.5,
+      "quantityMax": null,
+      "unit": "lb",
+      "item": "pork",
+      "descriptor": "ground",
+      "preparation": "",
+      "optional": false,
+      "text": "1 ½ pounds ground pork"
+    },
+    {
+      "group": "For the Meatballs",
+      "quantity": 4,
+      "quantityMax": null,
+      "unit": "",
+      "item": "egg",
+      "descriptor": "large",
+      "preparation": "",
+      "optional": false,
+      "text": "4 large eggs"
+    },
+    {
+      "group": "For the Meatballs",
+      "quantity": 0.25,
+      "quantityMax": null,
+      "unit": "cup",
+      "item": "parsley",
+      "descriptor": "fresh",
+      "preparation": "chopped",
+      "optional": false,
+      "text": "¼ cup chopped fresh parsley"
+    },
+    {
+      "group": "For the Meatballs",
+      "quantity": 1.5,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "rosemary",
+      "descriptor": "fresh",
+      "preparation": "chopped",
+      "optional": false,
+      "text": "1 ½ tablespoons chopped fresh rosemary"
+    },
+    {
+      "group": "For the Meatballs",
+      "quantity": 3,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "basil",
+      "descriptor": "fresh",
+      "preparation": "chopped",
+      "optional": false,
+      "text": "3 tablespoons chopped fresh basil"
+    },
+    {
+      "group": "For the Meatballs",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "cup",
+      "item": "parmesan cheese",
+      "descriptor": "Parmigiano Reggiano, heaping",
+      "preparation": "grated",
+      "optional": false,
+      "text": "1 heaping cup of grated Parmigiano Reggiano cheese"
+    },
+    {
+      "group": "For the Meatballs",
+      "quantity": 1.5,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "salt",
+      "descriptor": "coarse",
+      "preparation": "",
+      "optional": false,
+      "text": "1 ½ tablespoons coarse salt"
+    },
+    {
+      "group": "For the Meatballs",
+      "quantity": 0.5,
+      "quantityMax": null,
+      "unit": "tsp",
+      "item": "pepper",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "½ teaspoon pepper"
+    },
+    {
+      "group": "Optional Spaghetti and Sauce",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "lb",
+      "item": "spaghetti",
+      "descriptor": "",
+      "preparation": "uncooked",
+      "optional": true,
+      "text": "1 pound uncooked spaghetti noodles"
+    },
+    {
+      "group": "Optional Spaghetti and Sauce",
+      "quantity": 0.5,
+      "quantityMax": null,
+      "unit": "",
+      "item": "pomodoro sauce",
+      "descriptor": "batch of",
+      "preparation": "",
+      "optional": true,
+      "text": "½ batch of Pomodoro sauce"
+    }
+  ],
+  "instructions": [
+    {
+      "group": "",
+      "text": "Preheat the oven 425°."
+    },
+    {
+      "group": "",
+      "text": "Add the bread to a large bowl or pan and completely submerge it in water. See the video above."
+    },
+    {
+      "group": "",
+      "text": "Squeeze as much liquid out of the water-soaked bread as possible, and add to a large bowl along with all of the meatball ingredients and mix until completely combined."
+    },
+    {
+      "group": "",
+      "text": "Next, form golf-ball-sized meatballs and place them 1” apart on cookie sheet trays lined with parchment paper."
+    },
+    {
+      "group": "",
+      "text": "Bake them at 425° for 25 to 30 minutes or until they begin to get a little brown on top and are cooked throughout. Serve."
+    },
+    {
+      "group": "",
+      "text": "Optional: With 10 minutes left in the cooking process add the spaghetti to a large pot of boiling salted water and cook until al dente, about 7-8 minutes. Be sure to stir occasionally so that the pasta does not stick."
+    },
+    {
+      "group": "",
+      "text": "Remove the meatballs from the oven, place the desired serving amount for 4 people into the sauce, and coat in the sauce. Remove and briefly set them aside."
+    },
+    {
+      "group": "",
+      "text": "Add the cooked spaghetti to the sauce and toss to coat."
+    },
+    {
+      "group": "",
+      "text": "Serve with meatballs over top and garnish with Parmigiano Reggiano cheese and parsley."
+    }
+  ],
+  "tags": {
+    "auto": {
+      "cuisine": [
+        "italian"
+      ],
+      "dishType": [
+        "main dish",
+        "pasta"
+      ],
+      "primaryIngredients": [
+        "beef",
+        "pork"
+      ]
+    },
+    "manual": []
+  },
+  "rating": null,
+  "source": {
+    "book": null,
+    "page": null,
+    "url": "https://www.billyparisi.com/spaghetti-and-the-best-meatball-recipe-ever/",
+    "notes": ""
+  },
+  "photos": [],
+  "dishPhoto": "",
+  "thumbnail": "",
+  "thumbnailFrom": "",
+  "notes": "Make-Ahead: These can be made 2 to 3 hours ahead of time. Just keep them warm and covered at very low temperatures. How to Store: Cover in plastic and store in the refrigerator for up to 5 days. The meatballs freeze well covered in plastic for up to 3 months. Thaw them in the refrigerator for 1 day before reheating. How to Reheat: Add the meatballs to a casserole dish and cover them with foil. Bake in the oven for 8-10 minutes at 375° or until warm. If serving with spaghetti and sauce, place them in a saucepot along with the sauce and cook over low heat until warm. Once the pan-seared or oven-roasted meatballs are browned, add them to the sauce and then simmer them over low heat for 15 to 20 minutes or until thoroughly cooked throughout. Feel free also to soak the bread in milk. The size of the loaf of bread really doesn’t matter. If it’s a little bigger or smaller than the one used, it will not affect the recipe in any way. Use about 10-11 inches of a 16-inch loaf if you need specific details. When people say food is bland, in almost 99.9% of cases, it’s because of a lack of salt and pepper. Season it well, cook a small piece up, and taste it. From there, determine whether it’s good enough for you or if it needs more, and then repeat the process until you get it right.",
+  "createdAt": "2026-12-23T16:04:02.889Z",
+  "updatedAt": "2026-12-23T16:09:18.889Z"
+}
