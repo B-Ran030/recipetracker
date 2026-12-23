@@ -11,14 +11,14 @@
   "ingredients": [
     {
       "group": "For the Meatballs",
-      "quantity": 8,
+      "quantity": 11,
       "quantityMax": null,
       "unit": "oz",
       "item": "bread",
       "descriptor": "French or Italian",
       "preparation": "submerged in cold water",
       "optional": false,
-      "text": "2/3 loaf of French or Italian bread submerged in cold water, about 8 ounces"
+      "text": "11 oz French or Italian bread, submerged in cold water"
     },
     {
       "group": "For the Meatballs",
@@ -231,5 +231,5 @@
   "thumbnailFrom": "",
   "notes": "Make-Ahead: These can be made 2 to 3 hours ahead of time. Just keep them warm and covered at very low temperatures. How to Store: Cover in plastic and store in the refrigerator for up to 5 days. The meatballs freeze well covered in plastic for up to 3 months. Thaw them in the refrigerator for 1 day before reheating. How to Reheat: Add the meatballs to a casserole dish and cover them with foil. Bake in the oven for 8-10 minutes at 375° or until warm. If serving with spaghetti and sauce, place them in a saucepot along with the sauce and cook over low heat until warm. Once the pan-seared or oven-roasted meatballs are browned, add them to the sauce and then simmer them over low heat for 15 to 20 minutes or until thoroughly cooked throughout. Feel free also to soak the bread in milk. The size of the loaf of bread really doesn’t matter. If it’s a little bigger or smaller than the one used, it will not affect the recipe in any way. Use about 10-11 inches of a 16-inch loaf if you need specific details. When people say food is bland, in almost 99.9% of cases, it’s because of a lack of salt and pepper. Season it well, cook a small piece up, and taste it. From there, determine whether it’s good enough for you or if it needs more, and then repeat the process until you get it right.",
   "createdAt": "2026-12-23T16:04:02.889Z",
-  "updatedAt": "2026-12-23T16:09:18.889Z"
+  "updatedAt": "2026-12-23T16:10:52.790Z"
 }
