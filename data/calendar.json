@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T15:57:55.042Z",
+  "updatedAt": "2026-12-23T16:12:59.143Z",
   "weeks": {
     "2026-W51": [
       {
@@ -28,6 +28,9 @@
       },
       {
         "recipeId": "lentil-salad-with-garlic-and-herbs-1kdg"
+      },
+      {
+        "recipeId": "the-best-meatball-recipe-ever-fejy"
       }
     ]
   }
