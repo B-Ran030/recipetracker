@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-20T00:04:03.343Z",
+  "updatedAt": "2026-12-23T15:57:32.679Z",
   "recipes": [
     {
       "id": "glazed-tofu-with-sweet-potatoes-and-silky-red-pe-eucj",
@@ -358,6 +358,40 @@
       "page": "48",
       "createdAt": "2026-12-17T14:38:18.965Z",
       "updatedAt": "2026-12-20T00:04:03.343Z"
+    },
+    {
+      "id": "lentil-salad-with-garlic-and-herbs-1kdg",
+      "title": "Lentil Salad With Garlic and Herbs",
+      "thumbnail": "data/recipes/lentil-salad-with-garlic-and-herbs-1kdg/thumb-my0bgg4v.jpg",
+      "cuisine": [
+        "greek"
+      ],
+      "dishType": [
+        "salad",
+        "side dish"
+      ],
+      "primaryIngredients": [
+        "lentil"
+      ],
+      "tags": [],
+      "ingredients": [
+        "lentil",
+        "bay leaf",
+        "garlic",
+        "onion",
+        "carrot",
+        "olive oil",
+        "salt and pepper",
+        "white wine vinegar"
+      ],
+      "rating": null,
+      "book": {
+        "isbn": "9781426220135",
+        "title": "The Blue Zones Kitchen: 100 Recipes to Live to 100"
+      },
+      "page": "218",
+      "createdAt": "2026-12-23T15:53:34.973Z",
+      "updatedAt": "2026-12-23T15:57:32.679Z"
     }
   ],
   "ratingScale": 10

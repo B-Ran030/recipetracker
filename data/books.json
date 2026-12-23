@@ -30,5 +30,15 @@
     "publisher": "",
     "year": "2018",
     "coverUrl": "https://covers.openlibrary.org/b/isbn/9781984824080-M.jpg?default=false"
+  },
+  "9781426220135": {
+    "isbn": "9781426220135",
+    "title": "The Blue Zones Kitchen: 100 Recipes to Live to 100",
+    "authors": [
+      "Dan Buettner"
+    ],
+    "publisher": "National Geographic Society",
+    "year": "2019",
+    "coverUrl": "https://covers.openlibrary.org/b/id/9261755-M.jpg"
   }
 }

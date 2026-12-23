@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "id": "lentil-salad-with-garlic-and-herbs-1kdg",
+  "title": "Lentil Salad With Garlic and Herbs",
+  "description": "An Ikarian-style lentil salad in which all the ingredients cook together so the olive oil doesn't burn. It is simple to make and tastes even better the next day.",
+  "servings": 8,
+  "yield": "",
+  "prepTime": "",
+  "cookTime": "45 minutes",
+  "totalTime": "45 minutes",
+  "ingredients": [
+    {
+      "group": "",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "lb",
+      "item": "lentil",
+      "descriptor": "dried",
+      "preparation": "",
+      "optional": false,
+      "text": "1 pound dried lentils"
+    },
+    {
+      "group": "",
+      "quantity": 2,
+      "quantityMax": null,
+      "unit": "",
+      "item": "bay leaf",
+      "descriptor": "",
+      "preparation": "",
+      "optional": false,
+      "text": "2 bay leaves"
+    },
+    {
+      "group": "",
+      "quantity": 2,
+      "quantityMax": null,
+      "unit": "clove",
+      "item": "garlic",
+      "descriptor": "",
+      "preparation": "minced",
+      "optional": false,
+      "text": "2 cloves garlic, minced"
+    },
+    {
+      "group": "",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "",
+      "item": "onion",
+      "descriptor": "medium white",
+      "preparation": "chopped",
+      "optional": false,
+      "text": "1 medium white onion, chopped"
+    },
+    {
+      "group": "",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "",
+      "item": "carrot",
+      "descriptor": "",
+      "preparation": "peeled and grated",
+      "optional": false,
+      "text": "1 carrot, peeled and grated"
+    },
+    {
+      "group": "",
+      "quantity": 2,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "item": "olive oil",
+      "descriptor": "extra-virgin",
+      "preparation": "",
+      "optional": false,
+      "text": "2 tablespoons extra-virgin olive oil"
+    },
+    {
+      "group": "",
+      "quantity": null,
+      "quantityMax": null,
+      "unit": "to taste",
+      "item": "salt and pepper",
+      "descriptor": "",
+      "preparation": "",
+      "optional": true,
+      "text": "Salt and pepper (optional)"
+    },
+    {
+      "group": "",
+      "quantity": null,
+      "quantityMax": null,
+      "unit": "",
+      "item": "white wine vinegar",
+      "descriptor": "",
+      "preparation": "for serving",
+      "optional": false,
+      "text": "White wine vinegar, for serving"
+    }
+  ],
+  "instructions": [
+    {
+      "group": "",
+      "text": "Rinse the lentils, then pour into a large soup pot with bay leaves. Cover with water and bring to a boil. Reduce heat to low and simmer for 25 minutes or until the lentils are tender and done. Remove bay leaves and drain."
+    },
+    {
+      "group": "",
+      "text": "In a pan, sauté cooked lentils, garlic, onion, and carrot together in olive oil over medium heat for 10 minutes, until the vegetables are cooked through."
+    },
+    {
+      "group": "",
+      "text": "Remove from heat and add salt and pepper to taste. Top with a splash of vinegar before serving."
+    }
+  ],
+  "tags": {
+    "auto": {
+      "cuisine": [
+        "greek"
+      ],
+      "dishType": [
+        "salad",
+        "side dish"
+      ],
+      "primaryIngredients": [
+        "lentil"
+      ]
+    },
+    "manual": []
+  },
+  "rating": null,
+  "source": {
+    "book": {
+      "isbn": "9781426220135",
+      "title": "The Blue Zones Kitchen: 100 Recipes to Live to 100",
+      "authors": [
+        "Dan Buettner"
+      ],
+      "publisher": "National Geographic Society",
+      "year": "2019",
+      "coverUrl": "https://covers.openlibrary.org/b/id/9261755-M.jpg"
+    },
+    "page": "218",
+    "url": "",
+    "notes": ""
+  },
+  "photos": [
+    "photo-1.jpg"
+  ],
+  "dishPhoto": "dish-my0bgg3r.jpg",
+  "thumbnail": "thumb-my0bgg4v.jpg",
+  "thumbnailFrom": "dish-my0bgg3r.jpg",
+  "notes": "Can be served as an entrée or a side dish. Enjoy as a meal with feta, good bread, and olives. Tastes even better the next day.",
+  "createdAt": "2026-12-23T15:53:34.973Z",
+  "updatedAt": "2026-12-23T15:57:32.679Z"
+}
