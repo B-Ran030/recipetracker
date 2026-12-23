@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T16:10:52.790Z",
+  "updatedAt": "2026-12-23T16:12:01.038Z",
   "recipes": [
     {
       "id": "glazed-tofu-with-sweet-potatoes-and-silky-red-pe-eucj",
@@ -396,7 +396,7 @@
     {
       "id": "the-best-meatball-recipe-ever-fejy",
       "title": "The Best Meatball Recipe Ever",
-      "thumbnail": "",
+      "thumbnail": "data/recipes/the-best-meatball-recipe-ever-fejy/thumb-my0bz2b7.jpg",
       "cuisine": [
         "italian"
       ],
@@ -429,7 +429,7 @@
       "book": null,
       "page": null,
       "createdAt": "2026-12-23T16:04:02.889Z",
-      "updatedAt": "2026-12-23T16:10:52.790Z"
+      "updatedAt": "2026-12-23T16:12:01.038Z"
     }
   ],
   "ratingScale": 10
