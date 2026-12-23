@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T16:12:01.038Z",
+  "updatedAt": "2026-12-23T16:12:44.881Z",
   "recipes": [
     {
       "id": "glazed-tofu-with-sweet-potatoes-and-silky-red-pe-eucj",
@@ -414,7 +414,6 @@
         "onion",
         "garlic",
         "beef",
-        "pork",
         "egg",
         "parsley",
         "rosemary",
@@ -429,7 +428,7 @@
       "book": null,
       "page": null,
       "createdAt": "2026-12-23T16:04:02.889Z",
-      "updatedAt": "2026-12-23T16:12:01.038Z"
+      "updatedAt": "2026-12-23T16:12:44.881Z"
     }
   ],
   "ratingScale": 10
