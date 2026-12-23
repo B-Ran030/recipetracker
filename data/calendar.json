@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T02:08:52.633Z",
+  "updatedAt": "2026-12-23T15:53:54.520Z",
   "weeks": {
     "2026-W51": [
       {
@@ -25,6 +25,9 @@
       },
       {
         "recipeId": "baba-ganoush-2vqu"
+      },
+      {
+        "recipeId": "vegan-zuppa-toscana-healthy-tuscan-soup-6k6y"
       }
     ]
   }
