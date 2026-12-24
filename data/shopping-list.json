@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24T00:42:53.140Z",
+  "updatedAt": "2026-12-24T00:43:32.901Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1295,6 +1295,8 @@
     "rosemary|volume",
     "basil|volume",
     "mushroom|weight",
-    "cannellini bean|volume"
+    "cannellini bean|volume",
+    "parsley|volume",
+    "parmesan cheese|volume"
   ]
 }
