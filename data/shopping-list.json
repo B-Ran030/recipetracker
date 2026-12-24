@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24T00:42:21.371Z",
+  "updatedAt": "2026-12-24T00:42:23.676Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1292,6 +1292,7 @@
     "pumpkin puree|weight",
     "tahini|volume",
     "lemon juice|volume",
-    "rosemary|volume"
+    "rosemary|volume",
+    "basil|volume"
   ]
 }
