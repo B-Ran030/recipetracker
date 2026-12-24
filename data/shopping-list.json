@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24T00:43:52.330Z",
+  "updatedAt": "2026-12-24T00:44:12.133Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1300,6 +1300,9 @@
     "parmesan cheese|volume",
     "potato|unit:",
     "onion|unit:",
-    "bread|weight"
+    "bread|weight",
+    "nutritional yeast|volume",
+    "kale|volume",
+    "egg|unit:"
   ]
 }
