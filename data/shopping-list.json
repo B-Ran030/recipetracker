@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24T00:42:17.716Z",
+  "updatedAt": "2026-12-24T00:42:21.371Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1291,6 +1291,7 @@
     "chicken stock paste|volume",
     "pumpkin puree|weight",
     "tahini|volume",
-    "lemon juice|volume"
+    "lemon juice|volume",
+    "rosemary|volume"
   ]
 }
