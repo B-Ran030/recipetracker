@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24T00:43:50.194Z",
+  "updatedAt": "2026-12-24T00:43:52.330Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1299,6 +1299,7 @@
     "parsley|volume",
     "parmesan cheese|volume",
     "potato|unit:",
-    "onion|unit:"
+    "onion|unit:",
+    "bread|weight"
   ]
 }
