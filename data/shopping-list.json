@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24T00:43:32.901Z",
+  "updatedAt": "2026-12-24T00:43:41.109Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1297,6 +1297,7 @@
     "mushroom|weight",
     "cannellini bean|volume",
     "parsley|volume",
-    "parmesan cheese|volume"
+    "parmesan cheese|volume",
+    "potato|unit:"
   ]
 }
