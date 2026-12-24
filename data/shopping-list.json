@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T16:59:30.654Z",
+  "updatedAt": "2026-12-24T00:40:39.577Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1079,6 +1079,72 @@
       "recipeId": "baba-ganoush-2vqu",
       "recipeTitle": "Baba Ganoush",
       "addedAt": "2026-12-17T15:00:03.448Z"
+    },
+    {
+      "id": "my0u56dz0wmr",
+      "item": "mushroom",
+      "quantity": 5.3,
+      "quantityMax": null,
+      "unit": "oz",
+      "text": "5.3 oz (150 g) oyster or shimeji mushrooms - see notes",
+      "recipeId": "vegan-zuppa-toscana-healthy-tuscan-soup-6k6y",
+      "recipeTitle": "Vegan Zuppa Toscana (Healthy Tuscan Soup)",
+      "addedAt": "2026-12-24T00:40:39.575Z"
+    },
+    {
+      "id": "my0u56e1148v",
+      "item": "potato",
+      "quantity": 2,
+      "quantityMax": null,
+      "unit": "",
+      "text": "2 potatoes - diced in small cubes, about 18oz – 500g",
+      "recipeId": "vegan-zuppa-toscana-healthy-tuscan-soup-6k6y",
+      "recipeTitle": "Vegan Zuppa Toscana (Healthy Tuscan Soup)",
+      "addedAt": "2026-12-24T00:40:39.577Z"
+    },
+    {
+      "id": "my0u56e12wts",
+      "item": "cannellini bean",
+      "quantity": 3,
+      "quantityMax": null,
+      "unit": "cup",
+      "text": "3 cups (530 g) cannellini beans - cooked",
+      "recipeId": "vegan-zuppa-toscana-healthy-tuscan-soup-6k6y",
+      "recipeTitle": "Vegan Zuppa Toscana (Healthy Tuscan Soup)",
+      "addedAt": "2026-12-24T00:40:39.577Z"
+    },
+    {
+      "id": "my0u56e13xp0",
+      "item": "kale",
+      "quantity": 4,
+      "quantityMax": null,
+      "unit": "cup",
+      "text": "4 cups (85 g) kale - stem removed and finely chopped",
+      "recipeId": "vegan-zuppa-toscana-healthy-tuscan-soup-6k6y",
+      "recipeTitle": "Vegan Zuppa Toscana (Healthy Tuscan Soup)",
+      "addedAt": "2026-12-24T00:40:39.577Z"
+    },
+    {
+      "id": "my0u56e14mnd",
+      "item": "lemon juice",
+      "quantity": 3,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "text": "3 tbsp (45 ml) fresh lemon juice",
+      "recipeId": "vegan-zuppa-toscana-healthy-tuscan-soup-6k6y",
+      "recipeTitle": "Vegan Zuppa Toscana (Healthy Tuscan Soup)",
+      "addedAt": "2026-12-24T00:40:39.577Z"
+    },
+    {
+      "id": "my0u56e152jl",
+      "item": "nutritional yeast",
+      "quantity": 0.5,
+      "quantityMax": null,
+      "unit": "cup",
+      "text": "½ cup (60 g) nutritional yeast - see notes",
+      "recipeId": "vegan-zuppa-toscana-healthy-tuscan-soup-6k6y",
+      "recipeTitle": "Vegan Zuppa Toscana (Healthy Tuscan Soup)",
+      "addedAt": "2026-12-24T00:40:39.577Z"
     }
   ],
   "done": [
@@ -1129,7 +1195,6 @@
     "green onion|volume",
     "flat-leaf parsley|unit:",
     "cilantro|volume",
-    "mushroom|weight",
     "tofu|unit:package",
     "turkey|weight",
     "tomato|weight",
@@ -1146,9 +1211,11 @@
     "chive|unit:",
     "broccoli crown|unit:",
     "chicken|unit:",
-    "potato|unit:",
     "shallot|unit:",
     "eggplant|unit:",
-    "gluten-free bread loaf|unit:"
+    "gluten-free bread loaf|unit:",
+    "chicken stock paste|volume",
+    "pumpkin puree|weight",
+    "tahini|volume"
   ]
 }
