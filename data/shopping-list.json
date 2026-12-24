@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24T00:40:39.577Z",
+  "updatedAt": "2026-12-24T00:41:31.886Z",
   "entries": [
     {
       "id": "mxrorazy09u1",
@@ -1145,6 +1145,83 @@
       "recipeId": "vegan-zuppa-toscana-healthy-tuscan-soup-6k6y",
       "recipeTitle": "Vegan Zuppa Toscana (Healthy Tuscan Soup)",
       "addedAt": "2026-12-24T00:40:39.577Z"
+    },
+    {
+      "id": "my0u6ar069ao",
+      "item": "bread",
+      "quantity": 11,
+      "quantityMax": null,
+      "unit": "oz",
+      "text": "11 oz French or Italian bread, submerged in cold water",
+      "recipeId": "the-best-meatball-recipe-ever-fejy",
+      "recipeTitle": "The Best Meatball Recipe Ever",
+      "addedAt": "2026-12-24T00:41:31.884Z"
+    },
+    {
+      "id": "my0u6ar07czt",
+      "item": "onion",
+      "quantity": 2,
+      "quantityMax": null,
+      "unit": "",
+      "text": "2 small peeled and small diced yellow onion",
+      "recipeId": "the-best-meatball-recipe-ever-fejy",
+      "recipeTitle": "The Best Meatball Recipe Ever",
+      "addedAt": "2026-12-24T00:41:31.884Z"
+    },
+    {
+      "id": "my0u6ar081mn",
+      "item": "egg",
+      "quantity": 4,
+      "quantityMax": null,
+      "unit": "",
+      "text": "4 large eggs",
+      "recipeId": "the-best-meatball-recipe-ever-fejy",
+      "recipeTitle": "The Best Meatball Recipe Ever",
+      "addedAt": "2026-12-24T00:41:31.884Z"
+    },
+    {
+      "id": "my0u6ar09jfz",
+      "item": "parsley",
+      "quantity": 0.25,
+      "quantityMax": null,
+      "unit": "cup",
+      "text": "¼ cup chopped fresh parsley",
+      "recipeId": "the-best-meatball-recipe-ever-fejy",
+      "recipeTitle": "The Best Meatball Recipe Ever",
+      "addedAt": "2026-12-24T00:41:31.884Z"
+    },
+    {
+      "id": "my0u6ar0avk0",
+      "item": "rosemary",
+      "quantity": 1.5,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "text": "1 ½ tablespoons chopped fresh rosemary",
+      "recipeId": "the-best-meatball-recipe-ever-fejy",
+      "recipeTitle": "The Best Meatball Recipe Ever",
+      "addedAt": "2026-12-24T00:41:31.884Z"
+    },
+    {
+      "id": "my0u6ar0bdbh",
+      "item": "basil",
+      "quantity": 3,
+      "quantityMax": null,
+      "unit": "tbsp",
+      "text": "3 tablespoons chopped fresh basil",
+      "recipeId": "the-best-meatball-recipe-ever-fejy",
+      "recipeTitle": "The Best Meatball Recipe Ever",
+      "addedAt": "2026-12-24T00:41:31.884Z"
+    },
+    {
+      "id": "my0u6ar2c137",
+      "item": "parmesan cheese",
+      "quantity": 1,
+      "quantityMax": null,
+      "unit": "cup",
+      "text": "1 heaping cup of grated Parmigiano Reggiano cheese",
+      "recipeId": "the-best-meatball-recipe-ever-fejy",
+      "recipeTitle": "The Best Meatball Recipe Ever",
+      "addedAt": "2026-12-24T00:41:31.886Z"
     }
   ],
   "done": [
@@ -1178,7 +1255,6 @@
     "olive oil|volume",
     "olive oil|unit:",
     "paprika|volume",
-    "parsley|volume",
     "pepper|volume",
     "powdered sugar|volume",
     "pumpkin pie spice|volume",
@@ -1198,7 +1274,6 @@
     "tofu|unit:package",
     "turkey|weight",
     "tomato|weight",
-    "onion|unit:",
     "ginger root|volume",
     "flank steak|weight",
     "sage|volume",
@@ -1207,7 +1282,6 @@
     "ricotta|volume",
     "heavy cream|volume",
     "half and half cream|volume",
-    "egg|unit:",
     "chive|unit:",
     "broccoli crown|unit:",
     "chicken|unit:",
